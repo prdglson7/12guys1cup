@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-28T17:56:49.118Z",
+  "fetched_at": "2026-11-28T23:27:57.147Z",
   "season": 2026,
   "week": 1,
   "source_weights": {
@@ -7286,7 +7286,7 @@
     "cody white": {
       "name": "Cody White",
       "pos": "WR",
-      "team": "LV",
+      "team": "FA",
       "weekly": {
         "fp": 0.46,
         "consensus": 0.46,
@@ -9939,7 +9939,7 @@
     "tua tagovailoa": {
       "name": "Tua Tagovailoa",
       "pos": "QB",
-      "team": "ATL",
+      "team": "FA",
       "weekly": {
         "consensus": null,
         "variance": null
@@ -12226,24 +12226,6 @@
         "espn"
       ]
     },
-    "texans dst": {
-      "name": "Texans D/ST",
-      "pos": "DST",
-      "team": "HOU",
-      "weekly": {
-        "espn": null,
-        "consensus": null,
-        "variance": null
-      },
-      "ros": {
-        "espn": 43.40103718,
-        "consensus": 43.40103718,
-        "variance": 0
-      },
-      "sources_used": [
-        "espn"
-      ]
-    },
     "will reichard": {
       "name": "Will Reichard",
       "pos": "K",
@@ -12262,6 +12244,24 @@
       },
       "sources_used": [
         "sleeper",
+        "espn"
+      ]
+    },
+    "texans dst": {
+      "name": "Texans D/ST",
+      "pos": "DST",
+      "team": "HOU",
+      "weekly": {
+        "espn": null,
+        "consensus": null,
+        "variance": null
+      },
+      "ros": {
+        "espn": 43.40103718,
+        "consensus": 43.40103718,
+        "variance": 0
+      },
+      "sources_used": [
         "espn"
       ]
     },
@@ -12415,6 +12415,24 @@
         "espn"
       ]
     },
+    "kc concepcion": {
+      "name": "KC Concepcion",
+      "pos": "WR",
+      "team": "CLE",
+      "weekly": {
+        "espn": null,
+        "consensus": null,
+        "variance": null
+      },
+      "ros": {
+        "espn": 74.83703709,
+        "consensus": 74.83703709,
+        "variance": 0
+      },
+      "sources_used": [
+        "espn"
+      ]
+    },
     "spencer shrader": {
       "name": "Spencer Shrader",
       "pos": "K",
@@ -12433,24 +12451,6 @@
       },
       "sources_used": [
         "sleeper",
-        "espn"
-      ]
-    },
-    "kc concepcion": {
-      "name": "KC Concepcion",
-      "pos": "WR",
-      "team": "CLE",
-      "weekly": {
-        "espn": null,
-        "consensus": null,
-        "variance": null
-      },
-      "ros": {
-        "espn": 74.83703709,
-        "consensus": 74.83703709,
-        "variance": 0
-      },
-      "sources_used": [
         "espn"
       ]
     },
@@ -13408,24 +13408,6 @@
         "espn"
       ]
     },
-    "gavin bartholomew": {
-      "name": "Gavin Bartholomew",
-      "pos": "TE",
-      "team": "MIN",
-      "weekly": {
-        "espn": null,
-        "consensus": null,
-        "variance": null
-      },
-      "ros": {
-        "espn": 16.26225134,
-        "consensus": 16.26225134,
-        "variance": 0
-      },
-      "sources_used": [
-        "espn"
-      ]
-    },
     "charlie smyth": {
       "name": "Charlie Smyth",
       "pos": "K",
@@ -13444,6 +13426,24 @@
       "sources_used": [
         "espn",
         "sleeper"
+      ]
+    },
+    "gavin bartholomew": {
+      "name": "Gavin Bartholomew",
+      "pos": "TE",
+      "team": "MIN",
+      "weekly": {
+        "espn": null,
+        "consensus": null,
+        "variance": null
+      },
+      "ros": {
+        "espn": 16.26225134,
+        "consensus": 16.26225134,
+        "variance": 0
+      },
+      "sources_used": [
+        "espn"
       ]
     },
     "riley patterson": {
