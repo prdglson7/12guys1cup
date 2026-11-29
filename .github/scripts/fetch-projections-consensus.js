@@ -64,14 +64,75 @@ const SOURCE_WEIGHTS = {
    Determine current NFL week via ESPN scoreboard
    ───────────────────────────────────────────── */
 async function fetchCurrentWeek() {
+  // Sleeper's state endpoint returns a FLAT shape: { week: 13, season: "2026", ... }
+  // Previous code used data.week?.number which is the ESPN shape — always undefined
+  // for Sleeper, which is why projections were stuck at Week 1.
   const url = 'https://api.sleeper.app/v1/state/nfl';
-  const res = await fetch(url);
-  if (!res.ok) return { week: 1, season: SEASON };
-  const data = await res.json();
-  return {
-    week: data.week?.number || 1,
-    season: data.season?.year || SEASON,
-  };
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const w = Number(data.week);
+    const s = Number(data.season);
+    return {
+      week: Number.isFinite(w) && w > 0 ? w : 1,
+      season: Number.isFinite(s) && s > 2000 ? s : SEASON,
+    };
+  } catch (e) {
+    console.log(`[current-week] Sleeper failed (${e.message}) — falling back to ESPN`);
+    try {
+      const espnRes = await fetch('https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/' + SEASON + '/types/2/weeks/');
+      const espnData = await espnRes.json();
+      // ESPN gives a list of week refs; pick the active one if indicated, else count defaults
+      const w = Number(espnData?.items?.length || 1);
+      return { week: w, season: SEASON };
+    } catch (e2) {
+      return { week: 1, season: SEASON };
+    }
+  }
+}
+
+/* Load the committed Sleeper players DB for injury status.
+   The GitHub Actions runner can read repo files directly. */
+function loadSleeperInjuries() {
+  try {
+    const path = require('path');
+    const fs = require('fs');
+    const p = path.join(__dirname, '..', '..', 'assets', 'data', 'sleeper-players.json');
+    const raw = JSON.parse(fs.readFileSync(p, 'utf-8'));
+    // Unwrap {fetched_at, count, players: {...}} OR flat dict.
+    const dict = raw.players || raw;
+    const injByName = new Map();
+    let count = 0;
+    for (const sp of Object.values(dict)) {
+      if (!sp || typeof sp !== 'object') continue;
+      const name = sp.full_name || `${sp.first_name || ''} ${sp.last_name || ''}`.trim();
+      if (name && sp.injury_status) {
+        injByName.set(normalizeName(name), sp.injury_status);
+        count++;
+      }
+    }
+    console.log(`[injury-overlay] loaded ${count} injury statuses from sleeper-players.json`);
+    return injByName;
+  } catch (e) {
+    console.log(`[injury-overlay] could not load sleeper-players.json: ${e.message}`);
+    return new Map();
+  }
+}
+
+/* Short-term OUT (weekly projection → 0). Includes IR because an IR player is also out this week. */
+function isWeeklyOut(status) {
+  if (!status) return false;
+  const s = String(status).toUpperCase();
+  return s === 'OUT' || s === 'IR' || s === 'SUSPENDED' || s === 'PUP' || s === 'NFI' ||
+         s === 'INJURED RESERVE' || s === 'DOUBTFUL' || s === 'DID_NOT_PLAY';
+}
+/* Season-ending (ROS projection → 0). IR / NFI typically mean 4+ weeks; for a stretch-run tool
+   we zero those so playoff-week ROS doesn't still count on a torn-ACL guy. */
+function isSeasonEnding(status) {
+  if (!status) return false;
+  const s = String(status).toUpperCase();
+  return s === 'IR' || s === 'NFI' || s === 'INJURED RESERVE' || s === 'PUP';
 }
 
 /* ─────────────────────────────────────────────
@@ -309,6 +370,11 @@ async function main() {
   const { week, season } = await fetchCurrentWeek();
   console.log(`Fetching consensus projections for Week ${week}, ${season}`);
 
+  // Load Sleeper injury_status so we can zero out IR/OUT players at source.
+  // Without this, a torn-ACL player (e.g. Achane) still gets 17 PPR projected
+  // because projection sources don't filter for injury status.
+  const injuryByName = loadSleeperInjuries();
+
   // Fetch everything in parallel (each source is independent)
   const [
     fpWeeklyQb, fpWeeklyRb, fpWeeklyWr, fpWeeklyTe,
@@ -384,27 +450,42 @@ async function main() {
     };
     const ros = computeConsensus(rosValues);
 
+    // Injury override — zero out projections at source so no downstream tool
+    // ever has to guess whether 17 PPR means "healthy and starting" or
+    // "stale projection for a guy on IR."
+    const injStatus = injuryByName.get(key) || null;
+    const weeklyOut = isWeeklyOut(injStatus);
+    const seasonEnding = isSeasonEnding(injStatus);
+
     players[key] = {
       name: nameSource.name,
       pos: nameSource.pos,
       team: nameSource.team,
+      injury_status: injStatus,
+      is_out: weeklyOut,
+      is_season_ending: seasonEnding,
       weekly: {
         fp: weeklyValues.fp,
         espn: weeklyValues.espn,
         sleeper: weeklyValues.sleeper,
-        consensus: weekly.consensus,
+        consensus: weeklyOut ? 0 : weekly.consensus,
         variance: weekly.variance,
       },
       ros: {
         fp: rosValues.fp,
         espn: rosValues.espn,
         sleeper: rosValues.sleeper,
-        consensus: ros.consensus,
+        consensus: seasonEnding ? 0 : ros.consensus,
         variance: ros.variance,
       },
       sources_used: [...new Set([...(weekly.sources || []), ...(ros.sources || [])])],
     };
   }
+
+  // Tally stats for logging
+  const outCount = Object.values(players).filter(p => p.is_out).length;
+  const srCount  = Object.values(players).filter(p => p.is_season_ending).length;
+  console.log(`[injury-overlay] zeroed weekly for ${outCount} OUT players, ROS for ${srCount} season-ending.`);
 
   const output = {
     fetched_at: new Date().toISOString(),
