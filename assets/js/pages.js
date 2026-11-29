@@ -4343,12 +4343,6 @@ function buildDepthChartOverlay(allPlayers, sleeperPlayers) {
       const fp = projByName.get(normalizeName(spName));
       const seasonProj = fp ? Number(fp.proj_pts) : 0;
       const weeklyProj = fp ? (Number(fp.weekly_proj) || 0) : 0;
-      // RANK BY WEEKLY FIRST — weekly consensus reflects CURRENT reality (who's
-      // actually playing starter snaps right now). Season ROS is a trailing
-      // indicator that misses mid-season shifts (e.g. Gordon overtaking Wright
-      // as MIA RB1 after Achane's ACL). Fall back to season only when weekly is
-      // zero (injured or not yet projected).
-      // Scale weekly up to a season-equivalent so it ranks on the same scale as seasonProj.
       const rankingProj = weeklyProj > 0 ? (weeklyProj * 17) : seasonProj;
 
       // Also grab FP injury status from lookup (FP's OUT designation is authoritative)
@@ -4359,17 +4353,31 @@ function buildDepthChartOverlay(allPlayers, sleeperPlayers) {
       if (!rosterByTeam[spTeam][pos]) rosterByTeam[spTeam][pos] = [];
       rosterByTeam[spTeam][pos].push({
         name: spName,
-        proj: rankingProj,           // season projection (stable regardless of injury)
-        weeklyProj: weeklyProj,      // what they'd score this week (0 if injured)
+        proj: rankingProj,
+        weeklyProj: weeklyProj,
         injury: injuryStatus,
+        sleeperOrder: Number(sp.depth_chart_order) || 99,   // real Sleeper depth
+        status: sp.status,
       });
     }
 
-    // Sort each team-position by SEASON projection (descending) — identifies talent hierarchy
-    // regardless of who's currently healthy
+    // Sort each team-position by Sleeper's depth_chart_order (primary),
+    // then weekly/season projection (tiebreaker). Sleeper's order already
+    // reflects mid-season role changes (e.g., Gordon = 1 after Achane's IR),
+    // which the pure-projection sort got wrong because season ROS lagged reality.
+    // Inactive players sink to the bottom regardless of their listed order.
     for (const posMap of Object.values(rosterByTeam)) {
       for (const players of Object.values(posMap)) {
-        players.sort((a, b) => b.proj - a.proj);
+        players.sort((a, b) => {
+          // Inactive always last
+          const aOut = a.status === 'Inactive' || isPlayerOut(a.injury);
+          const bOut = b.status === 'Inactive' || isPlayerOut(b.injury);
+          if (aOut !== bOut) return aOut ? 1 : -1;
+          // Then by Sleeper depth order ascending (1 = starter)
+          if (a.sleeperOrder !== b.sleeperOrder) return a.sleeperOrder - b.sleeperOrder;
+          // Then by projection desc
+          return b.proj - a.proj;
+        });
       }
     }
 
@@ -4542,43 +4550,49 @@ async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
   let picks = [];
   let previewWeek = 1;   // offseason default
 
-  /* ---------- Sleeper injury overlay ----------
-     Sleeper refreshes every 30 min and is the authoritative source for
-     OUT/IR/Suspended designations. FantasyPros can lag for season-ending
-     injuries (e.g., Achane's torn ACL/IR). Overlay Sleeper onto allPlayers
-     so the start/sit tool correctly auto-sits inactive players. */
+  /* ---------- Sleeper injury + depth-chart overlay ----------
+     Sleeper refreshes every 30 min and is the authoritative source for both
+     OUT/IR/Suspended and depth_chart_order. Overlay BOTH onto allPlayers so
+     downstream logic can (a) auto-sit inactive players and (b) recognize
+     confirmed starters whose stale weekly projections don't reflect their role. */
   try {
-    // getSleeperPlayers() returns the full wrapper: { fetched_at, count, players: {...} }
-    // Unwrap defensively — handle both shapes.
     const spDict = sleeperPlayers?.players
       ? sleeperPlayers.players
       : (sleeperPlayers && typeof sleeperPlayers === 'object' ? sleeperPlayers : null);
     if (spDict) {
-      const sleeperInjByName = new Map();
+      const sleeperByName = new Map();
       for (const sp of Object.values(spDict)) {
         if (!sp || typeof sp !== 'object') continue;
         const spName = sp.full_name || `${sp.first_name || ''} ${sp.last_name || ''}`.trim();
-        if (spName && sp.injury_status) {
-          sleeperInjByName.set(normalizeName(spName), sp.injury_status);
+        if (spName) {
+          sleeperByName.set(normalizeName(spName), sp);
         }
       }
-      let overlaid = 0, promoted = 0;
+      let overlaid = 0, promoted = 0, orderAttached = 0;
       allPlayers.forEach(p => {
-        const sleeperStatus = sleeperInjByName.get(normalizeName(p.name));
-        if (!sleeperStatus) return;
-        // Sleeper wins if (a) FP had nothing, OR (b) Sleeper says OUT/IR (authoritative)
-        if (!p._injury) {
-          p._injury = sleeperStatus;
-          overlaid++;
-        } else if (isPlayerOut(sleeperStatus) && !isPlayerOut(p._injury)) {
-          p._injury = sleeperStatus;
-          promoted++;
+        const sp = sleeperByName.get(normalizeName(p.name));
+        if (!sp) return;
+        // Injury
+        if (sp.injury_status) {
+          if (!p._injury) {
+            p._injury = sp.injury_status;
+            overlaid++;
+          } else if (isPlayerOut(sp.injury_status) && !isPlayerOut(p._injury)) {
+            p._injury = sp.injury_status;
+            promoted++;
+          }
+        }
+        // Depth order — used by the starter-floor logic to recognize confirmed starters
+        if (sp.depth_chart_order != null) {
+          p._sleeperOrder = Number(sp.depth_chart_order);
+          p._sleeperTeam = sp.team;
+          orderAttached++;
         }
       });
-      console.log(`Sleeper injury overlay: ${overlaid} new + ${promoted} upgraded to OUT`);
+      console.log(`Sleeper overlay: ${overlaid} injuries, ${promoted} upgraded to OUT, ${orderAttached} depth orders attached`);
     }
   } catch (e) {
-    console.log('Sleeper injury overlay failed (non-fatal):', e.message);
+    console.log('Sleeper overlay failed (non-fatal):', e.message);
   }
 
   // Build data source status - show what's loaded vs pending
@@ -4811,27 +4825,30 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
     // DEPTH CHART OVERLAY — boost projection if teammate ahead of them is Out
     let depthUpliftLabel = null;
     const overlayKey = normalizeName(p.name);
+    const STARTER_FLOOR = { QB: 16, RB: 13, WR: 10, TE: 7 };
+    const floor = STARTER_FLOOR[p.pos];
+
     if (depthOverlay[overlayKey]) {
       const uplift = depthOverlay[overlayKey];
       proj = proj * uplift.uplift;
 
-      // STARTER BASELINE FLOOR — when a bench player inherits a starter role mid-season,
-      // the FP weekly projection reflects their OLD low-touch workload. Set a positional
-      // floor tiered by role so the tool doesn't recommend a real starter at 2 pts.
-      // Tiers (realistic PPR starter baselines):
-      //   PRIMARY   (uplift ≥ 1.30) → full floor  — new RB1 / WR1 / TE1 / QB1
-      //   SECONDARY (uplift ≥ 1.15) → 70% floor  — new RB2 / WR2 / small bumps
-      const STARTER_FLOOR = { QB: 16, RB: 13, WR: 10, TE: 7 };
-      const floor = STARTER_FLOOR[p.pos];
+      // STARTER BASELINE FLOOR for role inheritance:
+      //   PRIMARY   (uplift ≥ 1.30) → full floor
+      //   SECONDARY (uplift ≥ 1.15) → 70% floor
       if (floor) {
-        if (uplift.uplift >= 1.30 && proj < floor) {
-          proj = floor;
-        } else if (uplift.uplift >= 1.15 && proj < floor * 0.7) {
-          proj = floor * 0.7;
-        }
+        if (uplift.uplift >= 1.30 && proj < floor) proj = floor;
+        else if (uplift.uplift >= 1.15 && proj < floor * 0.7) proj = floor * 0.7;
       }
 
       depthUpliftLabel = `${uplift.role} · ${uplift.reason} (${uplift.uplift > 1 ? '+' : ''}${((uplift.uplift - 1) * 100).toFixed(0)}%)`;
+    } else if (p._sleeperOrder === 1 && floor && proj < floor && !isPlayerOut(p._injury)) {
+      // CONFIRMED-STARTER FLOOR — player is Sleeper's depth-chart #1 at their
+      // position but no "promotion" triggered because nobody above them was out
+      // (they already ARE the starter). If their stale weekly projection is below
+      // the realistic starter baseline, floor it so the tool doesn't tell you to
+      // sit a team's actual RB1 at 2 points.
+      proj = floor;
+      depthUpliftLabel = `Confirmed starter · floor applied`;
     }
 
     // BYE WEEK CHECK — if player is on bye this week, they score 0
