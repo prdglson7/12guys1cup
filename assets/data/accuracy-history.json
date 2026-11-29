@@ -224,28 +224,28 @@
     "2026_W11": {
       "season": 2026,
       "week": 11,
-      "evaluated_at": "2026-11-29T17:33:23.033536Z",
+      "evaluated_at": "2026-11-29T22:29:14.698856Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 26,
-            "mae": 6.98,
-            "rmse": 9.17
+            "mae": 6.96,
+            "rmse": 9.16
           },
           "RB": {
             "count": 52,
-            "mae": 4.74,
-            "rmse": 5.96
+            "mae": 4.7,
+            "rmse": 5.94
           },
           "WR": {
             "count": 91,
-            "mae": 5.33,
+            "mae": 5.36,
             "rmse": 6.86
           },
           "TE": {
             "count": 42,
-            "mae": 4.47,
-            "rmse": 5.63
+            "mae": 4.42,
+            "rmse": 5.59
           },
           "K": {
             "count": 26,
@@ -256,30 +256,22 @@
         "by_source": {
           "fp": {
             "count": 203,
-            "mae": 4.75,
-            "rmse": 6.11
+            "mae": 4.73,
+            "rmse": 6.08
           },
           "espn": null,
           "sleeper": {
-            "count": 227,
+            "count": 226,
             "mae": 5.29,
-            "rmse": 6.5
+            "rmse": 6.49
           },
           "consensus": {
             "count": 237,
-            "mae": 5.5,
-            "rmse": 6.89
+            "mae": 5.49,
+            "rmse": 6.88
           }
         },
         "top_hits": [
-          {
-            "name": "Kenyon Sadiq",
-            "pos": "TE",
-            "team": "NYJ",
-            "proj": 6.0,
-            "actual": 6.0,
-            "error": 0.0
-          },
           {
             "name": "Darnell Washington",
             "pos": "TE",
@@ -287,6 +279,14 @@
             "proj": 5.2,
             "actual": 5.2,
             "error": 0.0
+          },
+          {
+            "name": "Kenyon Sadiq",
+            "pos": "TE",
+            "team": "NYJ",
+            "proj": 6.1,
+            "actual": 6.0,
+            "error": -0.1
           },
           {
             "name": "Braelon Allen",
@@ -297,6 +297,14 @@
             "error": 0.2
           },
           {
+            "name": "Alvin Kamara",
+            "pos": "RB",
+            "team": "NO",
+            "proj": 7.4,
+            "actual": 7.2,
+            "error": -0.2
+          },
+          {
             "name": "Tez Johnson",
             "pos": "WR",
             "team": "TB",
@@ -305,27 +313,19 @@
             "error": -0.2
           },
           {
-            "name": "David Njoku",
-            "pos": "TE",
-            "team": "LAC",
-            "proj": 4.3,
-            "actual": 4.1,
-            "error": -0.2
-          },
-          {
-            "name": "C.J. Stroud",
-            "pos": "QB",
-            "team": "HOU",
-            "proj": 20.8,
-            "actual": 20.5,
-            "error": -0.3
-          },
-          {
             "name": "Rashee Rice",
             "pos": "WR",
             "team": "KC",
             "proj": 11.6,
             "actual": 11.3,
+            "error": -0.3
+          },
+          {
+            "name": "David Njoku",
+            "pos": "TE",
+            "team": "LAC",
+            "proj": 4.4,
+            "actual": 4.1,
             "error": -0.3
           },
           {
@@ -337,20 +337,20 @@
             "error": 0.4
           },
           {
-            "name": "Deebo Samuel Sr.",
-            "pos": "WR",
-            "team": "SF",
-            "proj": 8.2,
-            "actual": 7.7,
-            "error": -0.5
-          },
-          {
             "name": "Jauan Jennings",
             "pos": "WR",
             "team": "MIN",
-            "proj": 5.5,
+            "proj": 5.4,
             "actual": 5.0,
-            "error": -0.5
+            "error": -0.4
+          },
+          {
+            "name": "Keenan Allen",
+            "pos": "WR",
+            "team": "SF",
+            "proj": 6.4,
+            "actual": 6.8,
+            "error": 0.4
           }
         ],
         "top_misses": [
@@ -390,17 +390,17 @@
             "name": "Jonah Coleman",
             "pos": "RB",
             "team": "DEN",
-            "proj": 17.3,
+            "proj": 17.2,
             "actual": 34.9,
-            "error": 17.6
+            "error": 17.7
           },
           {
             "name": "Jack Bech",
             "pos": "WR",
             "team": "LV",
-            "proj": 6.0,
+            "proj": 6.6,
             "actual": 22.8,
-            "error": 16.8
+            "error": 16.2
           },
           {
             "name": "Max Hurleman",
@@ -430,19 +430,19 @@
             "name": "Ashton Jeanty",
             "pos": "RB",
             "team": "LV",
-            "proj": 13.5,
+            "proj": 13.7,
             "actual": 27.9,
-            "error": 14.4
+            "error": 14.2
           }
         ],
         "overall": {
           "count": 237,
-          "mae": 5.5,
-          "rmse": 6.89
+          "mae": 5.49,
+          "rmse": 6.88
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-11-29T17:33:23.033545Z"
+  "updated_at": "2026-11-29T22:29:14.698875Z"
 }
