@@ -538,7 +538,7 @@ async function renderStandings() {
     try {
       const [rosters, consensusRes] = await Promise.all([
         window.Sleeper.getRosters(),
-        fetch(`assets/data/projections-consensus.json?v=${Math.floor(Date.now()/60000)}`, { cache: 'no-cache' }),
+        fetch(`assets/data/projections-consensus.json?v=${Date.now()}`, { cache: 'no-cache' }),
       ]);
       if (consensusRes.ok) {
         const consensus = await consensusRes.json();
@@ -2233,7 +2233,7 @@ async function loadNflverseData() {
   // Overlay LIVE game data (ESPN spreads + Open-Meteo weather) on top of nflverse schedule
   // Uses fetch with a special no-cache handler that silently degrades if file doesn't exist yet
   try {
-    const liveRes = await fetch(`assets/data/live-games.json?v=${Math.floor(Date.now()/60000)}`, {
+    const liveRes = await fetch(`assets/data/live-games.json?v=${Date.now()}`, {
       cache: 'no-cache',
     }).catch(() => null); // Silent catch — no console error for missing file
 
@@ -3695,7 +3695,7 @@ async function renderTools() {
   try {
     // Cache-bust by minute so freshly-regenerated projections show up within ~60s,
     // without hammering the CDN on every page click.
-    const consensusRes = await fetch(`assets/data/projections-consensus.json?v=${Math.floor(Date.now()/60000)}`, { cache: 'no-cache' });
+    const consensusRes = await fetch(`assets/data/projections-consensus.json?v=${Date.now()}`, { cache: 'no-cache' });
     if (consensusRes.ok) {
       const consensus = await consensusRes.json();
       const consensusMap = new Map();
@@ -4340,12 +4340,16 @@ function buildDepthChartOverlay(allPlayers, sleeperPlayers) {
       if (!pos) continue;
 
       // Get their projection from allPlayers (FantasyPros consensus)
-      // Use SEASON projection for starter identification because weekly proj = 0 for injured players
       const fp = projByName.get(normalizeName(spName));
       const seasonProj = fp ? Number(fp.proj_pts) : 0;
       const weeklyProj = fp ? (Number(fp.weekly_proj) || 0) : 0;
-      // Use season proj as the ranking metric — this stays stable even when weekly = 0 due to injury
-      const rankingProj = seasonProj || (weeklyProj * 17);
+      // RANK BY WEEKLY FIRST — weekly consensus reflects CURRENT reality (who's
+      // actually playing starter snaps right now). Season ROS is a trailing
+      // indicator that misses mid-season shifts (e.g. Gordon overtaking Wright
+      // as MIA RB1 after Achane's ACL). Fall back to season only when weekly is
+      // zero (injured or not yet projected).
+      // Scale weekly up to a season-equivalent so it ranks on the same scale as seasonProj.
+      const rankingProj = weeklyProj > 0 ? (weeklyProj * 17) : seasonProj;
 
       // Also grab FP injury status from lookup (FP's OUT designation is authoritative)
       const fpInjury = injuryLookup.get(normalizeName(spName));
@@ -4812,19 +4816,18 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
       proj = proj * uplift.uplift;
 
       // STARTER BASELINE FLOOR — when a bench player inherits a starter role mid-season,
-      // the FP weekly projection reflects their OLD low-touch workload. The uplift
-      // multiplier on a tiny number still gives a tiny number. Set a positional floor
-      // tiered by role so the tool doesn't recommend a real starter at 2 projected points.
-      // Tiers:
+      // the FP weekly projection reflects their OLD low-touch workload. Set a positional
+      // floor tiered by role so the tool doesn't recommend a real starter at 2 pts.
+      // Tiers (realistic PPR starter baselines):
       //   PRIMARY   (uplift ≥ 1.30) → full floor  — new RB1 / WR1 / TE1 / QB1
-      //   SECONDARY (uplift ≥ 1.15) → 60% floor — new RB2 / WR2 / small bumps
-      const STARTER_FLOOR = { QB: 14, RB: 10, WR: 8, TE: 6 };
+      //   SECONDARY (uplift ≥ 1.15) → 70% floor  — new RB2 / WR2 / small bumps
+      const STARTER_FLOOR = { QB: 16, RB: 13, WR: 10, TE: 7 };
       const floor = STARTER_FLOOR[p.pos];
       if (floor) {
         if (uplift.uplift >= 1.30 && proj < floor) {
           proj = floor;
-        } else if (uplift.uplift >= 1.15 && proj < floor * 0.6) {
-          proj = floor * 0.6;
+        } else if (uplift.uplift >= 1.15 && proj < floor * 0.7) {
+          proj = floor * 0.7;
         }
       }
 
