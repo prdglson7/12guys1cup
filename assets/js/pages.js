@@ -4275,6 +4275,14 @@ function isPlayerOut(status) {
 function buildDepthChartOverlay(allPlayers, sleeperPlayers) {
   const overlay = {};
 
+  // Sleeper's JSON is wrapped: { fetched_at, count, players: {...} }
+  // Unwrap defensively so both the injury loop and the roster loop iterate real player
+  // records instead of the wrapper's top-level fields (which previously made the whole
+  // Sleeper overlay a silent no-op — stale projections for players who inherit a role).
+  const spDict = sleeperPlayers?.players
+    ? sleeperPlayers.players
+    : (sleeperPlayers && typeof sleeperPlayers === 'object' ? sleeperPlayers : null);
+
   // Build injury lookup — merge FP + Sleeper + ESPN
   const injuryLookup = new Map();
 
@@ -4286,8 +4294,9 @@ function buildDepthChartOverlay(allPlayers, sleeperPlayers) {
   });
 
   // Sleeper injuries (real-time)
-  if (sleeperPlayers) {
-    for (const sp of Object.values(sleeperPlayers)) {
+  if (spDict) {
+    for (const sp of Object.values(spDict)) {
+      if (!sp || typeof sp !== 'object') continue;
       const spName = sp.full_name || sp.name;
       if (spName && sp.injury_status) {
         const key = normalizeName(spName);
@@ -4309,7 +4318,7 @@ function buildDepthChartOverlay(allPlayers, sleeperPlayers) {
 
   // PRIMARY: Build depth chart from Sleeper injury data + FantasyPros projections
   // (Sleeper's depth_chart_order is unreliable — we use projections to identify starters)
-  if (sleeperPlayers) {
+  if (spDict) {
     // Build lookup of allPlayers by normalized name for projection data
     const projByName = new Map();
     allPlayers.forEach(p => {
@@ -4318,7 +4327,8 @@ function buildDepthChartOverlay(allPlayers, sleeperPlayers) {
 
     // Group Sleeper players by team + position
     const rosterByTeam = {};
-    for (const sp of Object.values(sleeperPlayers)) {
+    for (const sp of Object.values(spDict)) {
+      if (!sp || typeof sp !== 'object') continue;
       const spName = sp.full_name || sp.name;
       const spTeam = sp.team;
       const spPos = sp.position || sp.pos;
@@ -4798,6 +4808,19 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
     if (depthOverlay[overlayKey]) {
       const uplift = depthOverlay[overlayKey];
       proj = proj * uplift.uplift;
+
+      // STARTER BASELINE FLOOR — when a bench player inherits a starter role mid-season
+      // (e.g. Ollie Gordon after Achane's torn ACL), the FP weekly projection is stale and
+      // reflects their old 3-touch-a-game workload. The uplift multiplier on a tiny number
+      // still gives a tiny number. Set a positional floor for the top role so the tool
+      // doesn't recommend sitting a real starter at 2 projected points.
+      const STARTER_FLOOR = { QB: 14, RB: 10, WR: 8, TE: 6 };
+      const floor = STARTER_FLOOR[p.pos];
+      // Only apply the floor to the TOP role (uplift >= 1.25) — WR2 / RB2 bumps don't get it.
+      if (floor && uplift.uplift >= 1.25 && proj < floor) {
+        proj = floor;
+      }
+
       depthUpliftLabel = `${uplift.role} · ${uplift.reason} (${uplift.uplift > 1 ? '+' : ''}${((uplift.uplift - 1) * 100).toFixed(0)}%)`;
     }
 
@@ -4950,7 +4973,13 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
         const parts = [];
         if (tgtScore != null && tgtShare) parts.push(`${(tgtShare * 100).toFixed(0)}% tgts`);
         if (routeScore != null) parts.push(routeChip);
-        if (parts.length > 0) opportunityLabel = `${opportunityLabel} · ${parts.join(', ')}`;
+        if (parts.length > 0) {
+          // If no tier label (average opportunity), just show the raw signals — never
+          // prepend the literal string "null" to the chip (previous bug).
+          opportunityLabel = opportunityLabel
+            ? `${opportunityLabel} · ${parts.join(', ')}`
+            : parts.join(', ');
+        }
       }
     }
 
