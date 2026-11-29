@@ -4699,3 +4699,19 @@ main { padding: 32px 0 60px; }
   .psos-opps { gap: 4px; }
   .opp-chip { font-size: 12px; padding: 3px 6px; }
 }
+/* ===== Start/Sit — OUT / IR auto-sit styles =====
+   Append to end of assets/css/styles.css */
+
+.ss-card.ss-card-out {
+  background: rgba(163, 36, 42, 0.06);
+  border: 2px solid var(--red, #a3242a);
+  opacity: 0.85;
+}
+.ss-card.ss-card-out .ss-card-badge {
+  background: var(--red, #a3242a);
+  color: #fff;
+}
+.ss-card.ss-card-out .ss-card-stats .val.gold {
+  color: #999;
+  text-decoration: line-through;
+}
