@@ -538,7 +538,7 @@ async function renderStandings() {
     try {
       const [rosters, consensusRes] = await Promise.all([
         window.Sleeper.getRosters(),
-        fetch('assets/data/projections-consensus.json', { cache: 'default' }),
+        fetch(`assets/data/projections-consensus.json?v=${Math.floor(Date.now()/60000)}`, { cache: 'no-cache' }),
       ]);
       if (consensusRes.ok) {
         const consensus = await consensusRes.json();
@@ -2233,8 +2233,8 @@ async function loadNflverseData() {
   // Overlay LIVE game data (ESPN spreads + Open-Meteo weather) on top of nflverse schedule
   // Uses fetch with a special no-cache handler that silently degrades if file doesn't exist yet
   try {
-    const liveRes = await fetch('assets/data/live-games.json', {
-      cache: 'default',
+    const liveRes = await fetch(`assets/data/live-games.json?v=${Math.floor(Date.now()/60000)}`, {
+      cache: 'no-cache',
     }).catch(() => null); // Silent catch — no console error for missing file
 
     if (liveRes && liveRes.ok) {
@@ -3693,7 +3693,9 @@ async function renderTools() {
   // Load multi-source projection consensus (Tier 1 enhancement)
   // Averages FantasyPros + ESPN + Sleeper for reduced bias
   try {
-    const consensusRes = await fetch('assets/data/projections-consensus.json', { cache: 'default' });
+    // Cache-bust by minute so freshly-regenerated projections show up within ~60s,
+    // without hammering the CDN on every page click.
+    const consensusRes = await fetch(`assets/data/projections-consensus.json?v=${Math.floor(Date.now()/60000)}`, { cache: 'no-cache' });
     if (consensusRes.ok) {
       const consensus = await consensusRes.json();
       const consensusMap = new Map();
