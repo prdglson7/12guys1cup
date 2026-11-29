@@ -4809,16 +4809,21 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
       const uplift = depthOverlay[overlayKey];
       proj = proj * uplift.uplift;
 
-      // STARTER BASELINE FLOOR — when a bench player inherits a starter role mid-season
-      // (e.g. Ollie Gordon after Achane's torn ACL), the FP weekly projection is stale and
-      // reflects their old 3-touch-a-game workload. The uplift multiplier on a tiny number
-      // still gives a tiny number. Set a positional floor for the top role so the tool
-      // doesn't recommend sitting a real starter at 2 projected points.
+      // STARTER BASELINE FLOOR — when a bench player inherits a starter role mid-season,
+      // the FP weekly projection reflects their OLD low-touch workload. The uplift
+      // multiplier on a tiny number still gives a tiny number. Set a positional floor
+      // tiered by role so the tool doesn't recommend a real starter at 2 projected points.
+      // Tiers:
+      //   PRIMARY   (uplift ≥ 1.30) → full floor  — new RB1 / WR1 / TE1 / QB1
+      //   SECONDARY (uplift ≥ 1.15) → 60% floor — new RB2 / WR2 / small bumps
       const STARTER_FLOOR = { QB: 14, RB: 10, WR: 8, TE: 6 };
       const floor = STARTER_FLOOR[p.pos];
-      // Only apply the floor to the TOP role (uplift >= 1.25) — WR2 / RB2 bumps don't get it.
-      if (floor && uplift.uplift >= 1.25 && proj < floor) {
-        proj = floor;
+      if (floor) {
+        if (uplift.uplift >= 1.30 && proj < floor) {
+          proj = floor;
+        } else if (uplift.uplift >= 1.15 && proj < floor * 0.6) {
+          proj = floor * 0.6;
+        }
       }
 
       depthUpliftLabel = `${uplift.role} · ${uplift.reason} (${uplift.uplift > 1 ? '+' : ''}${((uplift.uplift - 1) * 100).toFixed(0)}%)`;
