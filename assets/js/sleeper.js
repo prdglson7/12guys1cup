@@ -223,7 +223,7 @@ async function computePowerRankings(teams, currentWeek, rosterStrengths = null) 
    Falls back to null if the file isn't there yet. */
 async function getSleeperPlayers() {
   try {
-    const res = await fetch("assets/data/sleeper-players.json", { cache: "default" });
+    const res = await fetch(`assets/data/sleeper-players.json?v=${Math.floor(Date.now()/60000)}`, { cache: "no-cache" });
     if (!res.ok) return null;
     return await res.json();
   } catch (_) { return null; }
