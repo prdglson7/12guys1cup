@@ -4526,6 +4526,45 @@ async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
   let picks = [];
   let previewWeek = 1;   // offseason default
 
+  /* ---------- Sleeper injury overlay ----------
+     Sleeper refreshes every 30 min and is the authoritative source for
+     OUT/IR/Suspended designations. FantasyPros can lag for season-ending
+     injuries (e.g., Achane's torn ACL/IR). Overlay Sleeper onto allPlayers
+     so the start/sit tool correctly auto-sits inactive players. */
+  try {
+    // getSleeperPlayers() returns the full wrapper: { fetched_at, count, players: {...} }
+    // Unwrap defensively — handle both shapes.
+    const spDict = sleeperPlayers?.players
+      ? sleeperPlayers.players
+      : (sleeperPlayers && typeof sleeperPlayers === 'object' ? sleeperPlayers : null);
+    if (spDict) {
+      const sleeperInjByName = new Map();
+      for (const sp of Object.values(spDict)) {
+        if (!sp || typeof sp !== 'object') continue;
+        const spName = sp.full_name || `${sp.first_name || ''} ${sp.last_name || ''}`.trim();
+        if (spName && sp.injury_status) {
+          sleeperInjByName.set(normalizeName(spName), sp.injury_status);
+        }
+      }
+      let overlaid = 0, promoted = 0;
+      allPlayers.forEach(p => {
+        const sleeperStatus = sleeperInjByName.get(normalizeName(p.name));
+        if (!sleeperStatus) return;
+        // Sleeper wins if (a) FP had nothing, OR (b) Sleeper says OUT/IR (authoritative)
+        if (!p._injury) {
+          p._injury = sleeperStatus;
+          overlaid++;
+        } else if (isPlayerOut(sleeperStatus) && !isPlayerOut(p._injury)) {
+          p._injury = sleeperStatus;
+          promoted++;
+        }
+      });
+      console.log(`Sleeper injury overlay: ${overlaid} new + ${promoted} upgraded to OUT`);
+    }
+  } catch (e) {
+    console.log('Sleeper injury overlay failed (non-fatal):', e.message);
+  }
+
   // Build data source status - show what's loaded vs pending
   const statusItems = [];
   if (window._consensusInfo) {
@@ -4773,6 +4812,20 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
       };
     }
 
+    // OUT / IR / SUSPENDED CHECK — authoritative auto-sit
+    // Players marked OUT by any source (Sleeper, FantasyPros, etc.) score 0.
+    // This prevents stale projections from ranking an inactive player ahead of
+    // a healthy one (e.g., Achane IR with torn ACL being recommended to start).
+    if (p._injury && isPlayerOut(p._injury)) {
+      return {
+        total: 0,
+        proj: proj,
+        isOut: true,
+        matchup: { opp: null, stars: 0 },
+        injuryLabel: p._injury,
+      };
+    }
+
     // Injury
     let injuryMult = 1.0;
     let injuryLabel = null;
@@ -4959,8 +5012,8 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
     picksEl.innerHTML = `
       <div class="ss-list">
         ${scored.map((x, i) => `
-          <div class="ss-card ${x.s.isBye ? 'ss-card-bye' : (i === 0 ? 'ss-card-start' : '')}">
-            <div class="ss-card-badge">${x.s.isBye ? '🏖 BYE' : (i === 0 ? '✓ START' : 'SIT')}</div>
+          <div class="ss-card ${x.s.isOut ? 'ss-card-out' : (x.s.isBye ? 'ss-card-bye' : (i === 0 ? 'ss-card-start' : ''))}">
+            <div class="ss-card-badge">${x.s.isOut ? `🚑 ${esc(x.s.injuryLabel || 'OUT')}` : (x.s.isBye ? '🏖 BYE' : (i === 0 ? '✓ START' : 'SIT'))}</div>
             <div class="ss-card-name">${esc(x.p.name)}
               ${x.s.injuryLabel ? `<span class="trade-injury">${esc(x.s.injuryLabel)}</span>` : ''}
             </div>
@@ -5011,6 +5064,27 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
 
     if (scored.length >= 2) {
       const top = scored[0], second = scored[1];
+
+      // OUT / IR OVERRIDE — if a player is OUT, they're an auto-sit
+      const outCount = scored.filter(x => x.s.isOut).length;
+      if (outCount > 0 && !top.s.isOut) {
+        const outNames = scored.filter(x => x.s.isOut)
+          .map(x => `${esc(x.p.name)} (${esc(x.s.injuryLabel || 'OUT')})`).join(', ');
+        verdictEl.innerHTML = `
+          <div class="ss-verdict">
+            <div class="ss-verdict-title">START <strong>${esc(top.p.name)}</strong></div>
+            <div class="ss-verdict-conf">Auto-decision • ${outNames} — not playing</div>
+          </div>`;
+        return;
+      }
+      if (outCount === scored.length) {
+        verdictEl.innerHTML = `
+          <div class="ss-verdict">
+            <div class="ss-verdict-title">⚠️ ALL PLAYERS OUT</div>
+            <div class="ss-verdict-conf">Every player selected is inactive (OUT / IR). Pick from your bench.</div>
+          </div>`;
+        return;
+      }
 
       // BYE WEEK OVERRIDE — if a player is on bye, they're an auto-sit
       const byeCount = scored.filter(x => x.s.isBye).length;
