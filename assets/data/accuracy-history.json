@@ -224,28 +224,28 @@
     "2026_W11": {
       "season": 2026,
       "week": 11,
-      "evaluated_at": "2026-11-29T22:29:14.698856Z",
+      "evaluated_at": "2026-11-30T06:21:42.868405Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 26,
             "mae": 6.96,
-            "rmse": 9.16
+            "rmse": 9.17
           },
           "RB": {
             "count": 52,
-            "mae": 4.7,
+            "mae": 4.68,
             "rmse": 5.94
           },
           "WR": {
             "count": 91,
-            "mae": 5.36,
-            "rmse": 6.86
+            "mae": 5.42,
+            "rmse": 6.9
           },
           "TE": {
             "count": 42,
-            "mae": 4.42,
-            "rmse": 5.59
+            "mae": 4.39,
+            "rmse": 5.56
           },
           "K": {
             "count": 26,
@@ -256,19 +256,19 @@
         "by_source": {
           "fp": {
             "count": 203,
-            "mae": 4.73,
+            "mae": 4.72,
             "rmse": 6.08
           },
           "espn": null,
           "sleeper": {
             "count": 226,
             "mae": 5.29,
-            "rmse": 6.49
+            "rmse": 6.5
           },
           "consensus": {
             "count": 237,
-            "mae": 5.49,
-            "rmse": 6.88
+            "mae": 5.5,
+            "rmse": 6.89
           }
         },
         "top_hits": [
@@ -345,12 +345,12 @@
             "error": -0.4
           },
           {
-            "name": "Keenan Allen",
-            "pos": "WR",
-            "team": "SF",
-            "proj": 6.4,
-            "actual": 6.8,
-            "error": 0.4
+            "name": "C.J. Stroud",
+            "pos": "QB",
+            "team": "HOU",
+            "proj": 21.0,
+            "actual": 20.5,
+            "error": -0.5
           }
         ],
         "top_misses": [
@@ -398,9 +398,9 @@
             "name": "Jack Bech",
             "pos": "WR",
             "team": "LV",
-            "proj": 6.6,
+            "proj": 6.5,
             "actual": 22.8,
-            "error": 16.2
+            "error": 16.3
           },
           {
             "name": "Max Hurleman",
@@ -430,19 +430,19 @@
             "name": "Ashton Jeanty",
             "pos": "RB",
             "team": "LV",
-            "proj": 13.7,
+            "proj": 13.6,
             "actual": 27.9,
-            "error": 14.2
+            "error": 14.3
           }
         ],
         "overall": {
           "count": 237,
-          "mae": 5.49,
-          "rmse": 6.88
+          "mae": 5.5,
+          "rmse": 6.89
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-11-29T22:29:14.698875Z"
+  "updated_at": "2026-11-30T06:21:42.868424Z"
 }
