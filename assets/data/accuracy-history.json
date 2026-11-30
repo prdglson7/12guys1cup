@@ -224,7 +224,7 @@
     "2026_W11": {
       "season": 2026,
       "week": 11,
-      "evaluated_at": "2026-11-30T06:21:42.868405Z",
+      "evaluated_at": "2026-11-30T20:50:53.484435Z",
       "accuracy": {
         "by_position": {
           "QB": {
@@ -234,7 +234,7 @@
           },
           "RB": {
             "count": 52,
-            "mae": 4.68,
+            "mae": 4.69,
             "rmse": 5.94
           },
           "WR": {
@@ -244,8 +244,8 @@
           },
           "TE": {
             "count": 42,
-            "mae": 4.39,
-            "rmse": 5.56
+            "mae": 4.38,
+            "rmse": 5.55
           },
           "K": {
             "count": 26,
@@ -255,15 +255,15 @@
         },
         "by_source": {
           "fp": {
-            "count": 203,
-            "mae": 4.72,
-            "rmse": 6.08
+            "count": 202,
+            "mae": 4.73,
+            "rmse": 6.09
           },
           "espn": null,
           "sleeper": {
             "count": 226,
-            "mae": 5.29,
-            "rmse": 6.5
+            "mae": 5.28,
+            "rmse": 6.49
           },
           "consensus": {
             "count": 237,
@@ -329,6 +329,14 @@
             "error": -0.3
           },
           {
+            "name": "C.J. Stroud",
+            "pos": "QB",
+            "team": "HOU",
+            "proj": 20.9,
+            "actual": 20.5,
+            "error": -0.4
+          },
+          {
             "name": "Jacoby Brissett",
             "pos": "QB",
             "team": "BAL",
@@ -343,14 +351,6 @@
             "proj": 5.4,
             "actual": 5.0,
             "error": -0.4
-          },
-          {
-            "name": "C.J. Stroud",
-            "pos": "QB",
-            "team": "HOU",
-            "proj": 21.0,
-            "actual": 20.5,
-            "error": -0.5
           }
         ],
         "top_misses": [
@@ -444,5 +444,5 @@
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-11-30T06:21:42.868424Z"
+  "updated_at": "2026-11-30T20:50:53.484455Z"
 }
