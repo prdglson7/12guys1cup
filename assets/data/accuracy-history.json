@@ -445,199 +445,191 @@
     "2026_W12": {
       "season": 2026,
       "week": 12,
-      "evaluated_at": "2026-12-01T10:24:50.015811Z",
+      "evaluated_at": "2026-12-02T10:10:28.479607Z",
       "accuracy": {
         "by_position": {
           "QB": {
-            "count": 33,
-            "mae": 7.41,
-            "rmse": 8.93
+            "count": 30,
+            "mae": 8.25,
+            "rmse": 9.75
           },
           "RB": {
-            "count": 58,
-            "mae": 6.43,
-            "rmse": 9.39
+            "count": 52,
+            "mae": 6.1,
+            "rmse": 8.96
           },
           "WR": {
-            "count": 93,
-            "mae": 5.44,
-            "rmse": 7.44
+            "count": 89,
+            "mae": 5.11,
+            "rmse": 7.09
           },
           "TE": {
-            "count": 47,
-            "mae": 4.28,
-            "rmse": 5.33
+            "count": 42,
+            "mae": 4.03,
+            "rmse": 4.85
           },
           "K": {
             "count": 27,
-            "mae": 7.78,
-            "rmse": 7.83
+            "mae": 7.83,
+            "rmse": 7.87
           }
         },
         "by_source": {
           "fp": {
-            "count": 226,
-            "mae": 5.48,
-            "rmse": 7.57
+            "count": 207,
+            "mae": 5.34,
+            "rmse": 7.43
           },
           "espn": null,
           "sleeper": {
-            "count": 227,
-            "mae": 5.9,
-            "rmse": 7.79
+            "count": 228,
+            "mae": 5.71,
+            "rmse": 7.52
           },
           "consensus": {
-            "count": 258,
-            "mae": 5.95,
-            "rmse": 7.85
+            "count": 240,
+            "mae": 5.83,
+            "rmse": 7.68
           }
         },
         "top_hits": [
           {
-            "name": "Pat Bryant",
+            "name": "Tez Johnson",
             "pos": "WR",
-            "team": "DEN",
-            "proj": 8.2,
-            "actual": 8.2,
-            "error": 0.0
+            "team": "TB",
+            "proj": 3.4,
+            "actual": 3.3,
+            "error": -0.1
           },
           {
-            "name": "Tre Tucker",
-            "pos": "WR",
-            "team": "LV",
-            "proj": 3.5,
-            "actual": 3.4,
+            "name": "George Kittle",
+            "pos": "TE",
+            "team": "SF",
+            "proj": 13.6,
+            "actual": 13.5,
             "error": -0.1
           },
           {
             "name": "Harold Fannin Jr.",
             "pos": "TE",
             "team": "CLE",
-            "proj": 11.0,
+            "proj": 10.8,
             "actual": 10.9,
-            "error": -0.1
-          },
-          {
-            "name": "Gunnar Helm",
-            "pos": "TE",
-            "team": "TEN",
-            "proj": 5.6,
-            "actual": 5.5,
-            "error": -0.1
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "team": "ATL",
-            "proj": 17.0,
-            "actual": 16.8,
-            "error": -0.2
-          },
-          {
-            "name": "George Kittle",
-            "pos": "TE",
-            "team": "SF",
-            "proj": 13.3,
-            "actual": 13.5,
-            "error": 0.2
-          },
-          {
-            "name": "Kenyon Sadiq",
-            "pos": "TE",
-            "team": "NYJ",
-            "proj": 3.1,
-            "actual": 2.9,
-            "error": -0.2
-          },
-          {
-            "name": "Tetairoa McMillan",
-            "pos": "WR",
-            "team": "CAR",
-            "proj": 13.4,
-            "actual": 13.7,
-            "error": 0.3
+            "error": 0.1
           },
           {
             "name": "Jaxon Smith-Njigba",
             "pos": "WR",
             "team": "SEA",
-            "proj": 27.2,
+            "proj": 26.6,
             "actual": 26.8,
+            "error": 0.2
+          },
+          {
+            "name": "Gunnar Helm",
+            "pos": "TE",
+            "team": "TEN",
+            "proj": 5.3,
+            "actual": 5.5,
+            "error": 0.2
+          },
+          {
+            "name": "Drake London",
+            "pos": "WR",
+            "team": "ATL",
+            "proj": 17.1,
+            "actual": 16.8,
+            "error": -0.3
+          },
+          {
+            "name": "Kenny Gainwell",
+            "pos": "RB",
+            "team": "TB",
+            "proj": 6.7,
+            "actual": 6.3,
             "error": -0.4
           },
           {
-            "name": "Chimere Dike",
+            "name": "Tetairoa McMillan",
             "pos": "WR",
-            "team": "TEN",
-            "proj": 8.5,
-            "actual": 8.9,
+            "team": "CAR",
+            "proj": 13.3,
+            "actual": 13.7,
+            "error": 0.4
+          },
+          {
+            "name": "Caleb Douglas",
+            "pos": "WR",
+            "team": "MIA",
+            "proj": 8.3,
+            "actual": 7.9,
+            "error": -0.4
+          },
+          {
+            "name": "Pat Bryant",
+            "pos": "WR",
+            "team": "DEN",
+            "proj": 7.8,
+            "actual": 8.2,
             "error": 0.4
           }
         ],
         "top_misses": [
           {
-            "name": "Rhamondre Stevenson",
-            "pos": "RB",
-            "team": "NE",
-            "proj": 13.1,
-            "actual": 42.0,
-            "error": 28.9
-          },
-          {
             "name": "Chuba Hubbard",
             "pos": "RB",
             "team": "CAR",
-            "proj": 15.4,
+            "proj": 15.3,
             "actual": 44.0,
-            "error": 28.6
+            "error": 28.7
+          },
+          {
+            "name": "Rhamondre Stevenson",
+            "pos": "RB",
+            "team": "NE",
+            "proj": 13.5,
+            "actual": 42.0,
+            "error": 28.5
           },
           {
             "name": "DeVonta Smith",
             "pos": "WR",
             "team": "PHI",
-            "proj": 15.2,
+            "proj": 16.0,
             "actual": 43.0,
-            "error": 27.8
-          },
-          {
-            "name": "Jonathan Taylor",
-            "pos": "RB",
-            "team": "IND",
-            "proj": 8.6,
-            "actual": 32.9,
-            "error": 24.3
+            "error": 27.0
           },
           {
             "name": "Jahmyr Gibbs",
             "pos": "RB",
             "team": "DET",
-            "proj": 27.0,
+            "proj": 27.3,
             "actual": 48.2,
-            "error": 21.2
+            "error": 20.9
           },
           {
             "name": "Javonte Williams",
             "pos": "RB",
             "team": "DAL",
-            "proj": 13.9,
+            "proj": 13.8,
             "actual": 33.3,
-            "error": 19.4
-          },
-          {
-            "name": "Josh Allen",
-            "pos": "QB",
-            "team": "BUF",
-            "proj": 21.5,
-            "actual": 3.5,
-            "error": -18.0
+            "error": 19.5
           },
           {
             "name": "Justin Jefferson",
             "pos": "WR",
             "team": "MIN",
-            "proj": 17.5,
+            "proj": 18.1,
             "actual": 0,
-            "error": -17.5
+            "error": -18.1
+          },
+          {
+            "name": "Josh Allen",
+            "pos": "QB",
+            "team": "BUF",
+            "proj": 21.3,
+            "actual": 3.5,
+            "error": -17.8
           },
           {
             "name": "Deshaun Watson",
@@ -651,19 +643,27 @@
             "name": "Jalen Coker",
             "pos": "WR",
             "team": "CAR",
-            "proj": 10.9,
+            "proj": 11.5,
             "actual": 28.2,
-            "error": 17.3
+            "error": 16.7
+          },
+          {
+            "name": "Christian Watson",
+            "pos": "WR",
+            "team": "GB",
+            "proj": 0.0,
+            "actual": 16.5,
+            "error": 16.5
           }
         ],
         "overall": {
-          "count": 258,
-          "mae": 5.95,
-          "rmse": 7.85
+          "count": 240,
+          "mae": 5.83,
+          "rmse": 7.68
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-01T10:24:50.015821Z"
+  "updated_at": "2026-12-02T10:10:28.479626Z"
 }
