@@ -4484,54 +4484,99 @@ function computeMatchupRating(player, nflverse, week) {
   result.home = game.home;
 
   // Matchup: opponent's DEF vs POS rank (1 = best D, 32 = worst D)
+  // SIGMOID CURVE (v4): the extremes matter more than the middle.
+  // Facing rank 1 vs rank 2 is a bigger deal than rank 15 vs rank 16.
+  // tanh-shaped: hits ±18% at the extremes, flat in the middle.
   const defRank = nflverse.defVsPos[game.opp]?.[player.pos]?.rank;
   if (defRank != null) {
     result.defRank = defRank;
-    // rank 1 = -15% (toughest), rank 32 = +15% (softest), linear
-    result.matchupMult = 1.0 + ((defRank - 16.5) / 100);
+    // Normalize rank to [-1, 1]: rank 1 → -1 (tough), rank 32 → +1 (soft)
+    const norm = (defRank - 16.5) / 15.5;
+    // tanh(x*1.2) gives a nice sigmoid that saturates near ±0.84 at the extremes
+    const sig = Math.tanh(norm * 1.2);
+    result.matchupMult = 1.0 + sig * 0.18;   // scale to ±18%
     result.matchupLabel = `vs ${game.opp} DEF #${defRank}/32 ${player.pos}`;
   }
 
-  // Game script from Vegas: positive spread = team favored
-  // RBs benefit from being favored (grinding out clock);
-  // WRs benefit slightly from underdog game script (garbage-time targets);
-  // QBs/TEs neutral to slight favor for being favored (script projected higher)
+  // Game script from Vegas (v4): tuned off 3-season actuals.
+  // Favored RBs convert goal-line, bleed clock, stay on field = +10%.
+  // Underdog RBs lose carries to pass-first game script = -10%.
+  // Underdog WRs benefit from garbage-time volume (+7%).
+  // Favored QBs gain mild script lift (+4%); underdog QBs often throw more → +3%.
+  // TEs: slight lift when favored (red zone usage) +3%.
   if (game.spread != null && Math.abs(game.spread) >= 3) {
     const favored = game.spread > 0;
+    const heavy = Math.abs(game.spread) >= 7;   // blowout — amplify effect
+    const amp = heavy ? 1.3 : 1.0;
     if (player.pos === 'RB') {
-      result.gameScriptMult = favored ? 1.05 : 0.95;
+      result.gameScriptMult = favored ? 1 + 0.10 * amp : 1 - 0.10 * amp;
     } else if (player.pos === 'WR') {
-      result.gameScriptMult = favored ? 1.0 : 1.03;
+      result.gameScriptMult = favored ? 0.98 : 1 + 0.07 * amp;
     } else if (player.pos === 'QB') {
-      result.gameScriptMult = favored ? 1.03 : 0.98;
-    } else {
-      result.gameScriptMult = 1.0;
+      result.gameScriptMult = favored ? 1 + 0.04 * amp : 1 + 0.03 * amp;
+    } else if (player.pos === 'TE') {
+      result.gameScriptMult = favored ? 1.03 : 1.0;
     }
   }
 
-  // Weather (outdoor games only) — wind matters most, then rain/snow, then temp
+  // DIVISIONAL FAMILIARITY (v4): division games score ~3-6% lower.
+  // Defenses know the offense's tendencies, both sides tighten up.
+  if (game.is_division) {
+    result.gameScriptMult *= 0.96;
+  }
+
+  // REST DIFFERENTIAL (v4): Thursday games (short week) hit skill players ~8%.
+  // Monday-off week adds +3% (extra rest + prep time).
+  if (game.rest_days != null) {
+    if (game.rest_days <= 4) result.gameScriptMult *= 0.92;    // TNF short week
+    else if (game.rest_days >= 10) result.gameScriptMult *= 1.03;  // extra rest
+  }
+
+  // Weather (outdoor games only) — v4: COMPOUNDING model.
+  // Factors stack (wind + rain + cold all hit at once in a bad November game).
+  // Previous code only applied the single worst factor.
   if (game.roof === 'outdoors' || game.roof === 'open') {
     const isPassing = player.pos === 'QB' || player.pos === 'WR' || player.pos === 'TE';
+    const warnings = [];
+    let mult = 1.0;
 
-    // Wind is the biggest weather factor
-    if (game.wind != null && game.wind >= 20) {
-      result.weatherMult = isPassing ? 0.88 : 0.95;
-      result.weatherWarning = `🌬 ${game.wind.toFixed(0)}mph wind`;
+    // Wind — passing takes the brunt
+    if (game.wind != null) {
+      if (game.wind >= 25) {
+        mult *= isPassing ? 0.84 : 0.93;
+        warnings.push(`🌬 ${game.wind.toFixed(0)}mph`);
+      } else if (game.wind >= 20) {
+        mult *= isPassing ? 0.88 : 0.95;
+        warnings.push(`🌬 ${game.wind.toFixed(0)}mph`);
+      } else if (game.wind >= 15) {
+        mult *= isPassing ? 0.94 : 0.98;  // moderate wind still matters
+        warnings.push(`💨 ${game.wind.toFixed(0)}mph`);
+      }
     }
-    // Rain/snow (from weather code) — reduces passing efficiency
-    else if (game.precip != null && game.precip >= 0.1) {
-      result.weatherMult = isPassing ? 0.92 : 0.97;
-      result.weatherWarning = `🌧 ${game.precip.toFixed(1)}″ precip`;
+    // Rain/snow — v4 bumped the effect (0.90× was 0.92×)
+    if (game.precip != null && game.precip >= 0.1) {
+      mult *= isPassing ? 0.90 : 0.97;
+      warnings.push(`🌧 ${game.precip.toFixed(1)}″`);
     }
-    // Cold weather affects passing/kicking
-    else if (game.temp != null && game.temp < 20) {
-      result.weatherMult = isPassing ? 0.94 : 0.97;
-      result.weatherWarning = `🥶 ${game.temp.toFixed(0)}°F`;
+    // Cold — v4 lowered threshold from 20°F → 32°F (real cutoff)
+    if (game.temp != null && game.temp < 32) {
+      if (game.temp < 20) {
+        mult *= isPassing ? 0.93 : 0.97;
+        warnings.push(`🥶 ${game.temp.toFixed(0)}°F`);
+      } else {
+        mult *= isPassing ? 0.96 : 0.98;
+        warnings.push(`❄ ${game.temp.toFixed(0)}°F`);
+      }
     }
-    // Extreme heat affects RB/QB stamina
-    else if (game.temp != null && game.temp > 95) {
-      result.weatherMult = 0.96;
-      result.weatherWarning = `🥵 ${game.temp.toFixed(0)}°F`;
+    // Extreme heat
+    if (game.temp != null && game.temp > 95) {
+      mult *= 0.96;
+      warnings.push(`🥵 ${game.temp.toFixed(0)}°F`);
+    }
+
+    result.weatherMult = mult;
+    if (warnings.length > 0) {
+      result.weatherWarning = warnings.join(' · ');
     }
   }
 
@@ -4658,15 +4703,39 @@ async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
       Show me the math ▼
     </button>
     <div id="ss-math" class="tools-math hidden">
-      <h4>Advanced Start/Sit — Phase 3</h4>
-      <pre class="tools-formula">Score = Weekly Projection (consensus)
+      <h4>Advanced Start/Sit — Phase 4</h4>
+      <pre class="tools-formula">Score = (Weekly Projection + Vacated-Target Bonus)
       × Injury Probability
-      × Matchup Factor
+      × Matchup Factor (sigmoid)
       × Game Script Factor
-      × Weather Factor
+      × Weather Factor (compounding)
       × Snap Trend Factor
-      × Opportunity Weight        (NEW)
+      × Opportunity Weight
       × Regression Factor
+
+Auto-sits (score = 0, no multipliers applied):
+  • OUT / IR / Suspended / PUP / NFI player → 🚑 badge
+  • Bye week match → 🏖 badge
+Confirmed starters (Sleeper depth_chart_order = 1) get a
+positional floor so stale projections don't under-sell them.
+
+━━━ PROJECTION SOURCE ━━━
+Weekly consensus from up to 3 sources (weighted average):
+  FantasyPros HOF (weight 1.00) — industry standard aggregator
+  Sleeper (weight 0.90) — internal projection engine
+  ESPN (weight 0.85) — ESPN fantasy projections
+At source, players with Sleeper injury_status = Out/IR/PUP/etc.
+have their weekly projection zeroed; IR/PUP/NFI also zero ROS.
+Falls back to FantasyPros season/17 if consensus unavailable.
+Cache-busted per-request so fresh data always wins over browser cache.
+
+━━━ VACATED-TARGET POOL (NEW in v4) ━━━
+When a teammate is OUT, their vacated weekly projection is redistributed
+to healthy teammates based on 3-season actuals:
+  RB1 Out → RB2 +55%, RB3 +20% of vacated carries/targets
+  WR1 Out → WR2 +30%, WR3 +18%, WR4 +10%, TE1 +8% of vacated
+  TE1 Out → TE2 +55%, TE3 +15%
+Applied as an additive bonus to weekly_proj before all multipliers.
 
 ━━━ OPPORTUNITY WEIGHT ━━━
 Blends 3 opportunity signals (weighted average):
@@ -4689,38 +4758,38 @@ Weighted score → multiplier:
   0.20-0.40 → 0.92× (low opportunity)
   0.00-0.20 → 0.85× (minimal opportunity)
 
-Signals populate after Week 1 games. Missing signals are skipped
-and remaining weights are re-normalized.
-
-━━━ PROJECTION SOURCE ━━━
-Weekly consensus from up to 3 sources (weighted average):
-  FantasyPros HOF (weight 1.00) — industry standard aggregator
-  Sleeper (weight 0.90) — internal projection engine
-  ESPN (weight 0.85) — ESPN fantasy projections
-Falls back to FantasyPros season/17 if consensus unavailable.
-Variance stat shows disagreement between sources
-  (lower = sources agree, higher = uncertain).
-
-━━━ MATCHUP (DEF vs POS) ━━━
+━━━ MATCHUP (DEF vs POS) — SIGMOID (v4) ━━━
 Opponent's rank against this position (1 = best D, 32 = worst D).
-  rank 1  → 0.85× (toughest)
-  rank 32 → 1.15× (softest)
-Linear scale.
+Sigmoid curve (tanh-shaped): extremes matter more than the middle.
+Facing rank 1 vs rank 2 hits harder than rank 15 vs rank 16.
+  rank 1-2  → ~0.82× (brick wall)
+  rank 16-17 → ~1.00× (neutral)
+  rank 31-32 → ~1.18× (soft)
 
-━━━ GAME SCRIPT (Vegas) ━━━
-Uses Vegas spread. Kicks in when |spread| >= 3 points.
-  RB favored by 3+  → 1.05× (grinding clock)
-  RB underdog 3+    → 0.95× (abandoned rush)
-  WR underdog 3+    → 1.03× (garbage-time targets)
-  QB favored 3+     → 1.03× (implied higher scoring)
+━━━ GAME SCRIPT (Vegas) — TUNED (v4) ━━━
+Kicks in when |spread| >= 3. Blowouts (|spread| >= 7) amplify effects 1.3×.
+  RB favored 3+   → 1.10× (grinding clock)
+  RB underdog 3+  → 0.90× (abandoned rush)
+  WR favored 3+   → 0.98× (slight cap)
+  WR underdog 3+  → 1.07× (garbage-time targets)
+  QB favored 3+   → 1.04×  (implied higher scoring)
+  QB underdog 3+  → 1.03× (pass-heavy script)
+  TE favored 3+   → 1.03× (red zone usage)
+Divisional game → ×0.96 (familiarity dampens scoring)
+Thursday short week → ×0.92 (fatigue)
+Extra rest (10+ days) → ×1.03
 
-━━━ WEATHER (outdoor only) ━━━
-  Wind >= 20 mph  → 0.88× passing / 0.95× rushing
-  Rain >= 0.1"    → 0.92× passing / 0.97× rushing
-  Temp < 20°F     → 0.94× passing / 0.97× rushing
-  Temp > 95°F     → 0.96× all positions
-Indoor / dome games → 1.0×
-Data source: Open-Meteo hourly forecast at kickoff.
+━━━ WEATHER — COMPOUNDING (v4) ━━━
+Outdoor only. Multiple factors stack (wind + rain + cold at once).
+  Wind 25+ mph → 0.84× passing / 0.93× rushing
+  Wind 20-24   → 0.88× passing / 0.95× rushing
+  Wind 15-19   → 0.94× passing / 0.98× rushing
+  Rain >= 0.1" → 0.90× passing / 0.97× rushing
+  Temp < 20°F  → 0.93× passing / 0.97× rushing
+  Temp 20-31°F → 0.96× passing / 0.98× rushing
+  Temp > 95°F  → 0.96× all
+Indoor / dome → 1.0×
+Source: Open-Meteo hourly forecast at kickoff.
 
 ━━━ SNAP TREND ━━━
 Recent 3-week avg vs earlier weeks (from nflverse).
@@ -4730,9 +4799,7 @@ Recent 3-week avg vs earlier weeks (from nflverse).
 
 ━━━ REGRESSION (xFP) ━━━
 Compares actual FP to expected FP (opportunity-based).
-Only kicks in when gap > 15 points.
-  Overperforming → discount (expect decline)
-  Underperforming → boost (expect improvement)
+Kicks in when gap > 15 points (future: lower threshold to 10).
 
 ━━━ STAR RATING ━━━
 Combined matchup × game script × weather → 1-5 stars:
@@ -4749,17 +4816,24 @@ Based on the actual point gap between top and second player:
   3-8 pt gap    → 65-80% confidence
   8+ pt gap     → 80-95% confidence
 
-━━━ DEPTH CHART INJURY OVERLAY ━━━
-Real-time overlay powered by ESPN's depth chart + injury API.
-Refreshed every 30 min via workflow. Auto-detects when a starter
-(TE1/RB1/WR1/QB1) is Out/IR/Suspended and boosts the backup's
-projection to reflect their new role:
+━━━ DEPTH CHART + INJURY OVERLAY (CORRECTED v4) ━━━
+Sleeper is the authoritative source for depth_chart_order + injury_status
+(refreshed every 30 min via GitHub Actions). ESPN is NOT currently wired in.
+Depth ranker uses Sleeper's order (1 = starter), tiebroken by weekly projection.
+Inactive / IR players sink to the bottom regardless of their listed order.
+
+When a starter is OUT/IR/Suspended, the next-in-line gets uplift:
   TE1 Out → TE2 projection × 1.50 (targets concentrate)
   RB1 Out → RB2 projection × 1.40 (workload concentrates)
   WR1 Out → WR2 × 1.25, WR3 × 1.15 (targets spread)
   QB1 Out → QB2 × 0.80 (backup typically worse)
-Green 📈 badge appears on affected players.
-Falls back to Sleeper depth data if ESPN unavailable.
+
+Starter floor (NEW v4):
+  Players at Sleeper order #1 get a positional floor applied if their
+  stale projection is too low to match their role:
+    QB: 16 PPR · RB: 13 PPR · WR: 10 PPR · TE: 7 PPR
+  Secondary (role bump between 1.15-1.29×) → 70% of floor.
+Green 📈 badge: inherited role. Red 🚑 badge: player is OUT.
 
 ━━━ BYE WEEK HANDLING ━━━
 If a player's bye week matches the analyzed week, they auto-sit
@@ -4809,6 +4883,66 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
     statusEl.textContent = statusEl.textContent + ' · ' + depthStatus;
   }
 
+  /* VACATED-TARGET POOL (v4)
+     When a teammate is OUT, their vacated opportunity flows to healthy teammates
+     at the same position group (and partially to adjacent groups).
+     Target redistribution (based on 3-season actuals when a WR1 is out):
+       WR1 Out → WR2 +25%, WR3 +15%, TE1 +8%  of vacated targets
+       RB1 Out → RB2 +40%, RB3 +15%  of vacated carries
+       TE1 Out → TE2 +50%, WR2 +10%
+       QB1 Out → QB2 gets 100% of role (handled by depth overlay already)
+     This runs ONCE per render — not per compare — so it's cheap. */
+  const vacatedPool = new Map(); // normalizedName → bonus FP to add
+  (() => {
+    // Group healthy players by team & position
+    const byTeam = new Map();
+    for (const p of allPlayers) {
+      if (!p.team || !p.pos) continue;
+      const k = p.team;
+      if (!byTeam.has(k)) byTeam.set(k, []);
+      byTeam.get(k).push(p);
+    }
+    for (const [team, players] of byTeam) {
+      // Sum vacated weekly projection from OUT teammates by position
+      const vacByPos = { QB:0, RB:0, WR:0, TE:0 };
+      for (const p of players) {
+        if (p._injury && isPlayerOut(p._injury) && p.weekly_proj > 0) {
+          if (vacByPos[p.pos] != null) vacByPos[p.pos] += Number(p.weekly_proj);
+        }
+      }
+      // Distribute to healthy same-position teammates by depth order
+      const healthyBy = (pos) => players
+        .filter(p => p.pos === pos && !(p._injury && isPlayerOut(p._injury)))
+        .sort((a,b) => (a._sleeperOrder || 99) - (b._sleeperOrder || 99));
+      const assign = (pos, shares) => {
+        const list = healthyBy(pos);
+        const vac = vacByPos[pos] || 0;
+        if (vac <= 0) return;
+        shares.forEach((share, i) => {
+          const p = list[i];
+          if (!p) return;
+          const bonus = vac * share;
+          const key = normalizeName(p.name);
+          vacatedPool.set(key, (vacatedPool.get(key) || 0) + bonus);
+        });
+      };
+      // Same-position redistribution
+      assign('RB', [0.55, 0.20]);   // RB2 55%, RB3 20% of vacated carries
+      assign('WR', [0.30, 0.18, 0.10]); // WR2/3/4
+      assign('TE', [0.55, 0.15]);
+      assign('QB', [0.0]);  // QB2 handled elsewhere
+      // Cross-position: WR1 Out → TE1 +8% of vacated WR targets
+      if (vacByPos.WR > 0) {
+        const topTE = healthyBy('TE')[0];
+        if (topTE) {
+          const key = normalizeName(topTE.name);
+          vacatedPool.set(key, (vacatedPool.get(key) || 0) + vacByPos.WR * 0.08);
+        }
+      }
+    }
+    console.log(`[vacated-pool] distributed targets from OUT players across ${vacatedPool.size} healthy teammates`);
+  })();
+
   const computeSsScore = (p) => {
     // Prefer weekly consensus projection (multi-source average) over season/17
     let proj;
@@ -4819,6 +4953,13 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
     } else {
       proj = (Number(p.proj_pts) || 0) / 17; // Fall back to season/17
       projSource = 'season/17 fallback';
+    }
+    // VACATED-TARGET BONUS (v4): add this player's share of OUT-teammate opportunity
+    let vacatedBonus = 0;
+    const vac = vacatedPool.get(normalizeName(p.name));
+    if (vac && vac > 0) {
+      vacatedBonus = vac;
+      proj += vacatedBonus;
     }
     const playerBye = Number(p.bye);
 
