@@ -445,7 +445,7 @@
     "2026_W12": {
       "season": 2026,
       "week": 12,
-      "evaluated_at": "2026-12-04T08:52:11.157007Z",
+      "evaluated_at": "2026-12-04T18:44:53.906139Z",
       "accuracy": {
         "by_position": {
           "QB": {
@@ -455,44 +455,52 @@
           },
           "RB": {
             "count": 53,
-            "mae": 6.11,
-            "rmse": 8.72
+            "mae": 6.03,
+            "rmse": 8.64
           },
           "WR": {
-            "count": 91,
-            "mae": 4.81,
-            "rmse": 6.76
+            "count": 92,
+            "mae": 4.78,
+            "rmse": 6.71
           },
           "TE": {
             "count": 44,
-            "mae": 3.85,
-            "rmse": 4.52
+            "mae": 3.88,
+            "rmse": 4.55
           },
           "K": {
             "count": 27,
             "mae": 7.81,
-            "rmse": 7.85
+            "rmse": 7.84
           }
         },
         "by_source": {
           "fp": {
-            "count": 211,
+            "count": 212,
             "mae": 5.2,
-            "rmse": 7.2
+            "rmse": 7.17
           },
           "espn": null,
           "sleeper": {
             "count": 232,
-            "mae": 5.66,
-            "rmse": 7.46
+            "mae": 5.65,
+            "rmse": 7.41
           },
           "consensus": {
-            "count": 246,
-            "mae": 5.66,
-            "rmse": 7.43
+            "count": 247,
+            "mae": 5.63,
+            "rmse": 7.39
           }
         },
         "top_hits": [
+          {
+            "name": "Cam Skattebo",
+            "pos": "RB",
+            "team": "NYG",
+            "proj": 7.3,
+            "actual": 7.3,
+            "error": 0.0
+          },
           {
             "name": "Tez Johnson",
             "pos": "WR",
@@ -502,11 +510,11 @@
             "error": 0.0
           },
           {
-            "name": "George Kittle",
+            "name": "Harold Fannin Jr.",
             "pos": "TE",
-            "team": "SF",
-            "proj": 13.5,
-            "actual": 13.5,
+            "team": "CLE",
+            "proj": 10.9,
+            "actual": 10.9,
             "error": 0.0
           },
           {
@@ -518,11 +526,19 @@
             "error": -0.1
           },
           {
-            "name": "Harold Fannin Jr.",
+            "name": "George Kittle",
             "pos": "TE",
-            "team": "CLE",
-            "proj": 10.7,
-            "actual": 10.9,
+            "team": "SF",
+            "proj": 13.4,
+            "actual": 13.5,
+            "error": 0.1
+          },
+          {
+            "name": "Stefon Diggs",
+            "pos": "WR",
+            "team": "WAS",
+            "proj": 13.4,
+            "actual": 13.6,
             "error": 0.2
           },
           {
@@ -542,36 +558,20 @@
             "error": -0.3
           },
           {
-            "name": "Tetairoa McMillan",
-            "pos": "WR",
-            "team": "CAR",
-            "proj": 13.4,
-            "actual": 13.7,
-            "error": 0.3
-          },
-          {
-            "name": "Stefon Diggs",
-            "pos": "WR",
-            "team": "WAS",
-            "proj": 13.3,
-            "actual": 13.6,
-            "error": 0.3
-          },
-          {
-            "name": "Jaylen Waddle",
-            "pos": "WR",
-            "team": "DEN",
-            "proj": 10.6,
-            "actual": 10.3,
-            "error": -0.3
-          },
-          {
             "name": "Pat Bryant",
             "pos": "WR",
             "team": "DEN",
             "proj": 7.9,
             "actual": 8.2,
             "error": 0.3
+          },
+          {
+            "name": "Tetairoa McMillan",
+            "pos": "WR",
+            "team": "CAR",
+            "proj": 13.3,
+            "actual": 13.7,
+            "error": 0.4
           }
         ],
         "top_misses": [
@@ -579,33 +579,33 @@
             "name": "Chuba Hubbard",
             "pos": "RB",
             "team": "CAR",
-            "proj": 16.0,
+            "proj": 15.9,
             "actual": 44.0,
-            "error": 28.0
+            "error": 28.1
           },
           {
             "name": "Rhamondre Stevenson",
             "pos": "RB",
             "team": "NE",
-            "proj": 14.3,
+            "proj": 14.2,
             "actual": 42.0,
-            "error": 27.7
+            "error": 27.8
           },
           {
             "name": "DeVonta Smith",
             "pos": "WR",
             "team": "PHI",
-            "proj": 16.3,
+            "proj": 16.2,
             "actual": 43.0,
-            "error": 26.7
+            "error": 26.8
           },
           {
             "name": "Jahmyr Gibbs",
             "pos": "RB",
             "team": "DET",
-            "proj": 27.2,
+            "proj": 27.3,
             "actual": 48.2,
-            "error": 21.0
+            "error": 20.9
           },
           {
             "name": "Javonte Williams",
@@ -619,9 +619,9 @@
             "name": "Justin Jefferson",
             "pos": "WR",
             "team": "MIN",
-            "proj": 18.2,
+            "proj": 17.8,
             "actual": 0,
-            "error": -18.2
+            "error": -17.8
           },
           {
             "name": "Josh Allen",
@@ -643,9 +643,9 @@
             "name": "Jalen Coker",
             "pos": "WR",
             "team": "CAR",
-            "proj": 11.4,
+            "proj": 11.5,
             "actual": 28.2,
-            "error": 16.8
+            "error": 16.7
           },
           {
             "name": "Xavier Gipson",
@@ -657,13 +657,13 @@
           }
         ],
         "overall": {
-          "count": 246,
-          "mae": 5.66,
-          "rmse": 7.43
+          "count": 247,
+          "mae": 5.63,
+          "rmse": 7.39
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-04T08:52:11.157023Z"
+  "updated_at": "2026-12-04T18:44:53.906183Z"
 }
