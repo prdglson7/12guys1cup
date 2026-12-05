@@ -445,7 +445,7 @@
     "2026_W12": {
       "season": 2026,
       "week": 12,
-      "evaluated_at": "2026-12-05T02:16:24.287950Z",
+      "evaluated_at": "2026-12-05T12:56:56.007912Z",
       "accuracy": {
         "by_position": {
           "QB": {
@@ -455,18 +455,18 @@
           },
           "RB": {
             "count": 52,
-            "mae": 6.24,
-            "rmse": 8.8
+            "mae": 6.21,
+            "rmse": 8.76
           },
           "WR": {
             "count": 92,
-            "mae": 5.06,
-            "rmse": 7.03
+            "mae": 5.08,
+            "rmse": 7.04
           },
           "TE": {
             "count": 44,
-            "mae": 4.1,
-            "rmse": 4.84
+            "mae": 4.12,
+            "rmse": 4.85
           },
           "K": {
             "count": 27,
@@ -494,12 +494,20 @@
         },
         "top_hits": [
           {
+            "name": "Jakobi Meyers",
+            "pos": "WR",
+            "team": "JAC",
+            "proj": 11.9,
+            "actual": 12.0,
+            "error": 0.1
+          },
+          {
             "name": "Tez Johnson",
             "pos": "WR",
             "team": "TB",
-            "proj": 3.3,
+            "proj": 3.4,
             "actual": 3.3,
-            "error": 0.0
+            "error": -0.1
           },
           {
             "name": "Cyrus Allen",
@@ -518,30 +526,6 @@
             "error": -0.2
           },
           {
-            "name": "Jakobi Meyers",
-            "pos": "WR",
-            "team": "JAC",
-            "proj": 11.8,
-            "actual": 12.0,
-            "error": 0.2
-          },
-          {
-            "name": "Pat Bryant",
-            "pos": "WR",
-            "team": "DEN",
-            "proj": 8.0,
-            "actual": 8.2,
-            "error": 0.2
-          },
-          {
-            "name": "Harold Fannin Jr.",
-            "pos": "TE",
-            "team": "CLE",
-            "proj": 10.7,
-            "actual": 10.9,
-            "error": 0.2
-          },
-          {
             "name": "Stefon Diggs",
             "pos": "WR",
             "team": "WAS",
@@ -550,12 +534,20 @@
             "error": 0.3
           },
           {
-            "name": "Jaxon Smith-Njigba",
+            "name": "Pat Bryant",
             "pos": "WR",
-            "team": "SEA",
-            "proj": 26.4,
-            "actual": 26.8,
-            "error": 0.4
+            "team": "DEN",
+            "proj": 7.9,
+            "actual": 8.2,
+            "error": 0.3
+          },
+          {
+            "name": "Harold Fannin Jr.",
+            "pos": "TE",
+            "team": "CLE",
+            "proj": 10.6,
+            "actual": 10.9,
+            "error": 0.3
           },
           {
             "name": "Tetairoa McMillan",
@@ -564,6 +556,14 @@
             "proj": 13.3,
             "actual": 13.7,
             "error": 0.4
+          },
+          {
+            "name": "Jaylen Waddle",
+            "pos": "WR",
+            "team": "DEN",
+            "proj": 10.7,
+            "actual": 10.3,
+            "error": -0.4
           },
           {
             "name": "Harrison Wallace III",
@@ -603,17 +603,17 @@
             "name": "Jahmyr Gibbs",
             "pos": "RB",
             "team": "DET",
-            "proj": 27.3,
+            "proj": 27.4,
             "actual": 48.2,
-            "error": 20.9
+            "error": 20.8
           },
           {
             "name": "Javonte Williams",
             "pos": "RB",
             "team": "DAL",
-            "proj": 14.1,
+            "proj": 14.2,
             "actual": 33.3,
-            "error": 19.2
+            "error": 19.1
           },
           {
             "name": "Josh Allen",
@@ -627,9 +627,9 @@
             "name": "Justin Jefferson",
             "pos": "WR",
             "team": "MIN",
-            "proj": 17.6,
+            "proj": 17.5,
             "actual": 0,
-            "error": -17.6
+            "error": -17.5
           },
           {
             "name": "Deshaun Watson",
@@ -640,20 +640,20 @@
             "error": 17.4
           },
           {
+            "name": "Jalen Coker",
+            "pos": "WR",
+            "team": "CAR",
+            "proj": 11.3,
+            "actual": 28.2,
+            "error": 16.9
+          },
+          {
             "name": "Deebo Samuel Sr.",
             "pos": "WR",
             "team": "SF",
             "proj": 0.0,
             "actual": 16.9,
             "error": 16.9
-          },
-          {
-            "name": "Jalen Coker",
-            "pos": "WR",
-            "team": "CAR",
-            "proj": 11.5,
-            "actual": 28.2,
-            "error": 16.7
           }
         ],
         "overall": {
@@ -665,5 +665,5 @@
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-05T02:16:24.287966Z"
+  "updated_at": "2026-12-05T12:56:56.007928Z"
 }
