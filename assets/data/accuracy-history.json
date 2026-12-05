@@ -445,62 +445,54 @@
     "2026_W12": {
       "season": 2026,
       "week": 12,
-      "evaluated_at": "2026-12-05T12:56:56.007912Z",
+      "evaluated_at": "2026-12-05T21:43:41.146196Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
-            "mae": 7.98,
-            "rmse": 9.45
+            "mae": 7.92,
+            "rmse": 9.41
           },
           "RB": {
             "count": 52,
-            "mae": 6.21,
-            "rmse": 8.76
+            "mae": 6.2,
+            "rmse": 8.75
           },
           "WR": {
             "count": 92,
-            "mae": 5.08,
-            "rmse": 7.04
+            "mae": 5.09,
+            "rmse": 7.03
           },
           "TE": {
             "count": 44,
             "mae": 4.12,
-            "rmse": 4.85
+            "rmse": 4.86
           },
           "K": {
             "count": 27,
-            "mae": 7.79,
+            "mae": 7.78,
             "rmse": 7.82
           }
         },
         "by_source": {
           "fp": {
-            "count": 206,
-            "mae": 5.25,
-            "rmse": 7.23
+            "count": 204,
+            "mae": 5.22,
+            "rmse": 7.2
           },
           "espn": null,
           "sleeper": {
-            "count": 228,
-            "mae": 5.71,
-            "rmse": 7.47
+            "count": 227,
+            "mae": 5.72,
+            "rmse": 7.48
           },
           "consensus": {
             "count": 246,
-            "mae": 5.81,
-            "rmse": 7.55
+            "mae": 5.8,
+            "rmse": 7.54
           }
         },
         "top_hits": [
-          {
-            "name": "Jakobi Meyers",
-            "pos": "WR",
-            "team": "JAC",
-            "proj": 11.9,
-            "actual": 12.0,
-            "error": 0.1
-          },
           {
             "name": "Tez Johnson",
             "pos": "WR",
@@ -526,20 +518,20 @@
             "error": -0.2
           },
           {
-            "name": "Stefon Diggs",
+            "name": "Jakobi Meyers",
             "pos": "WR",
-            "team": "WAS",
-            "proj": 13.3,
-            "actual": 13.6,
-            "error": 0.3
+            "team": "JAC",
+            "proj": 11.8,
+            "actual": 12.0,
+            "error": 0.2
           },
           {
             "name": "Pat Bryant",
             "pos": "WR",
             "team": "DEN",
-            "proj": 7.9,
+            "proj": 8.0,
             "actual": 8.2,
-            "error": 0.3
+            "error": 0.2
           },
           {
             "name": "Harold Fannin Jr.",
@@ -558,20 +550,28 @@
             "error": 0.4
           },
           {
-            "name": "Jaylen Waddle",
-            "pos": "WR",
-            "team": "DEN",
-            "proj": 10.7,
-            "actual": 10.3,
-            "error": -0.4
-          },
-          {
             "name": "Harrison Wallace III",
             "pos": "WR",
             "team": "ARI",
             "proj": 6.3,
             "actual": 5.9,
             "error": -0.4
+          },
+          {
+            "name": "Trevor Lawrence",
+            "pos": "QB",
+            "team": "JAC",
+            "proj": 16.9,
+            "actual": 16.4,
+            "error": -0.5
+          },
+          {
+            "name": "Christian Watson",
+            "pos": "WR",
+            "team": "GB",
+            "proj": 16.0,
+            "actual": 16.5,
+            "error": 0.5
           }
         ],
         "top_misses": [
@@ -603,17 +603,17 @@
             "name": "Jahmyr Gibbs",
             "pos": "RB",
             "team": "DET",
-            "proj": 27.4,
+            "proj": 27.5,
             "actual": 48.2,
-            "error": 20.8
+            "error": 20.7
           },
           {
             "name": "Javonte Williams",
             "pos": "RB",
             "team": "DAL",
-            "proj": 14.2,
+            "proj": 14.3,
             "actual": 33.3,
-            "error": 19.1
+            "error": 19.0
           },
           {
             "name": "Josh Allen",
@@ -658,12 +658,12 @@
         ],
         "overall": {
           "count": 246,
-          "mae": 5.81,
-          "rmse": 7.55
+          "mae": 5.8,
+          "rmse": 7.54
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-05T12:56:56.007928Z"
+  "updated_at": "2026-12-05T21:43:41.146213Z"
 }
