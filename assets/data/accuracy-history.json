@@ -445,76 +445,60 @@
     "2026_W12": {
       "season": 2026,
       "week": 12,
-      "evaluated_at": "2026-12-04T18:44:53.906139Z",
+      "evaluated_at": "2026-12-05T02:16:24.287950Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
-            "mae": 8.06,
-            "rmse": 9.51
+            "mae": 7.98,
+            "rmse": 9.45
           },
           "RB": {
-            "count": 53,
-            "mae": 6.03,
-            "rmse": 8.64
+            "count": 52,
+            "mae": 6.24,
+            "rmse": 8.8
           },
           "WR": {
             "count": 92,
-            "mae": 4.78,
-            "rmse": 6.71
+            "mae": 5.06,
+            "rmse": 7.03
           },
           "TE": {
             "count": 44,
-            "mae": 3.88,
-            "rmse": 4.55
+            "mae": 4.1,
+            "rmse": 4.84
           },
           "K": {
             "count": 27,
-            "mae": 7.81,
-            "rmse": 7.84
+            "mae": 7.79,
+            "rmse": 7.82
           }
         },
         "by_source": {
           "fp": {
-            "count": 212,
-            "mae": 5.2,
-            "rmse": 7.17
+            "count": 206,
+            "mae": 5.25,
+            "rmse": 7.23
           },
           "espn": null,
           "sleeper": {
-            "count": 232,
-            "mae": 5.65,
-            "rmse": 7.41
+            "count": 228,
+            "mae": 5.71,
+            "rmse": 7.47
           },
           "consensus": {
-            "count": 247,
-            "mae": 5.63,
-            "rmse": 7.39
+            "count": 246,
+            "mae": 5.81,
+            "rmse": 7.55
           }
         },
         "top_hits": [
-          {
-            "name": "Cam Skattebo",
-            "pos": "RB",
-            "team": "NYG",
-            "proj": 7.3,
-            "actual": 7.3,
-            "error": 0.0
-          },
           {
             "name": "Tez Johnson",
             "pos": "WR",
             "team": "TB",
             "proj": 3.3,
             "actual": 3.3,
-            "error": 0.0
-          },
-          {
-            "name": "Harold Fannin Jr.",
-            "pos": "TE",
-            "team": "CLE",
-            "proj": 10.9,
-            "actual": 10.9,
             "error": 0.0
           },
           {
@@ -526,44 +510,52 @@
             "error": -0.1
           },
           {
-            "name": "George Kittle",
-            "pos": "TE",
-            "team": "SF",
-            "proj": 13.4,
-            "actual": 13.5,
-            "error": 0.1
-          },
-          {
-            "name": "Stefon Diggs",
-            "pos": "WR",
-            "team": "WAS",
-            "proj": 13.4,
-            "actual": 13.6,
-            "error": 0.2
-          },
-          {
-            "name": "Jaxon Smith-Njigba",
-            "pos": "WR",
-            "team": "SEA",
-            "proj": 26.5,
-            "actual": 26.8,
-            "error": 0.3
-          },
-          {
             "name": "Drake London",
             "pos": "WR",
             "team": "ATL",
-            "proj": 17.1,
+            "proj": 17.0,
             "actual": 16.8,
-            "error": -0.3
+            "error": -0.2
+          },
+          {
+            "name": "Jakobi Meyers",
+            "pos": "WR",
+            "team": "JAC",
+            "proj": 11.8,
+            "actual": 12.0,
+            "error": 0.2
           },
           {
             "name": "Pat Bryant",
             "pos": "WR",
             "team": "DEN",
-            "proj": 7.9,
+            "proj": 8.0,
             "actual": 8.2,
+            "error": 0.2
+          },
+          {
+            "name": "Harold Fannin Jr.",
+            "pos": "TE",
+            "team": "CLE",
+            "proj": 10.7,
+            "actual": 10.9,
+            "error": 0.2
+          },
+          {
+            "name": "Stefon Diggs",
+            "pos": "WR",
+            "team": "WAS",
+            "proj": 13.3,
+            "actual": 13.6,
             "error": 0.3
+          },
+          {
+            "name": "Jaxon Smith-Njigba",
+            "pos": "WR",
+            "team": "SEA",
+            "proj": 26.4,
+            "actual": 26.8,
+            "error": 0.4
           },
           {
             "name": "Tetairoa McMillan",
@@ -572,6 +564,14 @@
             "proj": 13.3,
             "actual": 13.7,
             "error": 0.4
+          },
+          {
+            "name": "Harrison Wallace III",
+            "pos": "WR",
+            "team": "ARI",
+            "proj": 6.3,
+            "actual": 5.9,
+            "error": -0.4
           }
         ],
         "top_misses": [
@@ -595,9 +595,9 @@
             "name": "DeVonta Smith",
             "pos": "WR",
             "team": "PHI",
-            "proj": 16.2,
+            "proj": 16.3,
             "actual": 43.0,
-            "error": 26.8
+            "error": 26.7
           },
           {
             "name": "Jahmyr Gibbs",
@@ -616,19 +616,19 @@
             "error": 19.2
           },
           {
-            "name": "Justin Jefferson",
-            "pos": "WR",
-            "team": "MIN",
-            "proj": 17.8,
-            "actual": 0,
-            "error": -17.8
-          },
-          {
             "name": "Josh Allen",
             "pos": "QB",
             "team": "BUF",
             "proj": 21.1,
             "actual": 3.5,
+            "error": -17.6
+          },
+          {
+            "name": "Justin Jefferson",
+            "pos": "WR",
+            "team": "MIN",
+            "proj": 17.6,
+            "actual": 0,
             "error": -17.6
           },
           {
@@ -640,30 +640,30 @@
             "error": 17.4
           },
           {
+            "name": "Deebo Samuel Sr.",
+            "pos": "WR",
+            "team": "SF",
+            "proj": 0.0,
+            "actual": 16.9,
+            "error": 16.9
+          },
+          {
             "name": "Jalen Coker",
             "pos": "WR",
             "team": "CAR",
             "proj": 11.5,
             "actual": 28.2,
             "error": 16.7
-          },
-          {
-            "name": "Xavier Gipson",
-            "pos": "WR",
-            "team": "NYG",
-            "proj": 0.5,
-            "actual": 16.9,
-            "error": 16.4
           }
         ],
         "overall": {
-          "count": 247,
-          "mae": 5.63,
-          "rmse": 7.39
+          "count": 246,
+          "mae": 5.81,
+          "rmse": 7.55
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-04T18:44:53.906183Z"
+  "updated_at": "2026-12-05T02:16:24.287966Z"
 }
