@@ -445,62 +445,54 @@
     "2026_W12": {
       "season": 2026,
       "week": 12,
-      "evaluated_at": "2026-12-05T21:43:41.146196Z",
+      "evaluated_at": "2026-12-06T02:58:39.740551Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
-            "mae": 7.92,
-            "rmse": 9.41
+            "mae": 7.9,
+            "rmse": 9.4
           },
           "RB": {
             "count": 52,
-            "mae": 6.2,
-            "rmse": 8.75
+            "mae": 6.25,
+            "rmse": 8.78
           },
           "WR": {
             "count": 92,
-            "mae": 5.09,
+            "mae": 5.08,
             "rmse": 7.03
           },
           "TE": {
-            "count": 44,
-            "mae": 4.12,
-            "rmse": 4.86
+            "count": 45,
+            "mae": 4.06,
+            "rmse": 4.81
           },
           "K": {
             "count": 27,
-            "mae": 7.78,
+            "mae": 7.79,
             "rmse": 7.82
           }
         },
         "by_source": {
           "fp": {
-            "count": 204,
+            "count": 205,
             "mae": 5.22,
             "rmse": 7.2
           },
           "espn": null,
           "sleeper": {
-            "count": 227,
-            "mae": 5.72,
-            "rmse": 7.48
+            "count": 228,
+            "mae": 5.7,
+            "rmse": 7.46
           },
           "consensus": {
-            "count": 246,
-            "mae": 5.8,
-            "rmse": 7.54
+            "count": 247,
+            "mae": 5.79,
+            "rmse": 7.53
           }
         },
         "top_hits": [
-          {
-            "name": "Tez Johnson",
-            "pos": "WR",
-            "team": "TB",
-            "proj": 3.4,
-            "actual": 3.3,
-            "error": -0.1
-          },
           {
             "name": "Cyrus Allen",
             "pos": "WR",
@@ -534,12 +526,12 @@
             "error": 0.2
           },
           {
-            "name": "Harold Fannin Jr.",
-            "pos": "TE",
-            "team": "CLE",
-            "proj": 10.6,
-            "actual": 10.9,
-            "error": 0.3
+            "name": "Tez Johnson",
+            "pos": "WR",
+            "team": "TB",
+            "proj": 3.6,
+            "actual": 3.3,
+            "error": -0.3
           },
           {
             "name": "Tetairoa McMillan",
@@ -556,6 +548,14 @@
             "proj": 6.3,
             "actual": 5.9,
             "error": -0.4
+          },
+          {
+            "name": "Harold Fannin Jr.",
+            "pos": "TE",
+            "team": "CLE",
+            "proj": 10.5,
+            "actual": 10.9,
+            "error": 0.4
           },
           {
             "name": "Trevor Lawrence",
@@ -595,9 +595,9 @@
             "name": "DeVonta Smith",
             "pos": "WR",
             "team": "PHI",
-            "proj": 16.3,
+            "proj": 16.2,
             "actual": 43.0,
-            "error": 26.7
+            "error": 26.8
           },
           {
             "name": "Jahmyr Gibbs",
@@ -657,13 +657,13 @@
           }
         ],
         "overall": {
-          "count": 246,
-          "mae": 5.8,
-          "rmse": 7.54
+          "count": 247,
+          "mae": 5.79,
+          "rmse": 7.53
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-05T21:43:41.146213Z"
+  "updated_at": "2026-12-06T02:58:39.740569Z"
 }
