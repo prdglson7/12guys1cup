@@ -445,18 +445,18 @@
     "2026_W12": {
       "season": 2026,
       "week": 12,
-      "evaluated_at": "2026-12-06T02:58:39.740551Z",
+      "evaluated_at": "2026-12-06T12:54:32.381737Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
-            "mae": 7.9,
-            "rmse": 9.4
+            "mae": 7.93,
+            "rmse": 9.44
           },
           "RB": {
-            "count": 52,
-            "mae": 6.25,
-            "rmse": 8.78
+            "count": 53,
+            "mae": 6.16,
+            "rmse": 8.71
           },
           "WR": {
             "count": 92,
@@ -465,31 +465,31 @@
           },
           "TE": {
             "count": 45,
-            "mae": 4.06,
+            "mae": 4.07,
             "rmse": 4.81
           },
           "K": {
             "count": 27,
-            "mae": 7.79,
+            "mae": 7.78,
             "rmse": 7.82
           }
         },
         "by_source": {
           "fp": {
-            "count": 205,
-            "mae": 5.22,
-            "rmse": 7.2
+            "count": 206,
+            "mae": 5.19,
+            "rmse": 7.19
           },
           "espn": null,
           "sleeper": {
-            "count": 228,
-            "mae": 5.7,
-            "rmse": 7.46
+            "count": 229,
+            "mae": 5.69,
+            "rmse": 7.45
           },
           "consensus": {
-            "count": 247,
-            "mae": 5.79,
-            "rmse": 7.53
+            "count": 248,
+            "mae": 5.78,
+            "rmse": 7.52
           }
         },
         "top_hits": [
@@ -510,20 +510,28 @@
             "error": -0.2
           },
           {
-            "name": "Jakobi Meyers",
-            "pos": "WR",
-            "team": "JAC",
-            "proj": 11.8,
-            "actual": 12.0,
-            "error": 0.2
-          },
-          {
             "name": "Pat Bryant",
             "pos": "WR",
             "team": "DEN",
             "proj": 8.0,
             "actual": 8.2,
             "error": 0.2
+          },
+          {
+            "name": "Trevor Lawrence",
+            "pos": "QB",
+            "team": "JAC",
+            "proj": 16.7,
+            "actual": 16.4,
+            "error": -0.3
+          },
+          {
+            "name": "Jakobi Meyers",
+            "pos": "WR",
+            "team": "JAC",
+            "proj": 11.7,
+            "actual": 12.0,
+            "error": 0.3
           },
           {
             "name": "Tez Johnson",
@@ -542,14 +550,6 @@
             "error": 0.4
           },
           {
-            "name": "Harrison Wallace III",
-            "pos": "WR",
-            "team": "ARI",
-            "proj": 6.3,
-            "actual": 5.9,
-            "error": -0.4
-          },
-          {
             "name": "Harold Fannin Jr.",
             "pos": "TE",
             "team": "CLE",
@@ -558,20 +558,20 @@
             "error": 0.4
           },
           {
-            "name": "Trevor Lawrence",
-            "pos": "QB",
-            "team": "JAC",
-            "proj": 16.9,
-            "actual": 16.4,
-            "error": -0.5
-          },
-          {
             "name": "Christian Watson",
             "pos": "WR",
             "team": "GB",
             "proj": 16.0,
             "actual": 16.5,
             "error": 0.5
+          },
+          {
+            "name": "Harrison Wallace III",
+            "pos": "WR",
+            "team": "ARI",
+            "proj": 6.4,
+            "actual": 5.9,
+            "error": -0.5
           }
         ],
         "top_misses": [
@@ -595,9 +595,9 @@
             "name": "DeVonta Smith",
             "pos": "WR",
             "team": "PHI",
-            "proj": 16.2,
+            "proj": 16.3,
             "actual": 43.0,
-            "error": 26.8
+            "error": 26.7
           },
           {
             "name": "Jahmyr Gibbs",
@@ -627,9 +627,9 @@
             "name": "Justin Jefferson",
             "pos": "WR",
             "team": "MIN",
-            "proj": 17.5,
+            "proj": 17.4,
             "actual": 0,
-            "error": -17.5
+            "error": -17.4
           },
           {
             "name": "Deshaun Watson",
@@ -657,13 +657,13 @@
           }
         ],
         "overall": {
-          "count": 247,
-          "mae": 5.79,
-          "rmse": 7.53
+          "count": 248,
+          "mae": 5.78,
+          "rmse": 7.52
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-06T02:58:39.740569Z"
+  "updated_at": "2026-12-06T12:54:32.381757Z"
 }
