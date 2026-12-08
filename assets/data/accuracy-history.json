@@ -662,8 +662,229 @@
           "rmse": 7.52
         }
       }
+    },
+    "2026_W13": {
+      "season": 2026,
+      "week": 13,
+      "evaluated_at": "2026-12-08T17:42:29.314790Z",
+      "accuracy": {
+        "by_position": {
+          "QB": {
+            "count": 27,
+            "mae": 5.72,
+            "rmse": 7.11
+          },
+          "RB": {
+            "count": 48,
+            "mae": 3.56,
+            "rmse": 4.62
+          },
+          "WR": {
+            "count": 85,
+            "mae": 5.25,
+            "rmse": 7.01
+          },
+          "TE": {
+            "count": 43,
+            "mae": 3.79,
+            "rmse": 4.67
+          },
+          "K": {
+            "count": 26,
+            "mae": 7.66,
+            "rmse": 7.72
+          }
+        },
+        "by_source": {
+          "fp": {
+            "count": 202,
+            "mae": 4.61,
+            "rmse": 6.04
+          },
+          "espn": null,
+          "sleeper": {
+            "count": 225,
+            "mae": 4.9,
+            "rmse": 6.24
+          },
+          "consensus": {
+            "count": 229,
+            "mae": 4.95,
+            "rmse": 6.29
+          }
+        },
+        "top_hits": [
+          {
+            "name": "Caleb Williams",
+            "pos": "QB",
+            "team": "CHI",
+            "proj": 21.2,
+            "actual": 21.2,
+            "error": -0.0
+          },
+          {
+            "name": "Rhamondre Stevenson",
+            "pos": "RB",
+            "team": "NE",
+            "proj": 15.5,
+            "actual": 15.6,
+            "error": 0.1
+          },
+          {
+            "name": "Emeka Egbuka",
+            "pos": "WR",
+            "team": "TB",
+            "proj": 10.8,
+            "actual": 10.7,
+            "error": -0.1
+          },
+          {
+            "name": "Van Jefferson",
+            "pos": "WR",
+            "team": "WAS",
+            "proj": 3.6,
+            "actual": 3.7,
+            "error": 0.1
+          },
+          {
+            "name": "DeVonta Smith",
+            "pos": "WR",
+            "team": "PHI",
+            "proj": 15.8,
+            "actual": 16.0,
+            "error": 0.2
+          },
+          {
+            "name": "Noah Gray",
+            "pos": "TE",
+            "team": "KC",
+            "proj": 3.9,
+            "actual": 4.1,
+            "error": 0.2
+          },
+          {
+            "name": "Stephen Carlson",
+            "pos": "TE",
+            "team": "CHI",
+            "proj": 2.8,
+            "actual": 3.0,
+            "error": 0.2
+          },
+          {
+            "name": "Dawson Knox",
+            "pos": "TE",
+            "team": "BUF",
+            "proj": 3.2,
+            "actual": 3.0,
+            "error": -0.2
+          },
+          {
+            "name": "Andy Dalton",
+            "pos": "QB",
+            "team": "ATL",
+            "proj": 10.7,
+            "actual": 10.4,
+            "error": -0.3
+          },
+          {
+            "name": "Kaelon Black",
+            "pos": "RB",
+            "team": "SF",
+            "proj": 4.4,
+            "actual": 4.1,
+            "error": -0.3
+          }
+        ],
+        "top_misses": [
+          {
+            "name": "Justin Jefferson",
+            "pos": "WR",
+            "team": "MIN",
+            "proj": 18.7,
+            "actual": 40.9,
+            "error": 22.2
+          },
+          {
+            "name": "Pat Bryant",
+            "pos": "WR",
+            "team": "DEN",
+            "proj": 9.4,
+            "actual": 31.5,
+            "error": 22.1
+          },
+          {
+            "name": "Marcus Mariota",
+            "pos": "QB",
+            "team": "WAS",
+            "proj": 0.6,
+            "actual": 19.5,
+            "error": 18.9
+          },
+          {
+            "name": "Keenan Allen",
+            "pos": "WR",
+            "team": "SF",
+            "proj": 6.5,
+            "actual": 22.9,
+            "error": 16.4
+          },
+          {
+            "name": "Jaxon Smith-Njigba",
+            "pos": "WR",
+            "team": "SEA",
+            "proj": 21.4,
+            "actual": 5.2,
+            "error": -16.2
+          },
+          {
+            "name": "Rome Odunze",
+            "pos": "WR",
+            "team": "CHI",
+            "proj": 14.0,
+            "actual": 29.9,
+            "error": 15.9
+          },
+          {
+            "name": "Carnell Tate",
+            "pos": "WR",
+            "team": "TEN",
+            "proj": 16.8,
+            "actual": 30.7,
+            "error": 13.9
+          },
+          {
+            "name": "D'Andre Swift",
+            "pos": "RB",
+            "team": "CHI",
+            "proj": 16.0,
+            "actual": 3.5,
+            "error": -12.5
+          },
+          {
+            "name": "Justin Herbert",
+            "pos": "QB",
+            "team": "LAC",
+            "proj": 16.6,
+            "actual": 5.0,
+            "error": -11.6
+          },
+          {
+            "name": "Ja'Marr Chase",
+            "pos": "WR",
+            "team": "CIN",
+            "proj": 17.6,
+            "actual": 29.2,
+            "error": 11.6
+          }
+        ],
+        "overall": {
+          "count": 229,
+          "mae": 4.95,
+          "rmse": 6.29
+        }
+      }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-08T04:49:13.452905Z"
+  "updated_at": "2026-12-08T17:42:29.314800Z"
 }
