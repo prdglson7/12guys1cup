@@ -666,28 +666,28 @@
     "2026_W13": {
       "season": 2026,
       "week": 13,
-      "evaluated_at": "2026-12-11T17:40:45.124194Z",
+      "evaluated_at": "2026-12-12T09:11:02.987628Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 28,
-            "mae": 6.34,
-            "rmse": 7.75
+            "mae": 6.3,
+            "rmse": 7.73
           },
           "RB": {
-            "count": 49,
-            "mae": 3.73,
-            "rmse": 4.78
+            "count": 50,
+            "mae": 4.08,
+            "rmse": 5.09
           },
           "WR": {
             "count": 84,
-            "mae": 5.24,
-            "rmse": 7.04
+            "mae": 5.25,
+            "rmse": 7.03
           },
           "TE": {
             "count": 43,
-            "mae": 3.58,
-            "rmse": 4.44
+            "mae": 3.6,
+            "rmse": 4.46
           },
           "K": {
             "count": 26,
@@ -698,53 +698,37 @@
         "by_source": {
           "fp": {
             "count": 202,
-            "mae": 4.62,
-            "rmse": 6.1
+            "mae": 4.66,
+            "rmse": 6.12
           },
           "espn": null,
           "sleeper": {
             "count": 225,
-            "mae": 5.03,
+            "mae": 5.05,
             "rmse": 6.38
           },
           "consensus": {
-            "count": 230,
-            "mae": 5.01,
-            "rmse": 6.38
+            "count": 231,
+            "mae": 5.08,
+            "rmse": 6.41
           }
         },
         "top_hits": [
           {
-            "name": "Mitchell Evans",
-            "pos": "TE",
-            "team": "CAR",
-            "proj": 4.7,
-            "actual": 4.7,
-            "error": 0.0
+            "name": "Andy Dalton",
+            "pos": "QB",
+            "team": "ATL",
+            "proj": 10.5,
+            "actual": 10.4,
+            "error": -0.1
           },
           {
             "name": "Noah Gray",
             "pos": "TE",
             "team": "KC",
-            "proj": 4.1,
+            "proj": 4.0,
             "actual": 4.1,
-            "error": 0.0
-          },
-          {
-            "name": "Stephen Carlson",
-            "pos": "TE",
-            "team": "CHI",
-            "proj": 3.1,
-            "actual": 3.0,
-            "error": -0.1
-          },
-          {
-            "name": "Andy Dalton",
-            "pos": "QB",
-            "team": "ATL",
-            "proj": 10.6,
-            "actual": 10.4,
-            "error": -0.2
+            "error": 0.1
           },
           {
             "name": "Rhamondre Stevenson",
@@ -752,6 +736,14 @@
             "team": "NE",
             "proj": 15.4,
             "actual": 15.6,
+            "error": 0.2
+          },
+          {
+            "name": "Emeka Egbuka",
+            "pos": "WR",
+            "team": "TB",
+            "proj": 10.5,
+            "actual": 10.7,
             "error": 0.2
           },
           {
@@ -763,36 +755,44 @@
             "error": -0.2
           },
           {
-            "name": "Nate Boerkircher",
+            "name": "Mitchell Evans",
             "pos": "TE",
-            "team": "JAC",
-            "proj": 2.8,
-            "actual": 3.0,
-            "error": 0.2
+            "team": "CAR",
+            "proj": 4.9,
+            "actual": 4.7,
+            "error": -0.2
           },
           {
-            "name": "Kaelon Black",
-            "pos": "RB",
-            "team": "SF",
-            "proj": 4.4,
-            "actual": 4.1,
+            "name": "Van Jefferson",
+            "pos": "WR",
+            "team": "WAS",
+            "proj": 3.4,
+            "actual": 3.7,
+            "error": 0.3
+          },
+          {
+            "name": "Stephen Carlson",
+            "pos": "TE",
+            "team": "CHI",
+            "proj": 3.3,
+            "actual": 3.0,
             "error": -0.3
           },
           {
-            "name": "DeVonta Smith",
-            "pos": "WR",
-            "team": "PHI",
-            "proj": 15.7,
-            "actual": 16.0,
+            "name": "Nate Boerkircher",
+            "pos": "TE",
+            "team": "JAC",
+            "proj": 2.7,
+            "actual": 3.0,
             "error": 0.3
           },
           {
-            "name": "Emeka Egbuka",
-            "pos": "WR",
-            "team": "TB",
-            "proj": 10.4,
-            "actual": 10.7,
-            "error": 0.3
+            "name": "Sione Vaki",
+            "pos": "RB",
+            "team": "DET",
+            "proj": 6.0,
+            "actual": 6.4,
+            "error": 0.4
           }
         ],
         "top_misses": [
@@ -832,9 +832,9 @@
             "name": "Rome Odunze",
             "pos": "WR",
             "team": "CHI",
-            "proj": 12.7,
+            "proj": 13.6,
             "actual": 29.9,
-            "error": 17.2
+            "error": 16.3
           },
           {
             "name": "Jaxon Smith-Njigba",
@@ -848,17 +848,17 @@
             "name": "Keenan Allen",
             "pos": "WR",
             "team": "SF",
-            "proj": 7.3,
+            "proj": 7.2,
             "actual": 22.9,
-            "error": 15.6
+            "error": 15.7
           },
           {
             "name": "Carnell Tate",
             "pos": "WR",
             "team": "TEN",
-            "proj": 15.4,
+            "proj": 15.3,
             "actual": 30.7,
-            "error": 15.3
+            "error": 15.4
           },
           {
             "name": "Chris Olave",
@@ -869,22 +869,22 @@
             "error": -12.0
           },
           {
-            "name": "D'Andre Swift",
-            "pos": "RB",
-            "team": "CHI",
-            "proj": 15.2,
-            "actual": 3.5,
-            "error": -11.7
+            "name": "Justin Herbert",
+            "pos": "QB",
+            "team": "LAC",
+            "proj": 16.4,
+            "actual": 5.0,
+            "error": -11.4
           }
         ],
         "overall": {
-          "count": 230,
-          "mae": 5.01,
-          "rmse": 6.38
+          "count": 231,
+          "mae": 5.08,
+          "rmse": 6.41
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-11T17:40:45.124208Z"
+  "updated_at": "2026-12-12T09:11:02.987644Z"
 }
