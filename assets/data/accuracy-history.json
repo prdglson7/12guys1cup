@@ -666,70 +666,54 @@
     "2026_W13": {
       "season": 2026,
       "week": 13,
-      "evaluated_at": "2026-12-13T01:49:02.864904Z",
+      "evaluated_at": "2026-12-13T15:34:09.810768Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 28,
-            "mae": 6.28,
-            "rmse": 7.75
+            "mae": 6.35,
+            "rmse": 7.81
           },
           "RB": {
-            "count": 50,
-            "mae": 4.1,
-            "rmse": 5.1
+            "count": 52,
+            "mae": 4.32,
+            "rmse": 5.24
           },
           "WR": {
             "count": 84,
-            "mae": 5.26,
+            "mae": 5.27,
             "rmse": 7.03
           },
           "TE": {
             "count": 43,
-            "mae": 3.58,
-            "rmse": 4.46
+            "mae": 3.62,
+            "rmse": 4.5
           },
           "K": {
             "count": 26,
-            "mae": 7.64,
-            "rmse": 7.69
+            "mae": 7.65,
+            "rmse": 7.7
           }
         },
         "by_source": {
           "fp": {
-            "count": 202,
-            "mae": 4.67,
-            "rmse": 6.12
+            "count": 204,
+            "mae": 4.73,
+            "rmse": 6.14
           },
           "espn": null,
           "sleeper": {
             "count": 225,
-            "mae": 5.05,
-            "rmse": 6.38
-          },
-          "consensus": {
-            "count": 231,
             "mae": 5.09,
             "rmse": 6.42
+          },
+          "consensus": {
+            "count": 233,
+            "mae": 5.15,
+            "rmse": 6.45
           }
         },
         "top_hits": [
-          {
-            "name": "Noah Gray",
-            "pos": "TE",
-            "team": "KC",
-            "proj": 4.1,
-            "actual": 4.1,
-            "error": 0.0
-          },
-          {
-            "name": "Nate Boerkircher",
-            "pos": "TE",
-            "team": "JAC",
-            "proj": 3.0,
-            "actual": 3.0,
-            "error": 0.0
-          },
           {
             "name": "Van Jefferson",
             "pos": "WR",
@@ -739,12 +723,20 @@
             "error": 0.1
           },
           {
-            "name": "Andy Dalton",
-            "pos": "QB",
-            "team": "ATL",
-            "proj": 10.6,
-            "actual": 10.4,
-            "error": -0.2
+            "name": "Noah Gray",
+            "pos": "TE",
+            "team": "KC",
+            "proj": 4.2,
+            "actual": 4.1,
+            "error": -0.1
+          },
+          {
+            "name": "Nate Boerkircher",
+            "pos": "TE",
+            "team": "JAC",
+            "proj": 3.1,
+            "actual": 3.0,
+            "error": -0.1
           },
           {
             "name": "Rhamondre Stevenson",
@@ -779,20 +771,28 @@
             "error": -0.2
           },
           {
+            "name": "Spencer Rattler",
+            "pos": "QB",
+            "team": "NO",
+            "proj": 13.5,
+            "actual": 13.1,
+            "error": -0.4
+          },
+          {
             "name": "Kaelon Black",
             "pos": "RB",
             "team": "SF",
-            "proj": 4.4,
+            "proj": 4.5,
             "actual": 4.1,
-            "error": -0.3
+            "error": -0.4
           },
           {
-            "name": "Cyrus Allen",
+            "name": "DeVonta Smith",
             "pos": "WR",
-            "team": "KC",
-            "proj": 3.2,
-            "actual": 3.5,
-            "error": 0.3
+            "team": "PHI",
+            "proj": 16.4,
+            "actual": 16.0,
+            "error": -0.4
           }
         ],
         "top_misses": [
@@ -829,28 +829,28 @@
             "error": -17.3
           },
           {
-            "name": "Jaxon Smith-Njigba",
-            "pos": "WR",
-            "team": "SEA",
-            "proj": 21.4,
-            "actual": 5.2,
-            "error": -16.2
-          },
-          {
             "name": "Rome Odunze",
             "pos": "WR",
             "team": "CHI",
-            "proj": 13.7,
+            "proj": 13.8,
             "actual": 29.9,
-            "error": 16.2
+            "error": 16.1
+          },
+          {
+            "name": "Jaxon Smith-Njigba",
+            "pos": "WR",
+            "team": "SEA",
+            "proj": 21.2,
+            "actual": 5.2,
+            "error": -16.0
           },
           {
             "name": "Keenan Allen",
             "pos": "WR",
             "team": "SF",
-            "proj": 7.2,
+            "proj": 7.4,
             "actual": 22.9,
-            "error": 15.7
+            "error": 15.5
           },
           {
             "name": "Carnell Tate",
@@ -864,27 +864,27 @@
             "name": "Chris Olave",
             "pos": "WR",
             "team": "NO",
-            "proj": 13.9,
+            "proj": 13.7,
             "actual": 1.9,
-            "error": -12.0
+            "error": -11.8
           },
           {
-            "name": "D'Andre Swift",
+            "name": "Jahmyr Gibbs",
             "pos": "RB",
-            "team": "CHI",
-            "proj": 14.9,
-            "actual": 3.5,
-            "error": -11.4
+            "team": "DET",
+            "proj": 11.9,
+            "actual": 23.5,
+            "error": 11.6
           }
         ],
         "overall": {
-          "count": 231,
-          "mae": 5.09,
-          "rmse": 6.42
+          "count": 233,
+          "mae": 5.15,
+          "rmse": 6.45
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-13T01:49:02.864922Z"
+  "updated_at": "2026-12-13T15:34:09.810786Z"
 }
