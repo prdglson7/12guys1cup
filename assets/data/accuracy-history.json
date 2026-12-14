@@ -666,54 +666,70 @@
     "2026_W13": {
       "season": 2026,
       "week": 13,
-      "evaluated_at": "2026-12-13T15:34:09.810768Z",
+      "evaluated_at": "2026-12-14T06:06:13.940671Z",
       "accuracy": {
         "by_position": {
-          "QB": {
-            "count": 28,
-            "mae": 6.35,
-            "rmse": 7.81
-          },
           "RB": {
-            "count": 52,
-            "mae": 4.32,
-            "rmse": 5.24
+            "count": 50,
+            "mae": 4.61,
+            "rmse": 6.09
           },
           "WR": {
             "count": 84,
-            "mae": 5.27,
-            "rmse": 7.03
+            "mae": 5.35,
+            "rmse": 7.09
           },
           "TE": {
             "count": 43,
-            "mae": 3.62,
-            "rmse": 4.5
+            "mae": 3.89,
+            "rmse": 4.85
+          },
+          "QB": {
+            "count": 26,
+            "mae": 5.93,
+            "rmse": 7.17
           },
           "K": {
             "count": 26,
-            "mae": 7.65,
+            "mae": 7.64,
             "rmse": 7.7
           }
         },
         "by_source": {
           "fp": {
-            "count": 204,
-            "mae": 4.73,
-            "rmse": 6.14
+            "count": 170,
+            "mae": 4.52,
+            "rmse": 5.93
           },
           "espn": null,
           "sleeper": {
-            "count": 225,
-            "mae": 5.09,
-            "rmse": 6.42
+            "count": 221,
+            "mae": 5.15,
+            "rmse": 6.49
           },
           "consensus": {
-            "count": 233,
-            "mae": 5.15,
-            "rmse": 6.45
+            "count": 229,
+            "mae": 5.24,
+            "rmse": 6.6
           }
         },
         "top_hits": [
+          {
+            "name": "Emeka Egbuka",
+            "pos": "WR",
+            "team": "TB",
+            "proj": 10.7,
+            "actual": 10.7,
+            "error": 0.0
+          },
+          {
+            "name": "Nate Boerkircher",
+            "pos": "TE",
+            "team": "JAC",
+            "proj": 3.0,
+            "actual": 3.0,
+            "error": 0.0
+          },
           {
             "name": "Van Jefferson",
             "pos": "WR",
@@ -731,11 +747,11 @@
             "error": -0.1
           },
           {
-            "name": "Nate Boerkircher",
-            "pos": "TE",
-            "team": "JAC",
-            "proj": 3.1,
-            "actual": 3.0,
+            "name": "Andy Dalton",
+            "pos": "QB",
+            "team": "ATL",
+            "proj": 10.6,
+            "actual": 10.4,
             "error": -0.1
           },
           {
@@ -747,14 +763,6 @@
             "error": 0.2
           },
           {
-            "name": "Emeka Egbuka",
-            "pos": "WR",
-            "team": "TB",
-            "proj": 10.5,
-            "actual": 10.7,
-            "error": 0.2
-          },
-          {
             "name": "Colby Parkinson",
             "pos": "TE",
             "team": "LAR",
@@ -763,28 +771,20 @@
             "error": -0.2
           },
           {
-            "name": "Mitchell Evans",
-            "pos": "TE",
-            "team": "CAR",
-            "proj": 4.9,
-            "actual": 4.7,
-            "error": -0.2
+            "name": "Kaelon Black",
+            "pos": "RB",
+            "team": "SF",
+            "proj": 4.4,
+            "actual": 4.1,
+            "error": -0.3
           },
           {
             "name": "Spencer Rattler",
             "pos": "QB",
             "team": "NO",
-            "proj": 13.5,
+            "proj": 12.7,
             "actual": 13.1,
-            "error": -0.4
-          },
-          {
-            "name": "Kaelon Black",
-            "pos": "RB",
-            "team": "SF",
-            "proj": 4.5,
-            "actual": 4.1,
-            "error": -0.4
+            "error": 0.3
           },
           {
             "name": "DeVonta Smith",
@@ -797,6 +797,14 @@
         ],
         "top_misses": [
           {
+            "name": "Jahmyr Gibbs",
+            "pos": "RB",
+            "team": "DET",
+            "proj": 0.0,
+            "actual": 23.5,
+            "error": 23.5
+          },
+          {
             "name": "Justin Jefferson",
             "pos": "WR",
             "team": "MIN",
@@ -808,41 +816,33 @@
             "name": "Pat Bryant",
             "pos": "WR",
             "team": "DEN",
-            "proj": 9.5,
+            "proj": 9.6,
             "actual": 31.5,
-            "error": 22.0
-          },
-          {
-            "name": "Marcus Mariota",
-            "pos": "QB",
-            "team": "WAS",
-            "proj": 0.4,
-            "actual": 19.5,
-            "error": 19.1
+            "error": 21.9
           },
           {
             "name": "Jayden Daniels",
             "pos": "QB",
             "team": "WAS",
-            "proj": 17.7,
+            "proj": 17.6,
             "actual": 0.4,
-            "error": -17.3
+            "error": -17.2
           },
           {
             "name": "Rome Odunze",
             "pos": "WR",
             "team": "CHI",
-            "proj": 13.8,
+            "proj": 13.7,
             "actual": 29.9,
-            "error": 16.1
+            "error": 16.2
           },
           {
             "name": "Jaxon Smith-Njigba",
             "pos": "WR",
             "team": "SEA",
-            "proj": 21.2,
+            "proj": 21.3,
             "actual": 5.2,
-            "error": -16.0
+            "error": -16.1
           },
           {
             "name": "Keenan Allen",
@@ -864,27 +864,27 @@
             "name": "Chris Olave",
             "pos": "WR",
             "team": "NO",
-            "proj": 13.7,
+            "proj": 14.4,
             "actual": 1.9,
-            "error": -11.8
+            "error": -12.5
           },
           {
-            "name": "Jahmyr Gibbs",
-            "pos": "RB",
-            "team": "DET",
-            "proj": 11.9,
-            "actual": 23.5,
-            "error": 11.6
+            "name": "Darren Waller",
+            "pos": "TE",
+            "team": "CAR",
+            "proj": 0.0,
+            "actual": 12.1,
+            "error": 12.1
           }
         ],
         "overall": {
-          "count": 233,
-          "mae": 5.15,
-          "rmse": 6.45
+          "count": 229,
+          "mae": 5.24,
+          "rmse": 6.6
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-13T15:34:09.810786Z"
+  "updated_at": "2026-12-14T06:06:13.940689Z"
 }
