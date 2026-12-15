@@ -666,28 +666,28 @@
     "2026_W13": {
       "season": 2026,
       "week": 13,
-      "evaluated_at": "2026-12-14T06:06:13.940671Z",
+      "evaluated_at": "2026-12-15T04:31:54.602671Z",
       "accuracy": {
         "by_position": {
+          "QB": {
+            "count": 28,
+            "mae": 6.37,
+            "rmse": 7.83
+          },
           "RB": {
-            "count": 50,
-            "mae": 4.61,
-            "rmse": 6.09
+            "count": 49,
+            "mae": 4.66,
+            "rmse": 6.14
           },
           "WR": {
             "count": 84,
-            "mae": 5.35,
-            "rmse": 7.09
+            "mae": 5.37,
+            "rmse": 7.1
           },
           "TE": {
             "count": 43,
-            "mae": 3.89,
-            "rmse": 4.85
-          },
-          "QB": {
-            "count": 26,
-            "mae": 5.93,
-            "rmse": 7.17
+            "mae": 3.83,
+            "rmse": 4.79
           },
           "K": {
             "count": 26,
@@ -697,20 +697,20 @@
         },
         "by_source": {
           "fp": {
-            "count": 170,
-            "mae": 4.52,
-            "rmse": 5.93
+            "count": 196,
+            "mae": 4.77,
+            "rmse": 6.23
           },
           "espn": null,
           "sleeper": {
-            "count": 221,
-            "mae": 5.15,
-            "rmse": 6.49
+            "count": 220,
+            "mae": 5.17,
+            "rmse": 6.5
           },
           "consensus": {
-            "count": 229,
-            "mae": 5.24,
-            "rmse": 6.6
+            "count": 230,
+            "mae": 5.31,
+            "rmse": 6.7
           }
         },
         "top_hits": [
@@ -720,14 +720,6 @@
             "team": "TB",
             "proj": 10.7,
             "actual": 10.7,
-            "error": 0.0
-          },
-          {
-            "name": "Nate Boerkircher",
-            "pos": "TE",
-            "team": "JAC",
-            "proj": 3.0,
-            "actual": 3.0,
             "error": 0.0
           },
           {
@@ -747,11 +739,11 @@
             "error": -0.1
           },
           {
-            "name": "Andy Dalton",
-            "pos": "QB",
-            "team": "ATL",
-            "proj": 10.6,
-            "actual": 10.4,
+            "name": "Nate Boerkircher",
+            "pos": "TE",
+            "team": "JAC",
+            "proj": 3.1,
+            "actual": 3.0,
             "error": -0.1
           },
           {
@@ -782,9 +774,9 @@
             "name": "Spencer Rattler",
             "pos": "QB",
             "team": "NO",
-            "proj": 12.7,
+            "proj": 13.5,
             "actual": 13.1,
-            "error": 0.3
+            "error": -0.4
           },
           {
             "name": "DeVonta Smith",
@@ -793,6 +785,14 @@
             "proj": 16.4,
             "actual": 16.0,
             "error": -0.4
+          },
+          {
+            "name": "Mack Hollins",
+            "pos": "WR",
+            "team": "NE",
+            "proj": 8.8,
+            "actual": 9.2,
+            "error": 0.4
           }
         ],
         "top_misses": [
@@ -819,6 +819,14 @@
             "proj": 9.6,
             "actual": 31.5,
             "error": 21.9
+          },
+          {
+            "name": "Marcus Mariota",
+            "pos": "QB",
+            "team": "WAS",
+            "proj": 0.4,
+            "actual": 19.5,
+            "error": 19.1
           },
           {
             "name": "Jayden Daniels",
@@ -867,24 +875,16 @@
             "proj": 14.4,
             "actual": 1.9,
             "error": -12.5
-          },
-          {
-            "name": "Darren Waller",
-            "pos": "TE",
-            "team": "CAR",
-            "proj": 0.0,
-            "actual": 12.1,
-            "error": 12.1
           }
         ],
         "overall": {
-          "count": 229,
-          "mae": 5.24,
-          "rmse": 6.6
+          "count": 230,
+          "mae": 5.31,
+          "rmse": 6.7
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-14T06:06:13.940689Z"
+  "updated_at": "2026-12-15T04:31:54.602683Z"
 }
