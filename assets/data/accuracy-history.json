@@ -887,125 +887,117 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-16T07:18:20.536825Z",
+      "evaluated_at": "2026-12-16T13:13:42.322507Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
-            "mae": 7.91,
+            "mae": 7.87,
             "rmse": 9.03
           },
           "RB": {
             "count": 56,
-            "mae": 5.21,
-            "rmse": 6.49
-          },
-          "TE": {
-            "count": 50,
-            "mae": 4.41,
-            "rmse": 5.9
+            "mae": 5.23,
+            "rmse": 6.52
           },
           "WR": {
             "count": 99,
-            "mae": 4.77,
-            "rmse": 6.43
+            "mae": 4.61,
+            "rmse": 6.3
+          },
+          "TE": {
+            "count": 50,
+            "mae": 4.43,
+            "rmse": 5.93
           },
           "K": {
             "count": 29,
-            "mae": 7.92,
+            "mae": 7.93,
             "rmse": 7.99
           }
         },
         "by_source": {
           "fp": {
-            "count": 134,
-            "mae": 5.35,
-            "rmse": 6.82
+            "count": 233,
+            "mae": 5.04,
+            "rmse": 6.61
           },
           "espn": null,
           "sleeper": {
             "count": 259,
-            "mae": 5.51,
+            "mae": 5.49,
             "rmse": 6.91
           },
           "consensus": {
             "count": 264,
-            "mae": 5.5,
-            "rmse": 6.88
+            "mae": 5.44,
+            "rmse": 6.84
           }
         },
         "top_hits": [
           {
-            "name": "Tank Dell",
+            "name": "Elic Ayomanor",
             "pos": "WR",
-            "team": "HOU",
-            "proj": 6.0,
-            "actual": 6.0,
+            "team": "TEN",
+            "proj": 7.9,
+            "actual": 7.9,
             "error": 0.0
           },
           {
-            "name": "Courtland Sutton",
+            "name": "Xavier Smith",
             "pos": "WR",
-            "team": "DEN",
-            "proj": 5.6,
-            "actual": 5.5,
-            "error": -0.1
+            "team": "LAR",
+            "proj": 3.2,
+            "actual": 3.2,
+            "error": 0.0
+          },
+          {
+            "name": "Chris Bell",
+            "pos": "WR",
+            "team": "MIA",
+            "proj": 5.8,
+            "actual": 6.1,
+            "error": 0.3
+          },
+          {
+            "name": "Roman Wilson",
+            "pos": "WR",
+            "team": "PIT",
+            "proj": 2.7,
+            "actual": 3.0,
+            "error": 0.3
           },
           {
             "name": "Luther Burden III",
             "pos": "WR",
             "team": "CHI",
-            "proj": 14.3,
+            "proj": 13.7,
             "actual": 14.1,
-            "error": -0.2
+            "error": 0.4
+          },
+          {
+            "name": "Malik Nabers",
+            "pos": "WR",
+            "team": "NYG",
+            "proj": 14.0,
+            "actual": 13.6,
+            "error": -0.4
           },
           {
             "name": "Jordan Addison",
             "pos": "WR",
             "team": "MIN",
-            "proj": 9.8,
+            "proj": 9.6,
             "actual": 10.0,
-            "error": 0.2
-          },
-          {
-            "name": "Jerry Jeudy",
-            "pos": "WR",
-            "team": "CLE",
-            "proj": 3.7,
-            "actual": 3.5,
-            "error": -0.2
+            "error": 0.4
           },
           {
             "name": "Ashton Dulin",
             "pos": "WR",
             "team": "IND",
-            "proj": 4.0,
+            "proj": 4.2,
             "actual": 3.8,
-            "error": -0.2
-          },
-          {
-            "name": "Hunter Henry",
-            "pos": "TE",
-            "team": "NE",
-            "proj": 7.0,
-            "actual": 7.3,
-            "error": 0.3
-          },
-          {
-            "name": "Nico Collins",
-            "pos": "WR",
-            "team": "HOU",
-            "proj": 15.0,
-            "actual": 15.3,
-            "error": 0.3
-          },
-          {
-            "name": "Elic Ayomanor",
-            "pos": "WR",
-            "team": "TEN",
-            "proj": 8.2,
-            "actual": 7.9,
-            "error": -0.3
+            "error": -0.4
           },
           {
             "name": "Pat Freiermuth",
@@ -1014,6 +1006,14 @@
             "proj": 8.8,
             "actual": 9.2,
             "error": 0.4
+          },
+          {
+            "name": "Michael Mayer",
+            "pos": "TE",
+            "team": "LV",
+            "proj": 6.1,
+            "actual": 5.7,
+            "error": -0.4
           }
         ],
         "top_misses": [
@@ -1053,17 +1053,17 @@
             "name": "Jaxon Smith-Njigba",
             "pos": "WR",
             "team": "SEA",
-            "proj": 24.6,
+            "proj": 23.4,
             "actual": 42.1,
-            "error": 17.5
+            "error": 18.7
           },
           {
             "name": "Ted Hurst III",
             "pos": "WR",
             "team": "TB",
-            "proj": 8.0,
+            "proj": 7.7,
             "actual": 25.5,
-            "error": 17.5
+            "error": 17.8
           },
           {
             "name": "Justin Herbert",
@@ -1085,27 +1085,27 @@
             "name": "Quentin Johnston",
             "pos": "WR",
             "team": "LAC",
-            "proj": 8.3,
+            "proj": 8.5,
             "actual": 24.6,
-            "error": 16.3
+            "error": 16.1
           },
           {
-            "name": "Jakobi Meyers",
-            "pos": "WR",
-            "team": "JAC",
-            "proj": 8.0,
-            "actual": 23.8,
-            "error": 15.8
+            "name": "Josh Cuevas",
+            "pos": "TE",
+            "team": "BAL",
+            "proj": 3.0,
+            "actual": 18.5,
+            "error": 15.5
           }
         ],
         "overall": {
           "count": 264,
-          "mae": 5.5,
-          "rmse": 6.88
+          "mae": 5.44,
+          "rmse": 6.84
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-16T07:18:20.536845Z"
+  "updated_at": "2026-12-16T13:13:42.322525Z"
 }
