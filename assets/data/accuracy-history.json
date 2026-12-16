@@ -883,8 +883,229 @@
           "rmse": 6.7
         }
       }
+    },
+    "2026_W14": {
+      "season": 2026,
+      "week": 14,
+      "evaluated_at": "2026-12-16T01:56:09.301885Z",
+      "accuracy": {
+        "by_position": {
+          "QB": {
+            "count": 30,
+            "mae": 7.91,
+            "rmse": 9.03
+          },
+          "RB": {
+            "count": 56,
+            "mae": 5.21,
+            "rmse": 6.49
+          },
+          "TE": {
+            "count": 50,
+            "mae": 4.41,
+            "rmse": 5.9
+          },
+          "WR": {
+            "count": 99,
+            "mae": 4.77,
+            "rmse": 6.43
+          },
+          "K": {
+            "count": 29,
+            "mae": 7.92,
+            "rmse": 7.99
+          }
+        },
+        "by_source": {
+          "fp": {
+            "count": 134,
+            "mae": 5.35,
+            "rmse": 6.82
+          },
+          "espn": null,
+          "sleeper": {
+            "count": 259,
+            "mae": 5.51,
+            "rmse": 6.91
+          },
+          "consensus": {
+            "count": 264,
+            "mae": 5.5,
+            "rmse": 6.88
+          }
+        },
+        "top_hits": [
+          {
+            "name": "Tank Dell",
+            "pos": "WR",
+            "team": "HOU",
+            "proj": 6.0,
+            "actual": 6.0,
+            "error": 0.0
+          },
+          {
+            "name": "Courtland Sutton",
+            "pos": "WR",
+            "team": "DEN",
+            "proj": 5.6,
+            "actual": 5.5,
+            "error": -0.1
+          },
+          {
+            "name": "Luther Burden III",
+            "pos": "WR",
+            "team": "CHI",
+            "proj": 14.3,
+            "actual": 14.1,
+            "error": -0.2
+          },
+          {
+            "name": "Jordan Addison",
+            "pos": "WR",
+            "team": "MIN",
+            "proj": 9.8,
+            "actual": 10.0,
+            "error": 0.2
+          },
+          {
+            "name": "Jerry Jeudy",
+            "pos": "WR",
+            "team": "CLE",
+            "proj": 3.7,
+            "actual": 3.5,
+            "error": -0.2
+          },
+          {
+            "name": "Ashton Dulin",
+            "pos": "WR",
+            "team": "IND",
+            "proj": 4.0,
+            "actual": 3.8,
+            "error": -0.2
+          },
+          {
+            "name": "Hunter Henry",
+            "pos": "TE",
+            "team": "NE",
+            "proj": 7.0,
+            "actual": 7.3,
+            "error": 0.3
+          },
+          {
+            "name": "Nico Collins",
+            "pos": "WR",
+            "team": "HOU",
+            "proj": 15.0,
+            "actual": 15.3,
+            "error": 0.3
+          },
+          {
+            "name": "Elic Ayomanor",
+            "pos": "WR",
+            "team": "TEN",
+            "proj": 8.2,
+            "actual": 7.9,
+            "error": -0.3
+          },
+          {
+            "name": "Pat Freiermuth",
+            "pos": "TE",
+            "team": "PIT",
+            "proj": 8.8,
+            "actual": 9.2,
+            "error": 0.4
+          }
+        ],
+        "top_misses": [
+          {
+            "name": "Chuba Hubbard",
+            "pos": "RB",
+            "team": "CAR",
+            "proj": 19.1,
+            "actual": 39.5,
+            "error": 20.4
+          },
+          {
+            "name": "Jameson Williams",
+            "pos": "WR",
+            "team": "DET",
+            "proj": 11.3,
+            "actual": 31.5,
+            "error": 20.2
+          },
+          {
+            "name": "Tommy Tremble",
+            "pos": "TE",
+            "team": "CAR",
+            "proj": 6.1,
+            "actual": 25.7,
+            "error": 19.6
+          },
+          {
+            "name": "Raheim Sanders",
+            "pos": "RB",
+            "team": "CLE",
+            "proj": 3.9,
+            "actual": 22.7,
+            "error": 18.8
+          },
+          {
+            "name": "Jaxon Smith-Njigba",
+            "pos": "WR",
+            "team": "SEA",
+            "proj": 24.6,
+            "actual": 42.1,
+            "error": 17.5
+          },
+          {
+            "name": "Ted Hurst III",
+            "pos": "WR",
+            "team": "TB",
+            "proj": 8.0,
+            "actual": 25.5,
+            "error": 17.5
+          },
+          {
+            "name": "Justin Herbert",
+            "pos": "QB",
+            "team": "LAC",
+            "proj": 15.6,
+            "actual": 32.6,
+            "error": 17.0
+          },
+          {
+            "name": "Spencer Rattler",
+            "pos": "QB",
+            "team": "NO",
+            "proj": 14.1,
+            "actual": 30.9,
+            "error": 16.8
+          },
+          {
+            "name": "Quentin Johnston",
+            "pos": "WR",
+            "team": "LAC",
+            "proj": 8.3,
+            "actual": 24.6,
+            "error": 16.3
+          },
+          {
+            "name": "Jakobi Meyers",
+            "pos": "WR",
+            "team": "JAC",
+            "proj": 8.0,
+            "actual": 23.8,
+            "error": 15.8
+          }
+        ],
+        "overall": {
+          "count": 264,
+          "mae": 5.5,
+          "rmse": 6.88
+        }
+      }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-15T04:31:54.602683Z"
+  "updated_at": "2026-12-16T01:56:09.301895Z"
 }
