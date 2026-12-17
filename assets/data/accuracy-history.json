@@ -887,51 +887,51 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-17T18:50:32.428292Z",
+      "evaluated_at": "2026-12-17T23:21:47.780026Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
-            "mae": 7.71,
-            "rmse": 8.85
+            "mae": 7.69,
+            "rmse": 8.84
           },
           "RB": {
             "count": 56,
-            "mae": 5.17,
-            "rmse": 6.44
+            "mae": 5.16,
+            "rmse": 6.43
           },
           "WR": {
-            "count": 98,
+            "count": 99,
             "mae": 4.64,
-            "rmse": 6.27
+            "rmse": 6.26
           },
           "TE": {
-            "count": 50,
-            "mae": 4.38,
-            "rmse": 5.87
+            "count": 51,
+            "mae": 4.3,
+            "rmse": 5.67
           },
           "K": {
             "count": 28,
-            "mae": 7.93,
-            "rmse": 8.0
+            "mae": 7.92,
+            "rmse": 7.98
           }
         },
         "by_source": {
           "fp": {
-            "count": 232,
-            "mae": 5.0,
-            "rmse": 6.53
+            "count": 234,
+            "mae": 4.97,
+            "rmse": 6.5
           },
           "espn": null,
           "sleeper": {
-            "count": 256,
-            "mae": 5.43,
-            "rmse": 6.83
+            "count": 257,
+            "mae": 5.41,
+            "rmse": 6.76
           },
           "consensus": {
-            "count": 262,
-            "mae": 5.41,
-            "rmse": 6.78
+            "count": 264,
+            "mae": 5.38,
+            "rmse": 6.73
           }
         },
         "top_hits": [
@@ -960,6 +960,14 @@
             "error": -0.1
           },
           {
+            "name": "Omarion Hampton",
+            "pos": "RB",
+            "team": "LAC",
+            "proj": 12.6,
+            "actual": 12.9,
+            "error": 0.3
+          },
+          {
             "name": "Luther Burden III",
             "pos": "WR",
             "team": "CHI",
@@ -982,14 +990,6 @@
             "proj": 3.1,
             "actual": 3.4,
             "error": 0.3
-          },
-          {
-            "name": "Bhayshul Tuten",
-            "pos": "RB",
-            "team": "JAC",
-            "proj": 13.5,
-            "actual": 13.9,
-            "error": 0.4
           },
           {
             "name": "Malik Nabers",
@@ -1029,17 +1029,9 @@
             "name": "Chuba Hubbard",
             "pos": "RB",
             "team": "CAR",
-            "proj": 19.9,
+            "proj": 20.0,
             "actual": 39.5,
-            "error": 19.6
-          },
-          {
-            "name": "Tommy Tremble",
-            "pos": "TE",
-            "team": "CAR",
-            "proj": 6.5,
-            "actual": 25.7,
-            "error": 19.2
+            "error": 19.5
           },
           {
             "name": "Raheim Sanders",
@@ -1053,17 +1045,25 @@
             "name": "Jaxon Smith-Njigba",
             "pos": "WR",
             "team": "SEA",
-            "proj": 23.8,
+            "proj": 23.7,
             "actual": 42.1,
-            "error": 18.3
+            "error": 18.4
+          },
+          {
+            "name": "Tommy Tremble",
+            "pos": "TE",
+            "team": "CAR",
+            "proj": 8.6,
+            "actual": 25.7,
+            "error": 17.1
           },
           {
             "name": "Justin Herbert",
             "pos": "QB",
             "team": "LAC",
-            "proj": 15.9,
+            "proj": 15.7,
             "actual": 32.6,
-            "error": 16.7
+            "error": 16.9
           },
           {
             "name": "Ted Hurst III",
@@ -1099,13 +1099,13 @@
           }
         ],
         "overall": {
-          "count": 262,
-          "mae": 5.41,
-          "rmse": 6.78
+          "count": 264,
+          "mae": 5.38,
+          "rmse": 6.73
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-17T18:50:32.428310Z"
+  "updated_at": "2026-12-17T23:21:47.780042Z"
 }
