@@ -887,27 +887,27 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-17T04:45:00.440994Z",
+      "evaluated_at": "2026-12-17T12:25:42.908006Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
-            "mae": 7.7,
-            "rmse": 8.85
+            "mae": 7.71,
+            "rmse": 8.86
           },
           "RB": {
             "count": 56,
-            "mae": 5.17,
+            "mae": 5.16,
             "rmse": 6.43
           },
           "WR": {
             "count": 98,
-            "mae": 4.63,
+            "mae": 4.64,
             "rmse": 6.27
           },
           "TE": {
             "count": 50,
-            "mae": 4.37,
+            "mae": 4.38,
             "rmse": 5.86
           },
           "K": {
@@ -920,7 +920,7 @@
           "fp": {
             "count": 232,
             "mae": 4.99,
-            "rmse": 6.52
+            "rmse": 6.53
           },
           "espn": null,
           "sleeper": {
@@ -931,10 +931,18 @@
           "consensus": {
             "count": 262,
             "mae": 5.4,
-            "rmse": 6.77
+            "rmse": 6.78
           }
         },
         "top_hits": [
+          {
+            "name": "Pat Freiermuth",
+            "pos": "TE",
+            "team": "PIT",
+            "proj": 9.2,
+            "actual": 9.2,
+            "error": 0.0
+          },
           {
             "name": "Colby Parkinson",
             "pos": "TE",
@@ -950,14 +958,6 @@
             "proj": 8.0,
             "actual": 7.9,
             "error": -0.1
-          },
-          {
-            "name": "Pat Freiermuth",
-            "pos": "TE",
-            "team": "PIT",
-            "proj": 9.1,
-            "actual": 9.2,
-            "error": 0.1
           },
           {
             "name": "Luther Burden III",
@@ -1008,11 +1008,11 @@
             "error": -0.4
           },
           {
-            "name": "Chris Brooks",
+            "name": "Bhayshul Tuten",
             "pos": "RB",
-            "team": "GB",
-            "proj": 4.3,
-            "actual": 4.8,
+            "team": "JAC",
+            "proj": 13.4,
+            "actual": 13.9,
             "error": 0.5
           }
         ],
@@ -1021,9 +1021,9 @@
             "name": "Jameson Williams",
             "pos": "WR",
             "team": "DET",
-            "proj": 11.5,
+            "proj": 11.4,
             "actual": 31.5,
-            "error": 20.0
+            "error": 20.1
           },
           {
             "name": "Chuba Hubbard",
@@ -1058,19 +1058,19 @@
             "error": 18.1
           },
           {
-            "name": "Ted Hurst III",
-            "pos": "WR",
-            "team": "TB",
-            "proj": 8.6,
-            "actual": 25.5,
-            "error": 16.9
-          },
-          {
             "name": "Justin Herbert",
             "pos": "QB",
             "team": "LAC",
             "proj": 15.8,
             "actual": 32.6,
+            "error": 16.8
+          },
+          {
+            "name": "Ted Hurst III",
+            "pos": "WR",
+            "team": "TB",
+            "proj": 8.7,
+            "actual": 25.5,
             "error": 16.8
           },
           {
@@ -1093,19 +1093,19 @@
             "name": "Josh Cuevas",
             "pos": "TE",
             "team": "BAL",
-            "proj": 3.0,
+            "proj": 3.1,
             "actual": 18.5,
-            "error": 15.5
+            "error": 15.4
           }
         ],
         "overall": {
           "count": 262,
           "mae": 5.4,
-          "rmse": 6.77
+          "rmse": 6.78
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-17T04:45:00.441010Z"
+  "updated_at": "2026-12-17T12:25:42.908022Z"
 }
