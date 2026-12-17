@@ -887,18 +887,18 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-17T12:25:42.908006Z",
+      "evaluated_at": "2026-12-17T18:50:32.428292Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
             "mae": 7.71,
-            "rmse": 8.86
+            "rmse": 8.85
           },
           "RB": {
             "count": 56,
-            "mae": 5.16,
-            "rmse": 6.43
+            "mae": 5.17,
+            "rmse": 6.44
           },
           "WR": {
             "count": 98,
@@ -908,7 +908,7 @@
           "TE": {
             "count": 50,
             "mae": 4.38,
-            "rmse": 5.86
+            "rmse": 5.87
           },
           "K": {
             "count": 28,
@@ -919,7 +919,7 @@
         "by_source": {
           "fp": {
             "count": 232,
-            "mae": 4.99,
+            "mae": 5.0,
             "rmse": 6.53
           },
           "espn": null,
@@ -930,7 +930,7 @@
           },
           "consensus": {
             "count": 262,
-            "mae": 5.4,
+            "mae": 5.41,
             "rmse": 6.78
           }
         },
@@ -968,28 +968,36 @@
             "error": 0.3
           },
           {
-            "name": "Malik Nabers",
-            "pos": "WR",
-            "team": "NYG",
-            "proj": 13.9,
-            "actual": 13.6,
-            "error": -0.3
-          },
-          {
-            "name": "Jordan Addison",
-            "pos": "WR",
-            "team": "MIN",
-            "proj": 9.7,
-            "actual": 10.0,
-            "error": 0.3
-          },
-          {
             "name": "Chris Bell",
             "pos": "WR",
             "team": "MIA",
             "proj": 5.8,
             "actual": 6.1,
             "error": 0.3
+          },
+          {
+            "name": "Tez Johnson",
+            "pos": "WR",
+            "team": "TB",
+            "proj": 3.1,
+            "actual": 3.4,
+            "error": 0.3
+          },
+          {
+            "name": "Bhayshul Tuten",
+            "pos": "RB",
+            "team": "JAC",
+            "proj": 13.5,
+            "actual": 13.9,
+            "error": 0.4
+          },
+          {
+            "name": "Malik Nabers",
+            "pos": "WR",
+            "team": "NYG",
+            "proj": 14.0,
+            "actual": 13.6,
+            "error": -0.4
           },
           {
             "name": "Michael Mayer",
@@ -1006,14 +1014,6 @@
             "proj": 4.8,
             "actual": 4.4,
             "error": -0.4
-          },
-          {
-            "name": "Bhayshul Tuten",
-            "pos": "RB",
-            "team": "JAC",
-            "proj": 13.4,
-            "actual": 13.9,
-            "error": 0.5
           }
         ],
         "top_misses": [
@@ -1053,25 +1053,25 @@
             "name": "Jaxon Smith-Njigba",
             "pos": "WR",
             "team": "SEA",
-            "proj": 24.0,
+            "proj": 23.8,
             "actual": 42.1,
-            "error": 18.1
+            "error": 18.3
           },
           {
             "name": "Justin Herbert",
             "pos": "QB",
             "team": "LAC",
-            "proj": 15.8,
+            "proj": 15.9,
             "actual": 32.6,
-            "error": 16.8
+            "error": 16.7
           },
           {
             "name": "Ted Hurst III",
             "pos": "WR",
             "team": "TB",
-            "proj": 8.7,
+            "proj": 8.8,
             "actual": 25.5,
-            "error": 16.8
+            "error": 16.7
           },
           {
             "name": "Spencer Rattler",
@@ -1085,9 +1085,9 @@
             "name": "Quentin Johnston",
             "pos": "WR",
             "team": "LAC",
-            "proj": 8.6,
+            "proj": 8.7,
             "actual": 24.6,
-            "error": 16.0
+            "error": 15.9
           },
           {
             "name": "Josh Cuevas",
@@ -1100,12 +1100,12 @@
         ],
         "overall": {
           "count": 262,
-          "mae": 5.4,
+          "mae": 5.41,
           "rmse": 6.78
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-17T12:25:42.908022Z"
+  "updated_at": "2026-12-17T18:50:32.428310Z"
 }
