@@ -887,13 +887,13 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-18T04:01:06.599101Z",
+      "evaluated_at": "2026-12-18T12:00:50.207610Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
-            "mae": 7.67,
-            "rmse": 8.83
+            "mae": 7.65,
+            "rmse": 8.81
           },
           "RB": {
             "count": 56,
@@ -901,9 +901,9 @@
             "rmse": 6.34
           },
           "WR": {
-            "count": 98,
-            "mae": 4.63,
-            "rmse": 6.23
+            "count": 97,
+            "mae": 4.55,
+            "rmse": 6.13
           },
           "TE": {
             "count": 51,
@@ -918,23 +918,31 @@
         },
         "by_source": {
           "fp": {
-            "count": 233,
-            "mae": 4.93,
-            "rmse": 6.41
+            "count": 232,
+            "mae": 4.89,
+            "rmse": 6.37
           },
           "espn": null,
           "sleeper": {
-            "count": 257,
-            "mae": 5.42,
-            "rmse": 6.75
+            "count": 256,
+            "mae": 5.39,
+            "rmse": 6.72
           },
           "consensus": {
-            "count": 263,
-            "mae": 5.37,
-            "rmse": 6.69
+            "count": 262,
+            "mae": 5.33,
+            "rmse": 6.65
           }
         },
         "top_hits": [
+          {
+            "name": "Pat Freiermuth",
+            "pos": "TE",
+            "team": "PIT",
+            "proj": 9.2,
+            "actual": 9.2,
+            "error": 0.0
+          },
           {
             "name": "Colby Parkinson",
             "pos": "TE",
@@ -952,20 +960,20 @@
             "error": -0.1
           },
           {
-            "name": "Pat Freiermuth",
-            "pos": "TE",
-            "team": "PIT",
-            "proj": 9.1,
-            "actual": 9.2,
-            "error": 0.1
-          },
-          {
             "name": "Omarion Hampton",
             "pos": "RB",
             "team": "LAC",
             "proj": 12.7,
             "actual": 12.9,
             "error": 0.2
+          },
+          {
+            "name": "Luther Burden III",
+            "pos": "WR",
+            "team": "CHI",
+            "proj": 13.8,
+            "actual": 14.1,
+            "error": 0.3
           },
           {
             "name": "Malik Nabers",
@@ -990,14 +998,6 @@
             "proj": 3.1,
             "actual": 3.4,
             "error": 0.3
-          },
-          {
-            "name": "Luther Burden III",
-            "pos": "WR",
-            "team": "CHI",
-            "proj": 13.7,
-            "actual": 14.1,
-            "error": 0.4
           },
           {
             "name": "Michael Mayer",
@@ -1099,13 +1099,13 @@
           }
         ],
         "overall": {
-          "count": 263,
-          "mae": 5.37,
-          "rmse": 6.69
+          "count": 262,
+          "mae": 5.33,
+          "rmse": 6.65
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-18T04:01:06.599119Z"
+  "updated_at": "2026-12-18T12:00:50.207626Z"
 }
