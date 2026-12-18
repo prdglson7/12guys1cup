@@ -887,28 +887,28 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-17T23:21:47.780026Z",
+      "evaluated_at": "2026-12-18T04:01:06.599101Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
-            "mae": 7.69,
-            "rmse": 8.84
+            "mae": 7.67,
+            "rmse": 8.83
           },
           "RB": {
             "count": 56,
-            "mae": 5.16,
-            "rmse": 6.43
+            "mae": 5.14,
+            "rmse": 6.34
           },
           "WR": {
-            "count": 99,
-            "mae": 4.64,
-            "rmse": 6.26
+            "count": 98,
+            "mae": 4.63,
+            "rmse": 6.23
           },
           "TE": {
             "count": 51,
-            "mae": 4.3,
-            "rmse": 5.67
+            "mae": 4.26,
+            "rmse": 5.58
           },
           "K": {
             "count": 28,
@@ -918,31 +918,23 @@
         },
         "by_source": {
           "fp": {
-            "count": 234,
-            "mae": 4.97,
-            "rmse": 6.5
+            "count": 233,
+            "mae": 4.93,
+            "rmse": 6.41
           },
           "espn": null,
           "sleeper": {
             "count": 257,
-            "mae": 5.41,
-            "rmse": 6.76
+            "mae": 5.42,
+            "rmse": 6.75
           },
           "consensus": {
-            "count": 264,
-            "mae": 5.38,
-            "rmse": 6.73
+            "count": 263,
+            "mae": 5.37,
+            "rmse": 6.69
           }
         },
         "top_hits": [
-          {
-            "name": "Pat Freiermuth",
-            "pos": "TE",
-            "team": "PIT",
-            "proj": 9.2,
-            "actual": 9.2,
-            "error": 0.0
-          },
           {
             "name": "Colby Parkinson",
             "pos": "TE",
@@ -960,20 +952,28 @@
             "error": -0.1
           },
           {
+            "name": "Pat Freiermuth",
+            "pos": "TE",
+            "team": "PIT",
+            "proj": 9.1,
+            "actual": 9.2,
+            "error": 0.1
+          },
+          {
             "name": "Omarion Hampton",
             "pos": "RB",
             "team": "LAC",
-            "proj": 12.6,
+            "proj": 12.7,
             "actual": 12.9,
-            "error": 0.3
+            "error": 0.2
           },
           {
-            "name": "Luther Burden III",
+            "name": "Malik Nabers",
             "pos": "WR",
-            "team": "CHI",
-            "proj": 13.8,
-            "actual": 14.1,
-            "error": 0.3
+            "team": "NYG",
+            "proj": 13.9,
+            "actual": 13.6,
+            "error": -0.3
           },
           {
             "name": "Chris Bell",
@@ -992,12 +992,12 @@
             "error": 0.3
           },
           {
-            "name": "Malik Nabers",
+            "name": "Luther Burden III",
             "pos": "WR",
-            "team": "NYG",
-            "proj": 14.0,
-            "actual": 13.6,
-            "error": -0.4
+            "team": "CHI",
+            "proj": 13.7,
+            "actual": 14.1,
+            "error": 0.4
           },
           {
             "name": "Michael Mayer",
@@ -1034,35 +1034,27 @@
             "error": 19.5
           },
           {
-            "name": "Raheim Sanders",
-            "pos": "RB",
-            "team": "CLE",
-            "proj": 4.0,
-            "actual": 22.7,
-            "error": 18.7
-          },
-          {
             "name": "Jaxon Smith-Njigba",
             "pos": "WR",
             "team": "SEA",
-            "proj": 23.7,
+            "proj": 23.8,
             "actual": 42.1,
-            "error": 18.4
-          },
-          {
-            "name": "Tommy Tremble",
-            "pos": "TE",
-            "team": "CAR",
-            "proj": 8.6,
-            "actual": 25.7,
-            "error": 17.1
+            "error": 18.3
           },
           {
             "name": "Justin Herbert",
             "pos": "QB",
             "team": "LAC",
-            "proj": 15.7,
+            "proj": 15.6,
             "actual": 32.6,
+            "error": 17.0
+          },
+          {
+            "name": "Raheim Sanders",
+            "pos": "RB",
+            "team": "CLE",
+            "proj": 5.8,
+            "actual": 22.7,
             "error": 16.9
           },
           {
@@ -1082,12 +1074,20 @@
             "error": 16.4
           },
           {
+            "name": "Tommy Tremble",
+            "pos": "TE",
+            "team": "CAR",
+            "proj": 9.6,
+            "actual": 25.7,
+            "error": 16.1
+          },
+          {
             "name": "Quentin Johnston",
             "pos": "WR",
             "team": "LAC",
-            "proj": 8.7,
+            "proj": 9.1,
             "actual": 24.6,
-            "error": 15.9
+            "error": 15.5
           },
           {
             "name": "Josh Cuevas",
@@ -1099,13 +1099,13 @@
           }
         ],
         "overall": {
-          "count": 264,
-          "mae": 5.38,
-          "rmse": 6.73
+          "count": 263,
+          "mae": 5.37,
+          "rmse": 6.69
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-17T23:21:47.780042Z"
+  "updated_at": "2026-12-18T04:01:06.599119Z"
 }
