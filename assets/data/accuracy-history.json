@@ -887,69 +887,93 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-18T18:39:14.255828Z",
+      "evaluated_at": "2026-12-18T23:21:41.386333Z",
       "accuracy": {
         "by_position": {
+          "QB": {
+            "count": 30,
+            "mae": 7.59,
+            "rmse": 8.8
+          },
           "RB": {
             "count": 56,
             "mae": 5.08,
-            "rmse": 6.24
+            "rmse": 6.22
           },
           "WR": {
-            "count": 97,
-            "mae": 4.54,
-            "rmse": 6.11
+            "count": 95,
+            "mae": 4.57,
+            "rmse": 6.17
           },
           "TE": {
             "count": 51,
-            "mae": 4.23,
-            "rmse": 5.56
-          },
-          "QB": {
-            "count": 27,
-            "mae": 7.45,
-            "rmse": 8.7
+            "mae": 4.19,
+            "rmse": 5.45
           },
           "K": {
             "count": 28,
-            "mae": 7.91,
-            "rmse": 7.98
+            "mae": 7.9,
+            "rmse": 7.96
           }
         },
         "by_source": {
           "fp": {
-            "count": 202,
-            "mae": 4.46,
-            "rmse": 5.91
+            "count": 226,
+            "mae": 4.88,
+            "rmse": 6.36
           },
           "espn": null,
           "sleeper": {
-            "count": 254,
-            "mae": 5.32,
-            "rmse": 6.64
+            "count": 251,
+            "mae": 5.27,
+            "rmse": 6.59
           },
           "consensus": {
-            "count": 259,
-            "mae": 5.26,
-            "rmse": 6.58
+            "count": 260,
+            "mae": 5.31,
+            "rmse": 6.62
           }
         },
         "top_hits": [
           {
-            "name": "Pat Freiermuth",
-            "pos": "TE",
+            "name": "Roman Wilson",
+            "pos": "WR",
             "team": "PIT",
-            "proj": 9.2,
-            "actual": 9.2,
+            "proj": 3.0,
+            "actual": 3.0,
             "error": 0.0
           },
           {
-            "name": "Colby Parkinson",
-            "pos": "TE",
-            "team": "LAR",
-            "proj": 8.3,
-            "actual": 8.3,
-            "error": 0.0
+            "name": "Shedeur Sanders",
+            "pos": "QB",
+            "team": "CLE",
+            "proj": 15.8,
+            "actual": 15.7,
+            "error": -0.1
+          },
+          {
+            "name": "Elic Ayomanor",
+            "pos": "WR",
+            "team": "TEN",
+            "proj": 8.0,
+            "actual": 7.9,
+            "error": -0.1
+          },
+          {
+            "name": "Bo Nix",
+            "pos": "QB",
+            "team": "DEN",
+            "proj": 17.4,
+            "actual": 17.2,
+            "error": -0.2
+          },
+          {
+            "name": "Bhayshul Tuten",
+            "pos": "RB",
+            "team": "JAC",
+            "proj": 13.7,
+            "actual": 13.9,
+            "error": 0.2
           },
           {
             "name": "Omarion Hampton",
@@ -960,20 +984,12 @@
             "error": 0.2
           },
           {
-            "name": "Elic Ayomanor",
-            "pos": "WR",
-            "team": "TEN",
-            "proj": 8.1,
-            "actual": 7.9,
-            "error": -0.2
-          },
-          {
             "name": "Luther Burden III",
             "pos": "WR",
             "team": "CHI",
-            "proj": 13.8,
+            "proj": 13.9,
             "actual": 14.1,
-            "error": 0.3
+            "error": 0.2
           },
           {
             "name": "Chris Bell",
@@ -984,36 +1000,20 @@
             "error": 0.3
           },
           {
-            "name": "Tez Johnson",
-            "pos": "WR",
-            "team": "TB",
-            "proj": 3.1,
-            "actual": 3.4,
-            "error": 0.3
-          },
-          {
-            "name": "Bhayshul Tuten",
-            "pos": "RB",
-            "team": "JAC",
-            "proj": 13.5,
-            "actual": 13.9,
-            "error": 0.4
-          },
-          {
-            "name": "Malik Nabers",
-            "pos": "WR",
-            "team": "NYG",
-            "proj": 14.0,
-            "actual": 13.6,
-            "error": -0.4
-          },
-          {
-            "name": "Michael Mayer",
+            "name": "Kenyon Sadiq",
             "pos": "TE",
-            "team": "LV",
-            "proj": 6.1,
-            "actual": 5.7,
-            "error": -0.4
+            "team": "NYJ",
+            "proj": 4.7,
+            "actual": 4.4,
+            "error": -0.3
+          },
+          {
+            "name": "Chris Brooks",
+            "pos": "RB",
+            "team": "GB",
+            "proj": 4.4,
+            "actual": 4.8,
+            "error": 0.4
           }
         ],
         "top_misses": [
@@ -1029,33 +1029,25 @@
             "name": "Chuba Hubbard",
             "pos": "RB",
             "team": "CAR",
-            "proj": 20.3,
+            "proj": 20.5,
             "actual": 39.5,
-            "error": 19.2
+            "error": 19.0
           },
           {
             "name": "Jaxon Smith-Njigba",
             "pos": "WR",
             "team": "SEA",
-            "proj": 23.8,
+            "proj": 23.2,
             "actual": 42.1,
-            "error": 18.3
+            "error": 18.9
           },
           {
             "name": "Justin Herbert",
             "pos": "QB",
             "team": "LAC",
-            "proj": 15.2,
+            "proj": 15.6,
             "actual": 32.6,
-            "error": 17.4
-          },
-          {
-            "name": "Spencer Rattler",
-            "pos": "QB",
-            "team": "NO",
-            "proj": 14.0,
-            "actual": 30.9,
-            "error": 16.9
+            "error": 17.0
           },
           {
             "name": "Ted Hurst III",
@@ -1064,6 +1056,14 @@
             "proj": 8.9,
             "actual": 25.5,
             "error": 16.6
+          },
+          {
+            "name": "Spencer Rattler",
+            "pos": "QB",
+            "team": "NO",
+            "proj": 14.4,
+            "actual": 30.9,
+            "error": 16.5
           },
           {
             "name": "Tommy Tremble",
@@ -1082,30 +1082,30 @@
             "error": 15.4
           },
           {
-            "name": "Josh Cuevas",
-            "pos": "TE",
-            "team": "BAL",
-            "proj": 3.1,
-            "actual": 18.5,
-            "error": 15.4
-          },
-          {
             "name": "Jakobi Meyers",
             "pos": "WR",
             "team": "JAC",
-            "proj": 8.9,
+            "proj": 8.8,
             "actual": 23.8,
-            "error": 14.9
+            "error": 15.0
+          },
+          {
+            "name": "Josh Cuevas",
+            "pos": "TE",
+            "team": "BAL",
+            "proj": 4.3,
+            "actual": 18.5,
+            "error": 14.2
           }
         ],
         "overall": {
-          "count": 259,
-          "mae": 5.26,
-          "rmse": 6.58
+          "count": 260,
+          "mae": 5.31,
+          "rmse": 6.62
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-18T18:39:14.255844Z"
+  "updated_at": "2026-12-18T23:21:41.386354Z"
 }
