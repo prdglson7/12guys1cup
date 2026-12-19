@@ -887,17 +887,17 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-19T15:22:50.431521Z",
+      "evaluated_at": "2026-12-19T16:24:40.843398Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
-            "mae": 7.73,
-            "rmse": 9.06
+            "mae": 7.71,
+            "rmse": 9.05
           },
           "RB": {
             "count": 57,
-            "mae": 5.02,
+            "mae": 5.01,
             "rmse": 6.16
           },
           "WR": {
@@ -907,12 +907,12 @@
           },
           "TE": {
             "count": 51,
-            "mae": 4.2,
+            "mae": 4.21,
             "rmse": 5.46
           },
           "K": {
             "count": 28,
-            "mae": 7.88,
+            "mae": 7.89,
             "rmse": 7.95
           }
         },
@@ -930,11 +930,19 @@
           },
           "consensus": {
             "count": 261,
-            "mae": 5.32,
+            "mae": 5.31,
             "rmse": 6.65
           }
         },
         "top_hits": [
+          {
+            "name": "Shedeur Sanders",
+            "pos": "QB",
+            "team": "CLE",
+            "proj": 15.8,
+            "actual": 15.7,
+            "error": -0.1
+          },
           {
             "name": "Elic Ayomanor",
             "pos": "WR",
@@ -949,14 +957,6 @@
             "team": "DEN",
             "proj": 17.4,
             "actual": 17.2,
-            "error": -0.2
-          },
-          {
-            "name": "Shedeur Sanders",
-            "pos": "QB",
-            "team": "CLE",
-            "proj": 15.9,
-            "actual": 15.7,
             "error": -0.2
           },
           {
@@ -1000,20 +1000,20 @@
             "error": 0.3
           },
           {
+            "name": "Malik Nabers",
+            "pos": "WR",
+            "team": "NYG",
+            "proj": 13.9,
+            "actual": 13.6,
+            "error": -0.3
+          },
+          {
             "name": "Chris Bell",
             "pos": "WR",
             "team": "MIA",
             "proj": 5.8,
             "actual": 6.1,
             "error": 0.3
-          },
-          {
-            "name": "Kenyon Sadiq",
-            "pos": "TE",
-            "team": "NYJ",
-            "proj": 4.7,
-            "actual": 4.4,
-            "error": -0.3
           }
         ],
         "top_misses": [
@@ -1100,12 +1100,12 @@
         ],
         "overall": {
           "count": 261,
-          "mae": 5.32,
+          "mae": 5.31,
           "rmse": 6.65
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-19T15:22:50.431539Z"
+  "updated_at": "2026-12-19T16:24:40.843417Z"
 }
