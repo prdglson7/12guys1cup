@@ -19,7 +19,25 @@ const NAV = [
   { href: "history.html",      label: "The Cup" },
 ];
 
+const PLAYOFF_NAV = [
+  { href: "index.html",     label: "Matchups" },
+  { href: "standings.html", label: "Standings" },
+  { href: "tools.html",     label: "Start/Sit" },
+  { href: "shame.html",     label: "Studs & Duds" },
+  { href: "history.html",   label: "The Cup" },
+];
+const PLAYOFFS = !!(window.Config && window.Config.PLAYOFFS);
+if (PLAYOFFS) {
+  document.body.classList.add("playoffs");
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "assets/css/playoffs.css";
+  document.head.appendChild(css);
+}
+
 function renderChrome(activePage) {
+  const items = PLAYOFFS ? PLAYOFF_NAV : NAV;
+  if (PLAYOFFS && activePage === "matchups.html") activePage = "index.html";
   const header = document.getElementById("site-header");
   const nav = document.getElementById("site-nav");
   const footer = document.getElementById("site-footer");
@@ -29,14 +47,14 @@ function renderChrome(activePage) {
       <img src="assets/img/logo.jpg" alt="12 Guys 1 Cup logo" class="logo">
       <div>
         <div class="wordmark">12GUYS1CUP</div>
-        <div class="tagline">Fantasy football • Since kickoff</div>
+        <div class="tagline">${PLAYOFFS ? 'Playoffs' : 'Fantasy football • Since kickoff'}</div>
       </div>
     </div>`;
 
   if (nav) nav.innerHTML = `
     <div class="wrap">
       <ul>
-        ${NAV.map(n => `<li><a href="${n.href}" ${n.href === activePage ? 'class="active"' : ''}>${n.label}</a></li>`).join("")}
+        ${items.map(n => `<li><a href="${n.href}" ${n.href === activePage ? 'class="active"' : ''}>${n.label}</a></li>`).join("")}
       </ul>
     </div>`;
 

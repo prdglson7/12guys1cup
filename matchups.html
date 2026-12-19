@@ -29,9 +29,14 @@
   <script src="assets/js/news.js"></script>
   <script src="assets/js/ui.js"></script>
   <script src="assets/js/pages.js"></script>
+  <script src="assets/js/playoffs.js"></script>
   <script>
     UI.renderChrome("matchups.html");
-    Pages.renderMatchups();
+    if (Config.PLAYOFFS) {
+      const main = document.querySelector("main");
+      main.className = "po-full";
+      Playoffs.renderHub(main);
+    } else Pages.renderMatchups();
   </script>
 </body>
 </html>

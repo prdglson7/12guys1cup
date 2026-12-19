@@ -11,6 +11,7 @@
   <header id="site-header" class="site-header"></header>
   <nav id="site-nav" class="site-nav"></nav>
 
+  <div id="cup-hero"></div>
   <main class="wrap">
     <section class="section">
       <div class="section-head">
@@ -36,8 +37,10 @@
   <script src="assets/js/news.js"></script>
   <script src="assets/js/ui.js"></script>
   <script src="assets/js/pages.js"></script>
+  <script src="assets/js/playoffs.js"></script>
   <script>
     UI.renderChrome("history.html");
+    if (Config.PLAYOFFS) Playoffs.renderCupHero(document.getElementById("cup-hero"));
     Pages.renderHistory();
   </script>
 </body>

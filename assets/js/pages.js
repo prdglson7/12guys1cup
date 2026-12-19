@@ -566,8 +566,11 @@ async function renderStandings() {
       console.log('Could not compute roster strength:', e.message);
     }
 
+    // Playoff mode shows where each team is in the bracket instead of odds
+    const bracket = window.Config?.PLAYOFFS && window.Playoffs ? await window.Playoffs.bracketStatus() : null;
+
     // Compute playoff odds via Monte Carlo
-    const playoffOdds = await computePlayoffOdds(teams, state, league, rosterStrengths);
+    const playoffOdds = bracket ? new Map() : await computePlayoffOdds(teams, state, league, rosterStrengths);
 
     const oddsPill = (pct) => {
       let cls = 'odds-dead';
@@ -586,12 +589,12 @@ async function renderStandings() {
         <thead><tr>
           <th>#</th><th>Team</th><th>W-L-T</th>
           <th class="num">PF</th><th class="num">PA</th><th class="num">Diff</th>
-          <th class="num">Playoff %</th>
+          ${bracket ? '<th>Playoffs</th>' : '<th class="num">Playoff %</th>'}
         </tr></thead>
         <tbody>${rows.map((t, i) => {
           const o = playoffOdds.get(t.roster_id) || { playoff: 0, bye: 0 };
           return `
-          <tr>
+          <tr${bracket && i === bracket.cut ? ' class="po-cutline"' : ''}>
             <td class="rank ${i===0?'gold':''}">${i+1}</td>
             <td><div class="team-cell">
               <img class="avatar-sm" src="${esc(avatarUrl(t))}" alt="" onerror="this.src='assets/img/logo.jpg'">
@@ -601,16 +604,22 @@ async function renderStandings() {
             <td class="num">${fmt1(t.fpts)}</td>
             <td class="num">${fmt1(t.fpts_against)}</td>
             <td class="num">${fmt1(t.fpts - t.fpts_against)}</td>
-            <td class="num">${oddsPill(o.playoff)}${byeStar(o.bye)}</td>
+            ${bracket
+              ? `<td><span class="po-tag ${bracket.status.get(t.roster_id)[0]}">${bracket.status.get(t.roster_id)[1]}</span></td>`
+              : `<td class="num">${oddsPill(o.playoff)}${byeStar(o.bye)}</td>`}
           </tr>`;
         }).join("")}
         </tbody>
       </table>
-      <p class="odds-note">
+      ${bracket ? (() => {
+        const [last, next] = [rows[bracket.cut - 1], rows[bracket.cut]];
+        return last.wins === next.wins
+          ? `<p class="odds-note"><strong>The cut line:</strong> ${esc(last.team_name)} beat out ${esc(next.team_name)} for the last spot by ${fmt1(last.fpts - next.fpts)} points over the whole season.</p>` : '';
+      })() : `<p class="odds-note">
         <strong>Playoff %</strong> — 5,000 Monte Carlo simulations of remaining regular-season games.
         Weighted by current roster strength + season average + weekly variance.
         Top 6 make the playoffs; top 2 earn a first-round bye (⭐ marks teams with meaningful bye contention — hover for exact bye %).
-      </p>`;
+      </p>`}`;
 
     // ========== WEEKLY WINNERS/LOSERS + BEST/WORST SINGLE-WEEK RECORDS ==========
     if (weeklyEl) {
@@ -1356,14 +1365,14 @@ async function renderHistory() {
   listEl.innerHTML = loading("Walking through the archives…");
 
   try {
-    const { league, teams } = await bootstrap();
+    const { state, league, teams } = await bootstrap();
     const records = {
       highestSingleGame: { pts: 0, team: "—", week: null, season: null },
       lowestSingleGame: { pts: Infinity, team: "—", week: null, season: null },
     };
 
-    // Scan current-league matchups for records
-    for (let w = 1; w <= 17; w++) {
+    // Scan finished weeks only: a half-played week would set a false "lowest" record
+    for (let w = 1; w < Math.min(18, Number(state.week) || 18); w++) {
       try {
         const m = await getMatchups(w);
         m.forEach(entry => {
@@ -1414,7 +1423,7 @@ async function renderHistory() {
         const status = curLeague.status;
         if (status === "complete") {
           const bracket = await getWinnersBracket(curId);
-          const final = bracket.find(g => g.r === Math.max(...bracket.map(x => x.r)) && g.m === 1);
+          const final = bracket.find(g => g.p === 1);
           if (final && final.w) {
             const winnerRoster = final.w;
             let winnerName = `Roster ${winnerRoster}`;

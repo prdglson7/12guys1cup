@@ -53,6 +53,11 @@
   <script>
     UI.renderChrome("tools.html");
     Pages.renderTools();
+    if (Config.PLAYOFFS) {   // Start/Sit only: the trade deadline has passed
+      document.querySelector('[data-tab="startsit"]').click();
+      document.querySelector(".tools-tabs").hidden = true;
+      document.querySelector(".tools-tabs").style.display = "none";
+    }
   </script>
 </body>
 </html>

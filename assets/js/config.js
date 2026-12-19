@@ -3,6 +3,9 @@
    ========================================================= */
 
 window.Config = {
+  /* Playoff look: bracket home page and five tabs. Set to false to bring the regular site back. */
+  PLAYOFFS: true,
+
   /* X (Twitter) accounts for the "Insiders" section.
      handle = the @username without the @  */
   X_HANDLES: [

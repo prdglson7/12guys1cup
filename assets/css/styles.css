@@ -4767,3 +4767,6 @@ main { padding: 32px 0 60px; }
   color: #999;
   text-decoration: line-through;
 }
+
+/* [hidden] must win over display:flex */
+.ss-controls[hidden], .tools-toggle[hidden] { display: none; }
