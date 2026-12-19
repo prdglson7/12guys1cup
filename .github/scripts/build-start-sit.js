@@ -84,6 +84,16 @@ function buildNflverse(games, season, currentWeek) {
   if (Number(xfp?.season) === Number(season)) {
     for (const p of Object.values(xfp.players)) xfpByPlayer.set(playerKey(p.name, p.pos), p.weeks || []);
   }
+  // Relief appearances say nothing about a quarterback who now starts
+  const snaps = readJson('nflverse/snap-counts.json');
+  const snapPct = new Map();
+  if (Number(snaps?.season) === Number(season)) {
+    for (const p of Object.values(snaps.players)) {
+      if (p.pos === 'QB') snapPct.set(playerKey(p.name, 'QB'), new Map((p.weeks || []).map(w => [w.week, w.off_pct])));
+    }
+  }
+  const fullGame = (key, pos, w) => pos !== 'QB' || (snapPct.get(key)?.get(w) ?? 1) >= 0.5;
+
   const allowed = {};   // pos -> { team: avg, _mean }
   if (Number(dvp?.season) === Number(season)) {
     for (const [t, byPos] of Object.entries(dvp.defenses || {})) {
@@ -97,11 +107,11 @@ function buildNflverse(games, season, currentWeek) {
   const players = [];
   for (const p of Object.values(stats.players)) {
     if (!['QB', 'RB', 'WR', 'TE'].includes(p.pos)) continue;
-    const played = (p.weeks || []).filter(w => w.week < currentWeek).sort((a, b) => a.week - b.week);
-    if (played.length < 3 || played[played.length - 1].week < currentWeek - 5) continue;
     const key = playerKey(p.name, p.pos);
+    const played = (p.weeks || []).filter(w => w.week < currentWeek && fullGame(key, p.pos, w.week)).sort((a, b) => a.week - b.week);
+    if (played.length < 3 || played[played.length - 1].week < currentWeek - 5) continue;
     const actual = weighted(played.map(w => w.fp || 0));
-    const xs = (xfpByPlayer.get(key) || []).filter(w => w.week < currentWeek && w.xfp != null)
+    const xs = (xfpByPlayer.get(key) || []).filter(w => w.week < currentWeek && w.xfp != null && fullGame(key, p.pos, w.week))
       .sort((a, b) => a.week - b.week).map(w => w.xfp);
     const base = 0.95 * (xs.length >= 3 ? 0.5 * actual + 0.5 * weighted(xs) : actual);
     players.push({ key, name: p.name, pos: p.pos, team: teamKey(p.team), base });

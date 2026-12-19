@@ -4839,6 +4839,8 @@ Footballers points count only for the week they were made for.
 Their matchup ranks (D#) are used for every week once loaded.
 nflverse estimate = half actual points, half expected points
 from volume, recent games weighted more, nudged for opponent.
+It only knows past games, so it's dropped when it is far from
+Sleeper (5+ points and 40%+): that means the role changed.
 
 ADJUSTMENT (never more than ±10% in total)
   Opponent vs position · Vegas spread · weather ·
@@ -5020,7 +5022,11 @@ CHANCE TO OUTSCORE
     if (isPlayerOut(status) && (isNow || (src.sleeper == null && String(status).toUpperCase() !== 'OUT'))) return sit(status);
     if (wk.sleeper_at && src.sleeper == null && src.ffb == null) return sit('No projection — not expected to play');
 
-    const have = Object.entries(src).filter(([, v]) => v != null);
+    // nflverse only sees past games. When it is far from Sleeper, the player's role
+    // has changed (a starter got hurt, or he did), so leave it out.
+    const gap = src.sleeper != null && src.nflverse != null ? Math.abs(src.sleeper - src.nflverse) : 0;
+    const newRole = gap >= 5 && gap >= 0.4 * src.sleeper;
+    const have = Object.entries(src).filter(([k, v]) => v != null && !(newRole && k === 'nflverse'));
     if (!have.length) return { ...sit('No projection yet'), isOut: false, noData: true };
     const weight = have.reduce((a, [k]) => a + SS_WEIGHTS[k], 0);
     const proj = have.reduce((a, [k, v]) => a + v * SS_WEIGHTS[k], 0) / weight;
@@ -5036,7 +5042,9 @@ CHANCE TO OUTSCORE
       regressionLabel = p._xfp_gap > 0 ? 'regress ↓' : 'regress ↑';
     }
     const opp = opportunity(p);
-    const raw = matchup.matchupMult * matchup.gameScriptMult * matchup.weatherMult * snapMult * luckMult * opp.mult;
+    // Usage history describes the old role too, so only the matchup counts here
+    const usage = newRole ? 1 : snapMult * luckMult * opp.mult;
+    const raw = matchup.matchupMult * matchup.gameScriptMult * matchup.weatherMult * usage;
     // Kickers and defenses: show the matchup, but let the projections decide.
     // The adjustments were only ever tested on QB/RB/WR/TE.
     const adj = ['K', 'DEF'].includes(_ssPos(p.pos)) ? 1
@@ -5052,7 +5060,7 @@ CHANCE TO OUTSCORE
     const vals = have.map(([, v]) => v);
     return {
       total: proj * adj * playMult, proj, src, ffbRank: loadFfb(week)?.[key]?.rank, matchup, adj, injuryLabel, snapLabel, regressionLabel,
-      opportunityLabel: opp.label,
+      opportunityLabel: opp.label, newRole,
       split: vals.length > 1 && Math.max(...vals) - Math.min(...vals) >= 5,
     };
   }
@@ -5110,11 +5118,13 @@ CHANCE TO OUTSCORE
             <div class="ss-signals">
               <span class="chip chip-tgt">Sleeper ${fmt(x.s.src.sleeper)}</span>
               ${x.s.src.ffb != null ? `<span class="chip chip-tgt">Footballers ${fmt(x.s.src.ffb)}${x.s.ffbRank ? ` · ${esc(x.p.pos)}${x.s.ffbRank}` : ''}</span>` : ''}
-              <span class="chip chip-tgt">nflverse ${fmt(x.s.src.nflverse)}</span>
+              ${x.s.newRole
+                ? `<span class="chip chip-uncertain">New role: past usage (nflverse ${fmt(x.s.src.nflverse)}) not counted</span>`
+                : `<span class="chip chip-tgt">nflverse ${fmt(x.s.src.nflverse)}</span>`}
               ${x.s.split ? '<span class="chip chip-uncertain">⚠️ sources disagree</span>' : ''}
-              ${x.s.opportunityLabel ? `<span class="chip chip-opportunity">🎯 ${esc(x.s.opportunityLabel)}</span>` : ''}
-              ${x.s.snapLabel ? `<span class="chip chip-snap">snap ${esc(x.s.snapLabel)}</span>` : ''}
-              ${x.s.regressionLabel ? `<span class="chip chip-regression">${esc(x.s.regressionLabel)}</span>` : ''}
+              ${!x.s.newRole && x.s.opportunityLabel ? `<span class="chip chip-opportunity">🎯 ${esc(x.s.opportunityLabel)}</span>` : ''}
+              ${!x.s.newRole && x.s.snapLabel ? `<span class="chip chip-snap">snap ${esc(x.s.snapLabel)}</span>` : ''}
+              ${!x.s.newRole && x.s.regressionLabel ? `<span class="chip chip-regression">${esc(x.s.regressionLabel)}</span>` : ''}
             </div>
             <div class="ss-card-stats">
               <div><span class="lbl">Proj</span><span class="val">${fmt(x.s.proj)}</span></div>
