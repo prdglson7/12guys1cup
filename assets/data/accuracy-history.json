@@ -887,7 +887,7 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-19T03:57:49.059125Z",
+      "evaluated_at": "2026-12-19T09:55:30.278787Z",
       "accuracy": {
         "by_position": {
           "QB": {
@@ -908,12 +908,12 @@
           "TE": {
             "count": 51,
             "mae": 4.19,
-            "rmse": 5.46
+            "rmse": 5.45
           },
           "K": {
             "count": 28,
             "mae": 7.89,
-            "rmse": 7.95
+            "rmse": 7.96
           }
         },
         "by_source": {
@@ -935,14 +935,6 @@
           }
         },
         "top_hits": [
-          {
-            "name": "Bhayshul Tuten",
-            "pos": "RB",
-            "team": "JAC",
-            "proj": 13.8,
-            "actual": 13.9,
-            "error": 0.1
-          },
           {
             "name": "Elic Ayomanor",
             "pos": "WR",
@@ -966,6 +958,14 @@
             "proj": 15.9,
             "actual": 15.7,
             "error": -0.2
+          },
+          {
+            "name": "Bhayshul Tuten",
+            "pos": "RB",
+            "team": "JAC",
+            "proj": 13.7,
+            "actual": 13.9,
+            "error": 0.2
           },
           {
             "name": "Omarion Hampton",
@@ -992,14 +992,6 @@
             "error": 0.3
           },
           {
-            "name": "Luther Burden III",
-            "pos": "WR",
-            "team": "CHI",
-            "proj": 13.8,
-            "actual": 14.1,
-            "error": 0.3
-          },
-          {
             "name": "Chris Bell",
             "pos": "WR",
             "team": "MIA",
@@ -1014,6 +1006,14 @@
             "proj": 4.7,
             "actual": 4.4,
             "error": -0.3
+          },
+          {
+            "name": "Luther Burden III",
+            "pos": "WR",
+            "team": "CHI",
+            "proj": 13.7,
+            "actual": 14.1,
+            "error": 0.4
           }
         ],
         "top_misses": [
@@ -1021,25 +1021,25 @@
             "name": "Jameson Williams",
             "pos": "WR",
             "team": "DET",
-            "proj": 12.0,
+            "proj": 11.9,
             "actual": 31.5,
-            "error": 19.5
-          },
-          {
-            "name": "Jaxon Smith-Njigba",
-            "pos": "WR",
-            "team": "SEA",
-            "proj": 23.1,
-            "actual": 42.1,
-            "error": 19.0
+            "error": 19.6
           },
           {
             "name": "Chuba Hubbard",
             "pos": "RB",
             "team": "CAR",
-            "proj": 20.7,
+            "proj": 20.6,
             "actual": 39.5,
-            "error": 18.8
+            "error": 18.9
+          },
+          {
+            "name": "Jaxon Smith-Njigba",
+            "pos": "WR",
+            "team": "SEA",
+            "proj": 23.2,
+            "actual": 42.1,
+            "error": 18.9
           },
           {
             "name": "Kyle McCord",
@@ -1077,9 +1077,9 @@
             "name": "Tommy Tremble",
             "pos": "TE",
             "team": "CAR",
-            "proj": 9.6,
+            "proj": 10.0,
             "actual": 25.7,
-            "error": 16.1
+            "error": 15.7
           },
           {
             "name": "Quentin Johnston",
@@ -1093,9 +1093,9 @@
             "name": "Jakobi Meyers",
             "pos": "WR",
             "team": "JAC",
-            "proj": 8.7,
+            "proj": 8.8,
             "actual": 23.8,
-            "error": 15.1
+            "error": 15.0
           }
         ],
         "overall": {
@@ -1107,5 +1107,5 @@
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-19T03:57:49.059144Z"
+  "updated_at": "2026-12-19T09:55:30.278806Z"
 }
