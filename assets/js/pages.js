@@ -4611,11 +4611,17 @@ const SS_MAX_ADJ = 0.10;   // all adjustments combined can move a projection at 
 
 const _ssPos = (pos) => (['DST', 'D/ST', 'DEF'].includes(String(pos || '').toUpperCase())
   ? 'DEF' : String(pos || '').toUpperCase().replace(/[^A-Z]/g, ''));
-const _ssKey = (name, pos) => `${normalizeName(name)}|${_ssPos(pos)}`;
+const _ssKey = (name, pos) =>   // Piñeiro -> Pineiro
+  `${normalizeName(String(name || '').normalize('NFD').replace(/\p{M}/gu, ''))}|${_ssPos(pos)}`;
 
-/* Read a Fantasy Footballers CSV. Uses a points column when there is one;
-   otherwise keeps the rank, which is turned into points later. */
-function parseFootballersCsv(text, allPlayers) {
+/* Read a Fantasy Footballers CSV. Week and position come from their file name
+   ("Week_15_Premium_QB_Rankings_..."). Uses a points column when there is one;
+   otherwise keeps the rank, which is turned into points later.
+   Their "WK 16" cells ("-0.2 PAE14@DEN") carry the matchup rank of each opponent:
+   1 = toughest, 32 = softest. Returns { pos, week, players, matchups: { opp: rank } }. */
+function parseFootballersCsv(text, allPlayers, fileName = '') {
+  const fileWeek = Number(/week[\s_-]*(\d{1,2})/i.exec(fileName)?.[1]) || null;
+  const filePos = _ssPos(/(?:^|[\s_-])(QB|RB|WR|TE|K|DST|DEF)(?=[\s_-]*rankings)/i.exec(fileName)?.[1]) || null;
   const rows = [];
   let row = [], cell = '', quoted = false;
   const src = String(text || '').replace(/^\uFEFF/, '');
@@ -4638,8 +4644,9 @@ function parseFootballersCsv(text, allPlayers) {
   if (at < 0) throw new Error('No "Name" or "Player" column found.');
   const head = rows[at].map(clean);
   const iName = find(head, ['name', 'player', 'player name']);
+  const matchupCols = head.map((h, i) => (/^(wk|week)\s*\d+$/.test(h) ? i : -1)).filter(i => i >= 0);
   const iPos = find(head, ['pos', 'position']);
-  const iPts = find(head, ['points', 'pts', 'proj', 'projection', 'projected points', 'proj pts', 'fpts', 'fantasy points', 'ppr', 'ppr points']);
+  const iPts = find(head, ['points', 'pts', 'proj', 'projection', 'projected points', 'proj pts', 'proj. pts', 'proj. points', 'fpts', 'fantasy points', 'ppr', 'ppr points']);
   const iRank = find(head, ['rank', 'rk', '#', 'overall', 'ecr']);
   if (iPts < 0 && iRank < 0) throw new Error('No points or rank column found.');
 
@@ -4648,21 +4655,39 @@ function parseFootballersCsv(text, allPlayers) {
     const n = normalizeName(p.name);
     if (!byName.has(n)) byName.set(n, p);   // list is in rank order, so first = most relevant
   });
-  const out = {};
+  const out = {}, matchups = {};
   for (const r of rows.slice(at + 1)) {
     const name = String(r[iName] || '').trim();
     if (!name) continue;
-    const pos = iPos >= 0 && _ssPos(r[iPos]) ? _ssPos(r[iPos]) : _ssPos(byName.get(normalizeName(name))?.pos);
+    matchupCols.forEach(i => {
+      const m = /PAE\s*(\d+)\s*@?\s*([A-Z]{2,3})/.exec(r[i] || '');
+      if (m) matchups[_teamKey(m[2])] = Number(m[1]);
+    });
+    const pos = filePos || (iPos >= 0 && _ssPos(r[iPos]) ? _ssPos(r[iPos]) : _ssPos(byName.get(normalizeName(name))?.pos));
     if (!pos) continue;
     const cellNum = (i) => (i >= 0 && String(r[i] || '').trim() !== '' ? Number(r[i]) : NaN);
     const pts = cellNum(iPts), rank = cellNum(iRank);
     if (Number.isFinite(pts)) {
       if (pts > 60) throw new Error('Those look like season totals, not weekly points.');
-      out[_ssKey(name, pos)] = { pts };
+      out[_ssKey(name, pos)] = Number.isFinite(rank) ? { pts, rank } : { pts };
     } else if (Number.isFinite(rank)) out[_ssKey(name, pos)] = { rank };
   }
   if (!Object.keys(out).length) throw new Error('No players could be read from that file.');
-  return out;
+  return { pos: filePos, week: fileWeek, players: out, matchups };
+}
+
+/* Open the locked Footballers file (made by .github/scripts/lock-footballers.js). */
+async function unlockFootballers(locked, code) {
+  if (!window.crypto?.subtle) throw new Error('Open the site with https:// to unlock.');
+  const bytes = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const clean = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(clean), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bytes(locked.salt), iterations: 300000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  let plain;
+  try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(locked.iv) }, key, bytes(locked.data)); }
+  catch (_) { throw new Error("That code didn't work."); }
+  return JSON.parse(new TextDecoder().decode(plain)).files;
 }
 
 async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
@@ -4709,6 +4734,24 @@ async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
     }
   }
   const matchupData = { gameContext, defVsPos: nflverse?.defVsPos || {} };
+  // Footballers matchup ranks replace ours for any position they were loaded for
+  const ranksStore = `12g1c.footballers.${data.season}.matchups`;
+  let ffbRanks = {};
+  try { ffbRanks = JSON.parse(localStorage.getItem(ranksStore)) || {}; } catch (_) { /* none saved */ }
+  const applyFfbRanks = () => {
+    const merged = {};
+    for (const [t, d] of Object.entries(nflverse?.defVsPos || {})) merged[t] = { ...d };
+    for (const [pos, byOpp] of Object.entries(ffbRanks)) {
+      for (const [opp, rank] of Object.entries(byOpp)) (merged[opp] ??= {})[pos] = { rank };
+    }
+    matchupData.defVsPos = merged;
+  };
+  const saveFfbRanks = (ranks) => {
+    ffbRanks = ranks;
+    try { localStorage.setItem(ranksStore, JSON.stringify(ranks)); } catch (_) { /* works until the page is closed */ }
+    applyFfbRanks();
+  };
+  applyFfbRanks();
 
   /* ----- Fantasy Footballers numbers (kept in this browser only) ----- */
   const ffbMemory = {};
@@ -4759,10 +4802,16 @@ async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
       <select id="ss-week-select">
         ${weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Week ${w}${w === currentWeek ? ' (now)' : ''}</option>`).join('')}
       </select>
-      <button class="tools-toggle" id="ss-ffb-load" type="button">Load Footballers CSV</button>
-      <button class="tools-toggle" id="ss-ffb-clear" type="button" hidden>Remove it</button>
+      <button class="tools-toggle" id="ss-ffb-load" type="button">Load Footballers CSVs</button>
+      <button class="tools-toggle" id="ss-ffb-clear" type="button" hidden>Remove Footballers</button>
+      <button class="tools-toggle" id="ss-ffb-unlock" type="button" hidden>Unlock Footballers</button>
       <input type="file" id="ss-ffb-file" accept=".csv,.tsv,.txt" multiple hidden>
     </div>
+    <form class="ss-controls" id="ss-ffb-form" style="flex-wrap:wrap" hidden>
+      <label for="ss-ffb-code">Unlock code:</label>
+      <input id="ss-ffb-code" autocomplete="off" autocapitalize="characters" spellcheck="false" style="min-width:0;flex:1 1 180px;font-size:16px;padding:8px">
+      <button class="tools-toggle" type="submit">Unlock</button>
+    </form>
     <div class="ss-status" id="ss-ffb-msg" role="status"></div>
     <div class="ss-search-row">${playerSearchHtml('ss-search', 'Search player to compare…')}</div>
     <div id="ss-picks"></div>
@@ -4777,6 +4826,8 @@ PROJECTION (average of what's available for that week)
   Fantasy Footballers (your CSV) 35%
   nflverse usage estimate        20%
 A missing source is left out and the others fill in.
+Footballers points count only for the week they were made for.
+Their matchup ranks (D#) are used for every week once loaded.
 nflverse estimate = half actual points, half expected points
 from volume, recent games weighted more, nudged for opponent.
 
@@ -4784,7 +4835,7 @@ ADJUSTMENT (never more than ±10% in total)
   Opponent vs position · Vegas spread · weather ·
   snap trend · target share, routes and volume · luck (xFP)
 It is capped because the projections already account for
-most of this.
+most of this. Not applied to kickers or defenses.
 
 AUTO-SIT (score 0)
   OUT / IR / suspended, bye week, or Sleeper has no
@@ -4811,8 +4862,10 @@ CHANCE TO OUTSCORE
     items.push(data.nflverse_ok ? '✓ nflverse usage' : '⚠️ nflverse usage unavailable');
     const ffb = loadFfb(week);
     items.push(ffb ? `✓ Footballers Week ${week} (${Object.keys(ffb).length} players)` : `○ Footballers Week ${week} not loaded`);
+    const rankPos = Object.keys(ffbRanks);
+    if (rankPos.length) items.push(`✓ Footballers matchup ranks (${rankPos.join(', ')})`);
     $('ss-status').textContent = items.join(' · ');
-    $('ss-ffb-clear').hidden = !ffb;
+    $('ss-ffb-clear').hidden = !ffb && !rankPos.length;
   }
 
   $('ss-week-select').addEventListener('change', (e) => {
@@ -4823,24 +4876,92 @@ CHANCE TO OUTSCORE
   });
   $('ss-ffb-load').addEventListener('click', () => $('ss-ffb-file').click());
   $('ss-ffb-clear').addEventListener('click', () => {
-    saveFfb(week, null); ffbNow = {}; $('ss-ffb-msg').textContent = `Footballers numbers removed for Week ${week}.`;
+    weeks.forEach(w => saveFfb(w, null));
+    saveFfbRanks({});
+    forgetCode();
+    ffbNow = {};
+    $('ss-ffb-msg').textContent = 'Footballers numbers and matchup ranks removed.';
     paintStatus(); repaint();
   });
-  $('ss-ffb-file').addEventListener('change', async (e) => {
-    const target = week;
-    const merged = { ...(loadFfb(target) || {}) };
-    try {
-      for (const f of e.target.files) Object.assign(merged, parseFootballersCsv(await f.text(), allPlayers));
-      saveFfb(target, merged);
-      const ranksOnly = Object.values(merged).every(v => v.pts == null);
-      $('ss-ffb-msg').textContent = `Loaded ${Object.keys(merged).length} players for Week ${target}${ranksOnly ? ' (ranks converted to points)' : ''}. Saved in this browser only.`;
-    } catch (err) {
-      $('ss-ffb-msg').textContent = `Couldn't use that file: ${err.message}`;
+  function importFootballers(files, synced = false) {
+    const picked = week;
+    const good = {}, notes = [];
+    const ranks = { ...ffbRanks };
+    for (const f of files) {
+      if (/strength[\s_-]*of[\s_-]*schedule/i.test(f.name)) {
+        notes.push('Strength of Schedule files skipped: the rankings files already include those matchup ranks.');
+        continue;
+      }
+      try {
+        const r = parseFootballersCsv(f.text, allPlayers, f.name);
+        const target = r.week || picked;
+        if (synced && !weeks.includes(target)) continue;   // last week's upload
+        if (!weeks.includes(target)) throw new Error(`it's for Week ${target}, which is over.`);
+        const merged = { ...(loadFfb(target) || {}) };
+        // A new file replaces that position's old numbers, so dropped players don't linger
+        if (r.pos) Object.keys(merged).forEach(k => { if (k.endsWith(`|${r.pos}`)) delete merged[k]; });
+        saveFfb(target, Object.assign(merged, r.players));
+        (good[target] ??= []).push(`${r.pos || 'mixed'} ${Object.keys(r.players).length}`);
+        if (r.pos && Object.keys(r.matchups).length) ranks[r.pos === 'DEF' ? 'DST' : r.pos] = r.matchups;
+      } catch (err) {
+        notes.push(`Couldn't use ${f.name}: ${err.message}`);
+      }
     }
-    e.target.value = '';
+    if (Object.keys(good).length) saveFfbRanks(ranks);
+    if (!synced || notes.length) $('ss-ffb-msg').textContent = [
+      ...Object.entries(good).map(([w, l]) => `Loaded Week ${w}: ${l.join(', ')}. Saved in this browser only.`),
+      ...new Set(notes),
+    ].join(' ');
     ffbNow = ffbPoints(week);
     paintStatus(); repaint();
+  }
+  $('ss-ffb-file').addEventListener('change', async (e) => {
+    const files = await Promise.all([...e.target.files].map(async f => ({ name: f.name, text: await f.text() })));
+    e.target.value = '';
+    importFootballers(files);
   });
+
+  /* ----- Locked Footballers file stored on the site ----- */
+  const CODE = '12g1c.footballers.code', SEEN = '12g1c.footballers.synced';
+  const recall = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const remember = (k, v) => { try { localStorage.setItem(k, v); } catch (_) { /* this visit only */ } };
+  function forgetCode() {
+    try { localStorage.removeItem(CODE); localStorage.removeItem(SEEN); } catch (_) { /* nothing saved */ }
+    $('ss-ffb-unlock').hidden = !locked;
+  }
+  let locked = null;
+  async function syncFootballers(code) {
+    importFootballers(await unlockFootballers(locked, code), true);
+    remember(CODE, code);
+    remember(SEEN, locked.updated);
+    $('ss-ffb-unlock').hidden = true;
+    $('ss-ffb-form').hidden = true;
+  }
+  $('ss-ffb-unlock').addEventListener('click', () => {
+    $('ss-ffb-form').hidden = !$('ss-ffb-form').hidden;
+    if (!$('ss-ffb-form').hidden) $('ss-ffb-code').focus();
+  });
+  $('ss-ffb-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('ss-ffb-msg').textContent = 'Unlocking…';
+    try {
+      await syncFootballers($('ss-ffb-code').value);
+      $('ss-ffb-code').value = '';
+      $('ss-ffb-msg').textContent = 'Unlocked. This browser will load new Footballers uploads by itself.';
+    } catch (err) { $('ss-ffb-msg').textContent = err.message; }
+  });
+  (async () => {
+    try {
+      const res = await fetch(`assets/data/footballers.enc.json?v=${Date.now()}`, { cache: 'no-cache' });
+      if (!res.ok) return;
+      locked = await res.json();
+      const code = recall(CODE);
+      if (!code) { $('ss-ffb-unlock').hidden = false; return; }
+      if (recall(SEEN) !== locked.updated) await syncFootballers(code);
+    } catch (err) {
+      if (locked) { $('ss-ffb-unlock').hidden = false; $('ss-ffb-msg').textContent = 'Footballers file needs unlocking again.'; }
+    }
+  })();
 
   /* ----- Scoring ----- */
   function opportunity(p) {
@@ -4904,7 +5025,10 @@ CHANCE TO OUTSCORE
     }
     const opp = opportunity(p);
     const raw = matchup.matchupMult * matchup.gameScriptMult * matchup.weatherMult * snapMult * luckMult * opp.mult;
-    const adj = Math.max(1 - SS_MAX_ADJ, Math.min(1 + SS_MAX_ADJ, raw));
+    // Kickers and defenses: show the matchup, but let the projections decide.
+    // The adjustments were only ever tested on QB/RB/WR/TE.
+    const adj = ['K', 'DEF'].includes(_ssPos(p.pos)) ? 1
+      : Math.max(1 - SS_MAX_ADJ, Math.min(1 + SS_MAX_ADJ, raw));
 
     // Chance to play only applies to the current week's injury report
     let playMult = 1, injuryLabel = isNow ? status : (status ? `${status} now` : null);
@@ -4915,7 +5039,7 @@ CHANCE TO OUTSCORE
     }
     const vals = have.map(([, v]) => v);
     return {
-      total: proj * adj * playMult, proj, src, matchup, adj, injuryLabel, snapLabel, regressionLabel,
+      total: proj * adj * playMult, proj, src, ffbRank: loadFfb(week)?.[key]?.rank, matchup, adj, injuryLabel, snapLabel, regressionLabel,
       opportunityLabel: opp.label,
       split: vals.length > 1 && Math.max(...vals) - Math.min(...vals) >= 5,
     };
@@ -4973,7 +5097,7 @@ CHANCE TO OUTSCORE
               </div>` : ''}
             <div class="ss-signals">
               <span class="chip chip-tgt">Sleeper ${fmt(x.s.src.sleeper)}</span>
-              ${x.s.src.ffb != null ? `<span class="chip chip-tgt">Footballers ${fmt(x.s.src.ffb)}</span>` : ''}
+              ${x.s.src.ffb != null ? `<span class="chip chip-tgt">Footballers ${fmt(x.s.src.ffb)}${x.s.ffbRank ? ` · ${esc(x.p.pos)}${x.s.ffbRank}` : ''}</span>` : ''}
               <span class="chip chip-tgt">nflverse ${fmt(x.s.src.nflverse)}</span>
               ${x.s.split ? '<span class="chip chip-uncertain">⚠️ sources disagree</span>' : ''}
               ${x.s.opportunityLabel ? `<span class="chip chip-opportunity">🎯 ${esc(x.s.opportunityLabel)}</span>` : ''}
