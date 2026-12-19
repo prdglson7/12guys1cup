@@ -42,6 +42,10 @@ const num = (v) => {
   return Number.isFinite(n) ? n : null;
 };
 
+// Keep IDENTICAL to pages.js normalizeName — any divergence silently breaks
+// name-based lookups between the generated JSON and the browser-side consumer.
+// Both ends must produce the same key for "Marvin Harrison Jr.", "Kenneth Walker III",
+// "Patrick Mahomes II", etc. Strip punctuation, lowercase, collapse whitespace — nothing else.
 const normalizeName = (name) =>
   String(name || '')
     .toLowerCase()
