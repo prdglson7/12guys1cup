@@ -23,6 +23,7 @@ const PLAYOFF_NAV = [
   { href: "index.html",     label: "Matchups" },
   { href: "standings.html", label: "Standings" },
   { href: "tools.html",     label: "Start/Sit" },
+  { href: "playoff-sos.html", label: "Playoff SoS" },
   { href: "shame.html",     label: "Studs & Duds" },
   { href: "history.html",   label: "The Cup" },
 ];

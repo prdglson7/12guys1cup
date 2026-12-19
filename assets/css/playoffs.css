@@ -123,3 +123,11 @@ html:has(body.playoffs) { background: #0b1b33; }
   .playoffs #standings-table .stats-table :is(th, td):nth-child(4) { display: none; }
   .playoffs #standings-table .stats-table :is(th, td):nth-child(7) { display: table-cell; }
 }
+
+/* six tabs: two tidy rows of three on phones */
+@media (max-width: 620px) {
+  .playoffs .site-nav ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .playoffs .site-nav a { padding: 11px 4px; font-size: 17px; }
+}
+.playoffs .psos-table, .playoffs .psos-method { background: var(--paper); color: var(--ink); }
+.playoffs .psos-section-hdr { color: #f5e9c9; }

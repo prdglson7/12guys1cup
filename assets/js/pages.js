@@ -4813,7 +4813,7 @@ async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
       </select>
       <button class="tools-toggle" id="ss-ffb-load" type="button">Load Footballers CSVs</button>
       <button class="tools-toggle" id="ss-ffb-clear" type="button" hidden>Remove Footballers</button>
-      <button class="tools-toggle" id="ss-ffb-unlock" type="button" hidden>Unlock Footballers</button>
+      <button class="tools-toggle" id="ss-ffb-unlock" type="button" hidden>🔒 Unlock Footballers</button>
       <input type="file" id="ss-ffb-file" accept=".csv,.tsv,.txt" multiple hidden>
     </div>
     <form class="ss-controls" id="ss-ffb-form" style="flex-wrap:wrap" hidden>
@@ -4861,6 +4861,7 @@ CHANCE TO OUTSCORE
     $('ss-toggle-math').textContent = hidden ? 'Show me the math ▼' : 'Hide the math ▲';
   });
 
+  let ffbLocked = false;
   function paintStatus() {
     const wk = data.weeks[week];
     const items = [];
@@ -4870,9 +4871,11 @@ CHANCE TO OUTSCORE
     } else items.push(`⚠️ Sleeper Week ${week} not loaded yet — using nflverse only`);
     items.push(data.nflverse_ok ? '✓ nflverse usage' : '⚠️ nflverse usage unavailable');
     const ffb = loadFfb(week);
-    items.push(ffb ? `✓ Footballers Week ${week} (${Object.keys(ffb).length} players)` : `○ Footballers Week ${week} not loaded`);
     const rankPos = Object.keys(ffbRanks);
-    if (rankPos.length) items.push(`✓ Footballers matchup ranks (${rankPos.join(', ')})`);
+    if (ffb) items.push(`✓ Footballers Week ${week} (${Object.keys(ffb).length} players)`);
+    else if (rankPos.length) items.push(`○ Footballers Week ${week} rankings not added yet`);
+    else items.push(ffbLocked ? '🔒 Footballers are here but locked: tap Unlock Footballers' : `○ Footballers Week ${week} not loaded`);
+    if (rankPos.length) items.push(`✓ Footballers matchups, Weeks ${weeks[0]}–${weeks[weeks.length - 1]}`);
     $('ss-status').textContent = items.join(' · ');
     $('ss-ffb-clear').hidden = !ffb && !rankPos.length;
   }
@@ -4965,7 +4968,7 @@ CHANCE TO OUTSCORE
       if (!res.ok) return;
       locked = await res.json();
       const code = recall(CODE);
-      if (!code) { $('ss-ffb-unlock').hidden = false; return; }
+      if (!code) { $('ss-ffb-unlock').hidden = false; ffbLocked = true; paintStatus(); return; }
       if (recall(SEEN) !== locked.updated) await syncFootballers(code);
     } catch (err) {
       if (locked) { $('ss-ffb-unlock').hidden = false; $('ss-ffb-msg').textContent = 'Footballers file needs unlocking again.'; }
@@ -7077,21 +7080,11 @@ async function renderPlayoffSoS() {
   ).join('');
 
   const panelsHtml = positions.map((p, i) => {
-    const rows = (data.by_position[p] || []).slice(0, 10);
-    const bottom = (data.by_position[p] || []).slice(-5).reverse();
+    const rows = data.by_position[p] || [];
     return `
       <div class="psos-panel ${i===0?'active':''}" data-pos="${p}">
-        <h3 class="psos-section-hdr">
-          <span class="psos-section-dot psos-dot-good"></span>
-          Top 10 easiest ${p} playoff schedules
-        </h3>
+        <h3 class="psos-section-hdr">${p} playoff schedules, easiest (1) to toughest (${rows.length})</h3>
         ${renderPlayoffSoSTable(p, rows)}
-
-        <h3 class="psos-section-hdr psos-section-hdr-bad">
-          <span class="psos-section-dot psos-dot-bad"></span>
-          Toughest 5 — avoid starting ${p} from these teams in the playoffs
-        </h3>
-        ${renderPlayoffSoSTable(p, bottom)}
       </div>`;
   }).join('');
 
@@ -7117,11 +7110,10 @@ async function renderPlayoffSoS() {
     <details class="psos-method">
       <summary>How this is calculated</summary>
       <div class="psos-method-body">
-        <p><b>Offense (QB / RB / WR / TE)</b> — For each playoff week, we look at the position's
-        average fantasy points allowed by your opponent defense, then rank defenses 1 (toughest)
-        to 32 (softest). Each matchup contributes a "softness score" of (33 &minus; opponent rank).
-        We sum those three scores for W15, W16, W17 and rank all 32 teams. Lower-numbered opponent
-        ranks are harder; the easiest playoff slate gets rank #1.</p>
+        <p><b>Offense (QB / RB / WR / TE)</b> — For each playoff opponent we take the average fantasy
+        points its defense allows to that position. Teams are ranked 1 to 32 by the average of their
+        three opponents: #1 has the easiest playoff slate. The number beside each opponent is that
+        defense's own rank, from 1 (toughest) to 32 (softest).</p>
         <p><b>DST</b> — Fantasy defenses score most of their points against bad offenses: they get
         sacks, picks, short fields, and fewer points allowed. So we rank by the <em>average points
         per game scored</em> by the three playoff opponents — the lower, the better. #1 DST slate
@@ -7129,10 +7121,7 @@ async function renderPlayoffSoS() {
         <p><b>Updates</b> — Numbers refresh automatically every Tuesday and Thursday during the
         season, right after nflverse's weekly stats land. Opponent defenses update continuously as
         the season goes on, so rankings move around through Week 14.</p>
-        <p><b>Caveats</b> — Season-long DVP is the main signal. Late-season weighting (last 4 weeks
-        at 1.5x) is a planned upgrade. We don't currently fold in Vegas totals, home/away, weather,
-        or opposing-team injuries — those are useful overlays but noisy. Use these rankings as the
-        first-pass filter for championship-week trades, stashes, and FAAB.</p>
+        <p><b>Not included</b> — Vegas lines, home field, weather and injuries. Start/Sit covers those.</p>
       </div>
     </details>
   `;
