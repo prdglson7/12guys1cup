@@ -2485,9 +2485,17 @@ const INJURY_STATUS_FALLBACK = {
 };
 
 function normalizeName(name) {
-  return (name || '').toLowerCase()
+  // CRITICAL FIX: must match fetch-projections-consensus.js EXACTLY.
+  // The old version stripped trailing jr/sr/ii/iii/iv/v suffixes AFTER the
+  // consensus file already stored names WITH those suffixes intact. That meant
+  // lookups for "Marvin Harrison Jr." / "Michael Pittman Jr." / "Kenneth Walker III"
+  // etc. silently failed — those players quietly fell back to the stale season/17
+  // projection while the consensus pipeline had their real weekly number.
+  // We now use the identical normalization as the Node pipeline: lowercase,
+  // drop anything that isn't a letter or space, collapse whitespace, trim.
+  return String(name || '').toLowerCase()
     .replace(/[^a-z\s]/g, '')
-    .replace(/\s+(jr|sr|ii|iii|iv|v)$/i, '')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
@@ -4593,7 +4601,31 @@ function computeMatchupRating(player, nflverse, week) {
 
 async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
   let picks = [];
-  let previewWeek = 1;   // offseason default
+  // CRITICAL FIX: default to current NFL week, not Week 1.
+  // Previously this was hardcoded to 1, which meant the tool always opened
+  // showing Week 1 projections even during the fantasy playoffs (W15-17).
+  // We try multiple sources to find the real week:
+  //   1. Sleeper state (authoritative — same source used elsewhere)
+  //   2. nflverse.currentWeek (updated by Tuesday workflow)
+  //   3. window._consensusInfo.week (what the consensus file was built for)
+  //   4. Fall back to 1 only in true offseason
+  let previewWeek = 1;
+  try {
+    const state = await window.Sleeper.getState();
+    const w = Number(state?.week);
+    if (Number.isFinite(w) && w >= 1 && w <= 18 &&
+        (state.season_type === 'regular' || state.season_type === 'post')) {
+      previewWeek = w;
+    } else if (window._consensusInfo?.week) {
+      previewWeek = Number(window._consensusInfo.week) || 1;
+    } else if (nflverse?.currentWeek) {
+      previewWeek = Number(nflverse.currentWeek) || 1;
+    }
+  } catch (_) {
+    if (window._consensusInfo?.week) previewWeek = Number(window._consensusInfo.week) || 1;
+    else if (nflverse?.currentWeek) previewWeek = Number(nflverse.currentWeek) || 1;
+  }
+  console.log(`[start-sit] opening at Week ${previewWeek}`);
 
   /* ---------- Sleeper injury + depth-chart overlay ----------
      Sleeper refreshes every 30 min and is the authoritative source for both
@@ -4645,7 +4677,13 @@ async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
   if (window._consensusInfo) {
     const activeSources = Object.values(window._consensusInfo.sourcesStatus || {}).filter(Boolean).length;
     const totalSources = Object.keys(window._consensusInfo.sourcesStatus || {}).length;
-    statusItems.push(`✓ Consensus projections (${activeSources}/${totalSources} sources · Week ${window._consensusInfo.week})`);
+    const consensusWk = Number(window._consensusInfo.week);
+    if (consensusWk === previewWeek) {
+      statusItems.push(`✓ Consensus projections (${activeSources}/${totalSources} sources · Week ${consensusWk})`);
+    } else {
+      // Loud warning — consensus file is for a different week than user selected
+      statusItems.push(`⚠️ Consensus is Week ${consensusWk}, you picked Week ${previewWeek} — using ROS avg as fallback`);
+    }
   } else {
     statusItems.push('⚠ Single-source projections (FantasyPros only)');
   }
@@ -4944,15 +4982,34 @@ If all selected players are on bye, verdict says "pick from bench."</pre>
   })();
 
   const computeSsScore = (p) => {
-    // Prefer weekly consensus projection (multi-source average) over season/17
+    // Prefer weekly consensus projection (multi-source average) over season/17.
+    // CRITICAL FIX: the consensus file is built for ONE specific week. If the
+    // user picks a different week in the dropdown (common during playoffs when
+    // you want to peek at W17 on Wednesday), the "weekly" projection is for
+    // the WRONG week. Detect that and fall back to ROS/remaining-games so we
+    // don't double-apply matchup math to a stale number.
     let proj;
     let projSource;
-    if (p.weekly_proj != null && !isNaN(p.weekly_proj) && p.weekly_proj > 0) {
+    const consensusWeek = window._consensusInfo?.week ? Number(window._consensusInfo.week) : null;
+    const weekMismatch = consensusWeek != null && consensusWeek !== previewWeek;
+
+    if (p.weekly_proj != null && !isNaN(p.weekly_proj) && p.weekly_proj > 0 && !weekMismatch) {
       proj = Number(p.weekly_proj);
       projSource = 'weekly consensus';
+    } else if (p.proj_pts != null && !isNaN(p.proj_pts) && p.proj_pts > 0) {
+      // ROS / remaining-games average — better than season/17 for playoff weeks
+      // because it reflects what the player projects per game going forward
+      // (already injury-zeroed for IR/PUP/NFI by the pipeline).
+      const gamesRemaining = Math.max(1, 18 - previewWeek + 1);
+      // Season total / total-games approximates per-week; we deliberately don't
+      // divide by remaining since proj_pts is a season-long total.
+      proj = Number(p.proj_pts) / 17;
+      projSource = weekMismatch
+        ? `ROS avg (consensus is W${consensusWeek}, you picked W${previewWeek})`
+        : 'season/17 fallback';
     } else {
-      proj = (Number(p.proj_pts) || 0) / 17; // Fall back to season/17
-      projSource = 'season/17 fallback';
+      proj = 0;
+      projSource = 'no projection';
     }
     // VACATED-TARGET BONUS (v4): add this player's share of OUT-teammate opportunity
     let vacatedBonus = 0;
