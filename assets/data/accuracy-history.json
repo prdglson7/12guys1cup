@@ -887,46 +887,46 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-19T19:31:10.362892Z",
+      "evaluated_at": "2026-12-19T22:47:28.565351Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
             "mae": 7.72,
-            "rmse": 9.05
+            "rmse": 9.04
           },
           "RB": {
             "count": 57,
             "mae": 5.01,
-            "rmse": 6.16
+            "rmse": 6.15
           },
           "WR": {
             "count": 95,
-            "mae": 4.57,
+            "mae": 4.56,
             "rmse": 6.19
           },
           "TE": {
             "count": 51,
-            "mae": 4.2,
+            "mae": 4.21,
             "rmse": 5.46
           },
           "K": {
             "count": 28,
-            "mae": 7.89,
-            "rmse": 7.95
+            "mae": 7.9,
+            "rmse": 7.96
           }
         },
         "by_source": {
           "fp": {
             "count": 227,
-            "mae": 4.88,
+            "mae": 4.89,
             "rmse": 6.41
           },
           "espn": null,
           "sleeper": {
             "count": 252,
             "mae": 5.25,
-            "rmse": 6.58
+            "rmse": 6.57
           },
           "consensus": {
             "count": 261,
@@ -936,14 +936,6 @@
         },
         "top_hits": [
           {
-            "name": "Shedeur Sanders",
-            "pos": "QB",
-            "team": "CLE",
-            "proj": 15.8,
-            "actual": 15.7,
-            "error": -0.1
-          },
-          {
             "name": "Elic Ayomanor",
             "pos": "WR",
             "team": "TEN",
@@ -952,11 +944,27 @@
             "error": -0.1
           },
           {
+            "name": "Chris Bell",
+            "pos": "WR",
+            "team": "MIA",
+            "proj": 6.0,
+            "actual": 6.1,
+            "error": 0.1
+          },
+          {
             "name": "Bo Nix",
             "pos": "QB",
             "team": "DEN",
             "proj": 17.4,
             "actual": 17.2,
+            "error": -0.2
+          },
+          {
+            "name": "Shedeur Sanders",
+            "pos": "QB",
+            "team": "CLE",
+            "proj": 15.9,
+            "actual": 15.7,
             "error": -0.2
           },
           {
@@ -973,14 +981,6 @@
             "team": "LAC",
             "proj": 12.7,
             "actual": 12.9,
-            "error": 0.2
-          },
-          {
-            "name": "Chris Bell",
-            "pos": "WR",
-            "team": "MIA",
-            "proj": 5.9,
-            "actual": 6.1,
             "error": 0.2
           },
           {
@@ -1029,9 +1029,9 @@
             "name": "Jaxon Smith-Njigba",
             "pos": "WR",
             "team": "SEA",
-            "proj": 23.0,
+            "proj": 23.1,
             "actual": 42.1,
-            "error": 19.1
+            "error": 19.0
           },
           {
             "name": "Chuba Hubbard",
@@ -1093,9 +1093,9 @@
             "name": "Jakobi Meyers",
             "pos": "WR",
             "team": "JAC",
-            "proj": 8.7,
+            "proj": 8.8,
             "actual": 23.8,
-            "error": 15.1
+            "error": 15.0
           }
         ],
         "overall": {
@@ -1107,5 +1107,5 @@
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-19T19:31:10.362911Z"
+  "updated_at": "2026-12-19T22:47:28.565369Z"
 }
