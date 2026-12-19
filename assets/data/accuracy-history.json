@@ -887,40 +887,40 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-19T09:55:30.278787Z",
+      "evaluated_at": "2026-12-19T15:22:50.431521Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
-            "mae": 7.72,
-            "rmse": 9.04
+            "mae": 7.73,
+            "rmse": 9.06
           },
           "RB": {
             "count": 57,
-            "mae": 5.01,
+            "mae": 5.02,
             "rmse": 6.16
           },
           "WR": {
             "count": 95,
             "mae": 4.57,
-            "rmse": 6.17
+            "rmse": 6.19
           },
           "TE": {
             "count": 51,
-            "mae": 4.19,
-            "rmse": 5.45
+            "mae": 4.2,
+            "rmse": 5.46
           },
           "K": {
             "count": 28,
-            "mae": 7.89,
-            "rmse": 7.96
+            "mae": 7.88,
+            "rmse": 7.95
           }
         },
         "by_source": {
           "fp": {
             "count": 227,
-            "mae": 4.87,
-            "rmse": 6.39
+            "mae": 4.88,
+            "rmse": 6.41
           },
           "espn": null,
           "sleeper": {
@@ -930,8 +930,8 @@
           },
           "consensus": {
             "count": 261,
-            "mae": 5.31,
-            "rmse": 6.64
+            "mae": 5.32,
+            "rmse": 6.65
           }
         },
         "top_hits": [
@@ -984,6 +984,14 @@
             "error": -0.2
           },
           {
+            "name": "Xavier Gipson",
+            "pos": "WR",
+            "team": "NYG",
+            "proj": 2.9,
+            "actual": 3.1,
+            "error": 0.2
+          },
+          {
             "name": "Chris Brooks",
             "pos": "RB",
             "team": "GB",
@@ -1006,14 +1014,6 @@
             "proj": 4.7,
             "actual": 4.4,
             "error": -0.3
-          },
-          {
-            "name": "Luther Burden III",
-            "pos": "WR",
-            "team": "CHI",
-            "proj": 13.7,
-            "actual": 14.1,
-            "error": 0.4
           }
         ],
         "top_misses": [
@@ -1026,19 +1026,19 @@
             "error": 19.6
           },
           {
+            "name": "Jaxon Smith-Njigba",
+            "pos": "WR",
+            "team": "SEA",
+            "proj": 23.0,
+            "actual": 42.1,
+            "error": 19.1
+          },
+          {
             "name": "Chuba Hubbard",
             "pos": "RB",
             "team": "CAR",
             "proj": 20.6,
             "actual": 39.5,
-            "error": 18.9
-          },
-          {
-            "name": "Jaxon Smith-Njigba",
-            "pos": "WR",
-            "team": "SEA",
-            "proj": 23.2,
-            "actual": 42.1,
             "error": 18.9
           },
           {
@@ -1093,19 +1093,19 @@
             "name": "Jakobi Meyers",
             "pos": "WR",
             "team": "JAC",
-            "proj": 8.8,
+            "proj": 8.7,
             "actual": 23.8,
-            "error": 15.0
+            "error": 15.1
           }
         ],
         "overall": {
           "count": 261,
-          "mae": 5.31,
-          "rmse": 6.64
+          "mae": 5.32,
+          "rmse": 6.65
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-19T09:55:30.278806Z"
+  "updated_at": "2026-12-19T15:22:50.431539Z"
 }
