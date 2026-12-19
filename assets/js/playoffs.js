@@ -52,6 +52,10 @@ const STADIUM = (() => {
   </svg>`;
 })();
 
+// Each drawing gets its own gradient ids, so two on one page don't share them
+let drawn = 0;
+const art = (svg) => { const n = ++drawn; return svg.replace(/(id="|url\(#)(po[A-Z]\w*)/g, `$1$2${n}`); };
+
 const snow = () => Array.from({ length: 34 }, (_, i) =>
   `<i style="left:${(i * 37) % 100}%;--d:${7 + (i * 13) % 9}s;--w:-${(i * 29) % 16}s;--s:${2 + (i * 7) % 4}px;--x:${((i * 17) % 60) - 30}px"></i>`).join('');
 
@@ -174,7 +178,7 @@ function bracketHtml(d) {
   const champ = final.w && d.teams.get(final.w);
   return `
   <section class="po-hero">
-    ${STADIUM}<div class="po-snow" aria-hidden="true">${snow()}</div>
+    ${art(STADIUM)}<div class="po-snow" aria-hidden="true">${snow()}</div>
     <div class="po-inner">
       <h1>${champ ? `${esc(champ.team_name)} wins the Cup!` : 'The road to the Cup'}</h1>
       <div class="po-bracket">
@@ -182,7 +186,7 @@ function bracketHtml(d) {
           <div class="po-round"><h3 class="${d.week === d.first ? 'on' : ''}">Wild card <span>Week ${d.first}</span></h3>${game(d, opener(s), 'po-wc')}</div>
           <div class="po-round"><h3 class="${d.week === d.first + 1 ? 'on' : ''}">Semifinal <span>Week ${d.first + 1}</span></h3>${game(d, s, 'po-semi')}</div>
         </div>`).join('')}
-        <div class="po-final">${CUP}<h3 class="${d.week === d.first + 2 ? 'on' : ''}">Championship <span>Week ${d.first + 2}</span></h3>${game(d, final, 'po-champ')}</div>
+        <div class="po-final">${art(CUP)}<h3 class="${d.week === d.first + 2 ? 'on' : ''}">Championship <span>Week ${d.first + 2}</span></h3>${game(d, final, 'po-champ')}</div>
       </div>
     </div>
   </section>`;
@@ -260,8 +264,8 @@ async function renderCupHero(el) {
   const final = d.bracket.find(g => g.p === 1), gone = new Set(d.bracket.filter(g => g.w && g.l && (!g.p || g.p === 1)).map(g => g.l));
   const alive = d.order.slice(0, 6).filter(t => !gone.has(t.roster_id));
   const champ = final.w && d.teams.get(final.w);
-  el.innerHTML = `<section class="po-hero po-cuphero">${STADIUM}<div class="po-snow" aria-hidden="true">${snow()}</div>
-    <div class="po-inner">${CUP}<div><h1>${champ ? `${esc(champ.team_name)} owns the Cup` : 'Whose name goes on next?'}</h1>
+  el.innerHTML = `<section class="po-hero po-cuphero">${art(STADIUM)}<div class="po-snow" aria-hidden="true">${snow()}</div>
+    <div class="po-inner">${art(CUP)}<div><h1>${champ ? `${esc(champ.team_name)} owns the Cup` : 'Whose name goes on next?'}</h1>
     ${champ ? '' : `<p>${alive.length} teams left</p><ul>${alive.map(t => `<li>${crest(t)}<span>${esc(t.team_name)}</span></li>`).join('')}</ul>`}</div></div></section>`;
 }
 
