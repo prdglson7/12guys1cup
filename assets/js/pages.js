@@ -2322,7 +2322,8 @@ async function loadNflverseData() {
       air_yards_elite: 90,
       air_yards_strong: 65,
     },
-    defVsPos: results['def-vs-pos']?.defenses || {},
+    defVsPos: Object.fromEntries(Object.entries(results['def-vs-pos']?.defenses || {})
+      .flatMap(([t, d]) => [[t, d], [_teamKey(t), d]])),
     playoffOpps: results['schedules']?.playoff_opponents || {},
     // ROS SoS support: full schedule + current week for computing remaining opponents
     schedule: (() => {
@@ -2485,18 +2486,18 @@ const INJURY_STATUS_FALLBACK = {
 };
 
 function normalizeName(name) {
-  // CRITICAL FIX: must match fetch-projections-consensus.js EXACTLY.
-  // The old version stripped trailing jr/sr/ii/iii/iv/v suffixes AFTER the
-  // consensus file already stored names WITH those suffixes intact. That meant
-  // lookups for "Marvin Harrison Jr." / "Michael Pittman Jr." / "Kenneth Walker III"
-  // etc. silently failed — those players quietly fell back to the stale season/17
-  // projection while the consensus pipeline had their real weekly number.
-  // We now use the identical normalization as the Node pipeline: lowercase,
-  // drop anything that isn't a letter or space, collapse whitespace, trim.
+  // Suffixes are dropped because sources disagree on them ("James Cook" in
+  // nflverse, "James Cook III" in FantasyPros). Every lookup must go through this.
   return String(name || '').toLowerCase()
     .replace(/[^a-z\s]/g, '')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim()
+    .replace(/ (jr|sr|ii|iii|iv|v)$/, '');
+}
+
+/* One spelling per team: nflverse says LA, FantasyPros says JAC. */
+function _teamKey(team) {
+  return { LA: 'LAR', JAC: 'JAX', WSH: 'WAS' }[team] || team;
 }
 
 /** Compute VBD baseline projections from actual ranked players.
@@ -3699,7 +3700,7 @@ async function renderTools() {
   });
 
   // Load multi-source projection consensus (Tier 1 enhancement)
-  // Averages FantasyPros + ESPN + Sleeper for reduced bias
+  // Averages FantasyPros + Sleeper (used by the trade and waiver tools)
   try {
     // Cache-bust by minute so freshly-regenerated projections show up within ~60s,
     // without hammering the CDN on every page click.
@@ -3708,7 +3709,10 @@ async function renderTools() {
       const consensus = await consensusRes.json();
       const consensusMap = new Map();
       for (const [key, c] of Object.entries(consensus.players || {})) {
-        consensusMap.set(key, c);
+        // The file can hold "patrick mahomes" and "patrick mahomes ii"; keep the fuller entry
+        const k = normalizeName(key);
+        const size = (x) => ['fp', 'sleeper'].filter(f => x?.weekly?.[f] != null).length;
+        if (!consensusMap.has(k) || size(c) > size(consensusMap.get(k))) consensusMap.set(k, c);
       }
 
       let attached = 0;
@@ -3722,7 +3726,6 @@ async function renderTools() {
           p._weekly_variance = c.weekly.variance;
           p._weekly_sources = c.sources_used;
           p._weekly_fp = c.weekly.fp;
-          p._weekly_espn = c.weekly.espn;
           p._weekly_sleeper = c.weekly.sleeper;
           attached++;
         }
@@ -4599,801 +4602,430 @@ function computeMatchupRating(player, nflverse, week) {
   return result;
 }
 
+/* ---------- Start/Sit ----------
+   Projection sources: Sleeper + nflverse (assets/data/start-sit.json) and, when
+   loaded in this browser, your own Fantasy Footballers export.
+   No ESPN or FantasyPros projections are used here. */
+const SS_WEIGHTS = { sleeper: 0.45, ffb: 0.35, nflverse: 0.20 };
+const SS_MAX_ADJ = 0.10;   // all adjustments combined can move a projection at most ±10%
+
+const _ssPos = (pos) => (['DST', 'D/ST', 'DEF'].includes(String(pos || '').toUpperCase())
+  ? 'DEF' : String(pos || '').toUpperCase().replace(/[^A-Z]/g, ''));
+const _ssKey = (name, pos) => `${normalizeName(name)}|${_ssPos(pos)}`;
+
+/* Read a Fantasy Footballers CSV. Uses a points column when there is one;
+   otherwise keeps the rank, which is turned into points later. */
+function parseFootballersCsv(text, allPlayers) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  const src = String(text || '').replace(/^\uFEFF/, '');
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (quoted) {
+      if (ch === '"' && src[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',' || ch === '\t') { row.push(cell); cell = ''; }
+    else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (ch !== '\r') cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+
+  const clean = (s) => String(s || '').trim().toLowerCase();
+  const find = (head, names) => names.map(n => head.indexOf(n)).find(i => i >= 0) ?? -1;
+  const at = rows.findIndex(r => find(r.map(clean), ['name', 'player', 'player name']) >= 0);
+  if (at < 0) throw new Error('No "Name" or "Player" column found.');
+  const head = rows[at].map(clean);
+  const iName = find(head, ['name', 'player', 'player name']);
+  const iPos = find(head, ['pos', 'position']);
+  const iPts = find(head, ['points', 'pts', 'proj', 'projection', 'projected points', 'proj pts', 'fpts', 'fantasy points', 'ppr', 'ppr points']);
+  const iRank = find(head, ['rank', 'rk', '#', 'overall', 'ecr']);
+  if (iPts < 0 && iRank < 0) throw new Error('No points or rank column found.');
+
+  const byName = new Map();
+  allPlayers.forEach(p => {
+    const n = normalizeName(p.name);
+    if (!byName.has(n)) byName.set(n, p);   // list is in rank order, so first = most relevant
+  });
+  const out = {};
+  for (const r of rows.slice(at + 1)) {
+    const name = String(r[iName] || '').trim();
+    if (!name) continue;
+    const pos = iPos >= 0 && _ssPos(r[iPos]) ? _ssPos(r[iPos]) : _ssPos(byName.get(normalizeName(name))?.pos);
+    if (!pos) continue;
+    const cellNum = (i) => (i >= 0 && String(r[i] || '').trim() !== '' ? Number(r[i]) : NaN);
+    const pts = cellNum(iPts), rank = cellNum(iRank);
+    if (Number.isFinite(pts)) {
+      if (pts > 60) throw new Error('Those look like season totals, not weekly points.');
+      out[_ssKey(name, pos)] = { pts };
+    } else if (Number.isFinite(rank)) out[_ssKey(name, pos)] = { rank };
+  }
+  if (!Object.keys(out).length) throw new Error('No players could be read from that file.');
+  return out;
+}
+
 async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
+  let data = null;
+  try {
+    const res = await fetch(`assets/data/start-sit.json?v=${Date.now()}`, { cache: 'no-cache' });
+    if (res.ok) data = await res.json();
+  } catch (_) { /* handled below */ }
+  if (!data?.weeks || !Object.keys(data.weeks).length) {
+    container.innerHTML = errBox('Start/Sit projections are missing. Run the "Update projections consensus" workflow on GitHub.');
+    return;
+  }
+
   let picks = [];
-  // CRITICAL FIX: default to current NFL week, not Week 1.
-  // Previously this was hardcoded to 1, which meant the tool always opened
-  // showing Week 1 projections even during the fantasy playoffs (W15-17).
-  // We try multiple sources to find the real week:
-  //   1. Sleeper state (authoritative — same source used elsewhere)
-  //   2. nflverse.currentWeek (updated by Tuesday workflow)
-  //   3. window._consensusInfo.week (what the consensus file was built for)
-  //   4. Fall back to 1 only in true offseason
-  let previewWeek = 1;
+  const weekList = Object.keys(data.weeks).map(Number).sort((a, b) => a - b);
+  let currentWeek = data.week;
   try {
     const state = await window.Sleeper.getState();
-    const w = Number(state?.week);
-    if (Number.isFinite(w) && w >= 1 && w <= 18 &&
-        (state.season_type === 'regular' || state.season_type === 'post')) {
-      previewWeek = w;
-    } else if (window._consensusInfo?.week) {
-      previewWeek = Number(window._consensusInfo.week) || 1;
-    } else if (nflverse?.currentWeek) {
-      previewWeek = Number(nflverse.currentWeek) || 1;
-    }
-  } catch (_) {
-    if (window._consensusInfo?.week) previewWeek = Number(window._consensusInfo.week) || 1;
-    else if (nflverse?.currentWeek) previewWeek = Number(nflverse.currentWeek) || 1;
-  }
-  console.log(`[start-sit] opening at Week ${previewWeek}`);
+    if (state?.season_type === 'regular' && weekList.includes(Number(state.week))) currentWeek = Number(state.week);
+  } catch (_) { /* file's week is fine */ }
+  const weeks = weekList.filter(w => w >= currentWeek);
+  let week = currentWeek;
 
-  /* ---------- Sleeper injury + depth-chart overlay ----------
-     Sleeper refreshes every 30 min and is the authoritative source for both
-     OUT/IR/Suspended and depth_chart_order. Overlay BOTH onto allPlayers so
-     downstream logic can (a) auto-sit inactive players and (b) recognize
-     confirmed starters whose stale weekly projections don't reflect their role. */
-  try {
-    const spDict = sleeperPlayers?.players
-      ? sleeperPlayers.players
-      : (sleeperPlayers && typeof sleeperPlayers === 'object' ? sleeperPlayers : null);
-    if (spDict) {
-      const sleeperByName = new Map();
-      for (const sp of Object.values(spDict)) {
-        if (!sp || typeof sp !== 'object') continue;
-        const spName = sp.full_name || `${sp.first_name || ''} ${sp.last_name || ''}`.trim();
-        if (spName) {
-          sleeperByName.set(normalizeName(spName), sp);
-        }
-      }
-      let overlaid = 0, promoted = 0, orderAttached = 0;
-      allPlayers.forEach(p => {
-        const sp = sleeperByName.get(normalizeName(p.name));
-        if (!sp) return;
-        // Injury
-        if (sp.injury_status) {
-          if (!p._injury) {
-            p._injury = sp.injury_status;
-            overlaid++;
-          } else if (isPlayerOut(sp.injury_status) && !isPlayerOut(p._injury)) {
-            p._injury = sp.injury_status;
-            promoted++;
-          }
-        }
-        // Depth order — used by the starter-floor logic to recognize confirmed starters
-        if (sp.depth_chart_order != null) {
-          p._sleeperOrder = Number(sp.depth_chart_order);
-          p._sleeperTeam = sp.team;
-          orderAttached++;
-        }
-      });
-      console.log(`Sleeper overlay: ${overlaid} injuries, ${promoted} upgraded to OUT, ${orderAttached} depth orders attached`);
-    }
-  } catch (e) {
-    console.log('Sleeper overlay failed (non-fatal):', e.message);
+  // Sleeper injury status: match on name + position, prefer the player on a roster
+  const sleeperByKey = new Map();
+  for (const sp of Object.values(sleeperPlayers?.players || sleeperPlayers || {})) {
+    if (!sp || typeof sp !== 'object' || !sp.full_name) continue;
+    const k = _ssKey(sp.full_name, sp.position || sp.pos);
+    const had = sleeperByKey.get(k);
+    if (!had || (!had.team && sp.team)) sleeperByKey.set(k, sp);
   }
 
-  // Build data source status - show what's loaded vs pending
-  const statusItems = [];
-  if (window._consensusInfo) {
-    const activeSources = Object.values(window._consensusInfo.sourcesStatus || {}).filter(Boolean).length;
-    const totalSources = Object.keys(window._consensusInfo.sourcesStatus || {}).length;
-    const consensusWk = Number(window._consensusInfo.week);
-    if (consensusWk === previewWeek) {
-      statusItems.push(`✓ Consensus projections (${activeSources}/${totalSources} sources · Week ${consensusWk})`);
-    } else {
-      // Loud warning — consensus file is for a different week than user selected
-      statusItems.push(`⚠️ Consensus is Week ${consensusWk}, you picked Week ${previewWeek} — using ROS avg as fallback`);
+  // Opponents + lines from nflverse for every week; current-week weather laid on top
+  const gameContext = {};
+  for (const [team, byWeek] of Object.entries(data.games || {})) {
+    gameContext[team] = {};
+    for (const [w, g] of Object.entries(byWeek)) {
+      const live = nflverse?.liveGames ? nflverse.gameContext?.[team]?.[w] : null;
+      const sameGame = live && live.opp === g.opp;
+      gameContext[team][w] = sameGame
+        ? { ...g, temp: live.temp ?? g.temp, wind: live.wind ?? g.wind, precip: live.precip ?? null,
+            spread: g.spread ?? live.spread, total: g.total ?? live.total }
+        : g;
     }
-  } else {
-    statusItems.push('⚠ Single-source projections (FantasyPros only)');
   }
-  if (nflverse.liveGames) {
-    statusItems.push(`✓ Live game data (Week ${nflverse.liveGames.week} — spreads, totals, weather)`);
-  }
-  if (nflverse.xfp?.size > 0) {
-    statusItems.push('✓ xFP regression data');
-  } else {
-    statusItems.push('⏳ xFP data (populates after Week 3)');
-  }
-  if (nflverse.snaps?.size > 0) {
-    const currentYear = new Date().getFullYear();
-    const isCurrentSeason = nflverse.snapSeason === currentYear;
-    if (isCurrentSeason) {
-      statusItems.push(`✓ Snap trend data (${currentYear})`);
-    } else {
-      statusItems.push(`⏳ Snap trend (using ${nflverse.snapSeason} baseline · updates after Week 1)`);
+  const matchupData = { gameContext, defVsPos: nflverse?.defVsPos || {} };
+
+  /* ----- Fantasy Footballers numbers (kept in this browser only) ----- */
+  const ffbMemory = {};
+  const ffbStore = (w) => `12g1c.footballers.${data.season}.${w}`;
+  const loadFfb = (w) => {
+    if (!(w in ffbMemory)) {
+      try { ffbMemory[w] = JSON.parse(localStorage.getItem(ffbStore(w))) || null; } catch (_) { ffbMemory[w] = null; }
     }
-  } else {
-    statusItems.push('⏳ Snap trend data (populates after Week 1)');
-  }
-  if (Object.keys(nflverse.defVsPos || {}).length > 0) {
-    statusItems.push('✓ DEF vs POS matchup ranks');
-  } else {
-    statusItems.push('⏳ DEF vs POS data (populates after Week 3)');
-  }
-  // Depth chart status is set AFTER ESPN data loads (below)
+    return ffbMemory[w];
+  };
+  const saveFfb = (w, players) => {
+    ffbMemory[w] = players;
+    try {
+      if (players) localStorage.setItem(ffbStore(w), JSON.stringify(players));
+      else localStorage.removeItem(ffbStore(w));
+    } catch (_) { /* works until the page is closed */ }
+  };
+  // Rank-only file: their RB5 gets the points of that week's RB5 by the other sources
+  const ffbPoints = (w) => {
+    const ffb = loadFfb(w);
+    if (!ffb) return {};
+    const pool = {};
+    for (const [k, v] of Object.entries(data.weeks[w].players)) {
+      const pos = k.split('|')[1];
+      const pts = v.s ?? (data.weeks[w].sleeper_at ? null : v.n);
+      if (pts != null) (pool[pos] ??= []).push(pts);
+    }
+    Object.values(pool).forEach(l => l.sort((a, b) => b - a));
+    const out = {}, ranked = {};
+    for (const [k, v] of Object.entries(ffb)) {
+      if (v.pts != null) out[k] = v.pts;
+      else (ranked[k.split('|')[1]] ??= []).push([k, v.rank]);
+    }
+    for (const [pos, list] of Object.entries(ranked)) {
+      list.sort((a, b) => a[1] - b[1]).forEach(([k], i) => { if (pool[pos]?.[i] != null) out[k] = pool[pos][i]; });
+    }
+    return out;
+  };
+  let ffbNow = ffbPoints(week);
 
   container.innerHTML = `
     <div class="ss-notice">
-      <strong>Advanced Start/Sit.</strong> Uses multi-source consensus projections + injury probability,
-      layered with 8 factors: DEF vs POS matchup, snap trends, opportunity weight (target/route share),
-      xFP regression, Vegas game script, weather, and depth chart injury overlay.
-      <div class="ss-status">${statusItems.join(' · ')}</div>
+      <strong>Start/Sit.</strong> Projections from Sleeper, nflverse usage data and the Fantasy Footballers.
+      <div class="ss-status" id="ss-status"></div>
     </div>
-
-    <div class="ss-controls">
+    <div class="ss-controls" style="flex-wrap:wrap">
       <label for="ss-week-select">Week to analyze:</label>
       <select id="ss-week-select">
-        ${Array.from({ length: 18 }, (_, i) => i + 1).map(w => `
-          <option value="${w}"${w === previewWeek ? ' selected' : ''}>Week ${w}</option>
-        `).join('')}
+        ${weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Week ${w}${w === currentWeek ? ' (now)' : ''}</option>`).join('')}
       </select>
+      <button class="tools-toggle" id="ss-ffb-load" type="button">Load Footballers CSV</button>
+      <button class="tools-toggle" id="ss-ffb-clear" type="button" hidden>Remove it</button>
+      <input type="file" id="ss-ffb-file" accept=".csv,.tsv,.txt" multiple hidden>
     </div>
-
-    <div class="ss-search-row">
-      ${playerSearchHtml('ss-search', 'Search player to compare…')}
-    </div>
-
+    <div class="ss-status" id="ss-ffb-msg" role="status"></div>
+    <div class="ss-search-row">${playerSearchHtml('ss-search', 'Search player to compare…')}</div>
     <div id="ss-picks"></div>
     <div id="ss-verdict"></div>
-
-    <button class="tools-toggle" id="ss-toggle-math">
-      Show me the math ▼
-    </button>
+    <button class="tools-toggle" id="ss-toggle-math">Show me the math ▼</button>
     <div id="ss-math" class="tools-math hidden">
-      <h4>Advanced Start/Sit — Phase 4</h4>
-      <pre class="tools-formula">Score = (Weekly Projection + Vacated-Target Bonus)
-      × Injury Probability
-      × Matchup Factor (sigmoid)
-      × Game Script Factor
-      × Weather Factor (compounding)
-      × Snap Trend Factor
-      × Opportunity Weight
-      × Regression Factor
+      <h4>How the score works</h4>
+      <pre class="tools-formula">Score = Projection × Adjustment × Chance to play
 
-Auto-sits (score = 0, no multipliers applied):
-  • OUT / IR / Suspended / PUP / NFI player → 🚑 badge
-  • Bye week match → 🏖 badge
-Confirmed starters (Sleeper depth_chart_order = 1) get a
-positional floor so stale projections don't under-sell them.
+PROJECTION (average of what's available for that week)
+  Sleeper weekly projection      45%
+  Fantasy Footballers (your CSV) 35%
+  nflverse usage estimate        20%
+A missing source is left out and the others fill in.
+nflverse estimate = half actual points, half expected points
+from volume, recent games weighted more, nudged for opponent.
 
-━━━ PROJECTION SOURCE ━━━
-Weekly consensus from up to 3 sources (weighted average):
-  FantasyPros HOF (weight 1.00) — industry standard aggregator
-  Sleeper (weight 0.90) — internal projection engine
-  ESPN (weight 0.85) — ESPN fantasy projections
-At source, players with Sleeper injury_status = Out/IR/PUP/etc.
-have their weekly projection zeroed; IR/PUP/NFI also zero ROS.
-Falls back to FantasyPros season/17 if consensus unavailable.
-Cache-busted per-request so fresh data always wins over browser cache.
+ADJUSTMENT (never more than ±10% in total)
+  Opponent vs position · Vegas spread · weather ·
+  snap trend · target share, routes and volume · luck (xFP)
+It is capped because the projections already account for
+most of this.
 
-━━━ VACATED-TARGET POOL (NEW in v4) ━━━
-When a teammate is OUT, their vacated weekly projection is redistributed
-to healthy teammates based on 3-season actuals:
-  RB1 Out → RB2 +55%, RB3 +20% of vacated carries/targets
-  WR1 Out → WR2 +30%, WR3 +18%, WR4 +10%, TE1 +8% of vacated
-  TE1 Out → TE2 +55%, TE3 +15%
-Applied as an additive bonus to weekly_proj before all multipliers.
+AUTO-SIT (score 0)
+  OUT / IR / suspended, bye week, or Sleeper has no
+  projection for the player that week.
 
-━━━ OPPORTUNITY WEIGHT ━━━
-Blends 3 opportunity signals (weighted average):
-  • 40% Target share (% of team targets)
-  • 40% Route participation (snap % × team pass rate)
-  • 20% xFP (expected fantasy points from opportunity)
-
-Position thresholds (elite/strong/average/weak):
-  WR routes:   85% / 70% / 50% / 25%
-  TE routes:   75% / 55% / 35% / 15%
-  RB routes:   55% / 35% / 20% / 5%
-  WR targets:  28% / 22% / 16% / 10%
-  TE targets:  22% / 18% / 13% / 8%
-  RB targets:  18% / 12% / 7% / 3%
-
-Weighted score → multiplier:
-  0.90-1.00 → 1.20× (elite opportunity)
-  0.70-0.90 → 1.10× (strong opportunity)
-  0.40-0.70 → 1.00× (average)
-  0.20-0.40 → 0.92× (low opportunity)
-  0.00-0.20 → 0.85× (minimal opportunity)
-
-━━━ MATCHUP (DEF vs POS) — SIGMOID (v4) ━━━
-Opponent's rank against this position (1 = best D, 32 = worst D).
-Sigmoid curve (tanh-shaped): extremes matter more than the middle.
-Facing rank 1 vs rank 2 hits harder than rank 15 vs rank 16.
-  rank 1-2  → ~0.82× (brick wall)
-  rank 16-17 → ~1.00× (neutral)
-  rank 31-32 → ~1.18× (soft)
-
-━━━ GAME SCRIPT (Vegas) — TUNED (v4) ━━━
-Kicks in when |spread| >= 3. Blowouts (|spread| >= 7) amplify effects 1.3×.
-  RB favored 3+   → 1.10× (grinding clock)
-  RB underdog 3+  → 0.90× (abandoned rush)
-  WR favored 3+   → 0.98× (slight cap)
-  WR underdog 3+  → 1.07× (garbage-time targets)
-  QB favored 3+   → 1.04×  (implied higher scoring)
-  QB underdog 3+  → 1.03× (pass-heavy script)
-  TE favored 3+   → 1.03× (red zone usage)
-Divisional game → ×0.96 (familiarity dampens scoring)
-Thursday short week → ×0.92 (fatigue)
-Extra rest (10+ days) → ×1.03
-
-━━━ WEATHER — COMPOUNDING (v4) ━━━
-Outdoor only. Multiple factors stack (wind + rain + cold at once).
-  Wind 25+ mph → 0.84× passing / 0.93× rushing
-  Wind 20-24   → 0.88× passing / 0.95× rushing
-  Wind 15-19   → 0.94× passing / 0.98× rushing
-  Rain >= 0.1" → 0.90× passing / 0.97× rushing
-  Temp < 20°F  → 0.93× passing / 0.97× rushing
-  Temp 20-31°F → 0.96× passing / 0.98× rushing
-  Temp > 95°F  → 0.96× all
-Indoor / dome → 1.0×
-Source: Open-Meteo hourly forecast at kickoff.
-
-━━━ SNAP TREND ━━━
-Recent 3-week avg vs earlier weeks (from nflverse).
-  ±5% or less  → 1.0× (no signal)
-  Snap rising  → up to 1.15×
-  Snap falling → down to 0.85×
-
-━━━ REGRESSION (xFP) ━━━
-Compares actual FP to expected FP (opportunity-based).
-Kicks in when gap > 15 points (future: lower threshold to 10).
-
-━━━ STAR RATING ━━━
-Combined matchup × game script × weather → 1-5 stars:
-  ≥ 1.10 → ★★★★★
-  ≥ 1.04 → ★★★★
-  ≥ 0.96 → ★★★
-  ≥ 0.90 → ★★
-  < 0.90 → ★
-
-━━━ CONFIDENCE ━━━
-Based on the actual point gap between top and second player:
-  < 1.0 pt gap  → 🪙 COIN FLIP (statistical noise)
-  1-3 pt gap    → 55-64% confidence
-  3-8 pt gap    → 65-80% confidence
-  8+ pt gap     → 80-95% confidence
-
-━━━ DEPTH CHART + INJURY OVERLAY (CORRECTED v4) ━━━
-Sleeper is the authoritative source for depth_chart_order + injury_status
-(refreshed every 30 min via GitHub Actions). ESPN is NOT currently wired in.
-Depth ranker uses Sleeper's order (1 = starter), tiebroken by weekly projection.
-Inactive / IR players sink to the bottom regardless of their listed order.
-
-When a starter is OUT/IR/Suspended, the next-in-line gets uplift:
-  TE1 Out → TE2 projection × 1.50 (targets concentrate)
-  RB1 Out → RB2 projection × 1.40 (workload concentrates)
-  WR1 Out → WR2 × 1.25, WR3 × 1.15 (targets spread)
-  QB1 Out → QB2 × 0.80 (backup typically worse)
-
-Starter floor (NEW v4):
-  Players at Sleeper order #1 get a positional floor applied if their
-  stale projection is too low to match their role:
-    QB: 16 PPR · RB: 13 PPR · WR: 10 PPR · TE: 7 PPR
-  Secondary (role bump between 1.15-1.29×) → 70% of floor.
-Green 📈 badge: inherited role. Red 🚑 badge: player is OUT.
-
-━━━ BYE WEEK HANDLING ━━━
-If a player's bye week matches the analyzed week, they auto-sit
-(shown with 🏖 BYE badge, 50% opacity, score = 0).
-If all selected players are on bye, verdict says "pick from bench."</pre>
+CHANCE TO OUTSCORE
+  Based on how often the bigger projection really won at
+  that point gap (2026, Weeks 13-14). Tops out at 85%.</pre>
     </div>`;
 
-  const toggle = document.getElementById('ss-toggle-math');
-  const math = document.getElementById('ss-math');
-  toggle.addEventListener('click', () => {
-    const hidden = math.classList.toggle('hidden');
-    toggle.textContent = hidden ? 'Show me the math ▼' : 'Hide the math ▲';
+  const $ = (id) => document.getElementById(id);
+  $('ss-toggle-math').addEventListener('click', () => {
+    const hidden = $('ss-math').classList.toggle('hidden');
+    $('ss-toggle-math').textContent = hidden ? 'Show me the math ▼' : 'Hide the math ▲';
   });
 
-  const weekSelect = document.getElementById('ss-week-select');
-  weekSelect.addEventListener('change', () => {
-    previewWeek = Number(weekSelect.value);
-    repaint();
+  function paintStatus() {
+    const wk = data.weeks[week];
+    const items = [];
+    if (wk.sleeper_at) {
+      const hours = (Date.now() - new Date(wk.sleeper_at).getTime()) / 3600e3;
+      items.push(`${hours > 24 ? '⚠️' : '✓'} Sleeper Week ${week} (${relTime(wk.sleeper_at)})`);
+    } else items.push(`⚠️ Sleeper Week ${week} not loaded yet — using nflverse only`);
+    items.push(data.nflverse_ok ? '✓ nflverse usage' : '⚠️ nflverse usage unavailable');
+    const ffb = loadFfb(week);
+    items.push(ffb ? `✓ Footballers Week ${week} (${Object.keys(ffb).length} players)` : `○ Footballers Week ${week} not loaded`);
+    $('ss-status').textContent = items.join(' · ');
+    $('ss-ffb-clear').hidden = !ffb;
+  }
+
+  $('ss-week-select').addEventListener('change', (e) => {
+    week = Number(e.target.value);
+    ffbNow = ffbPoints(week);
+    $('ss-ffb-msg').textContent = '';
+    paintStatus(); repaint();
+  });
+  $('ss-ffb-load').addEventListener('click', () => $('ss-ffb-file').click());
+  $('ss-ffb-clear').addEventListener('click', () => {
+    saveFfb(week, null); ffbNow = {}; $('ss-ffb-msg').textContent = `Footballers numbers removed for Week ${week}.`;
+    paintStatus(); repaint();
+  });
+  $('ss-ffb-file').addEventListener('change', async (e) => {
+    const target = week;
+    const merged = { ...(loadFfb(target) || {}) };
+    try {
+      for (const f of e.target.files) Object.assign(merged, parseFootballersCsv(await f.text(), allPlayers));
+      saveFfb(target, merged);
+      const ranksOnly = Object.values(merged).every(v => v.pts == null);
+      $('ss-ffb-msg').textContent = `Loaded ${Object.keys(merged).length} players for Week ${target}${ranksOnly ? ' (ranks converted to points)' : ''}. Saved in this browser only.`;
+    } catch (err) {
+      $('ss-ffb-msg').textContent = `Couldn't use that file: ${err.message}`;
+    }
+    e.target.value = '';
+    ffbNow = ffbPoints(week);
+    paintStatus(); repaint();
   });
 
-  // Build depth chart injury overlay once (map of players getting uplift due to teammate injuries)
-  // Uses Sleeper data (updated every 30 min) as source of truth
-  const depthOverlay = buildDepthChartOverlay(allPlayers, sleeperPlayers);
-  const overlayCount = Object.keys(depthOverlay).length;
-  if (overlayCount > 0) {
-    console.log(`Depth chart overlay: ${overlayCount} players getting injury-based projection adjustment (Sleeper)`);
-    console.log('Overlay entries:', Object.entries(depthOverlay).slice(0, 10));
-  } else {
-    console.log('Depth chart overlay: no adjustments (no starters Out, or depth data missing)');
+  /* ----- Scoring ----- */
+  function opportunity(p) {
+    if (!['WR', 'TE', 'RB'].includes(p.pos)) return { mult: 1, label: null };
+    const n = normalizeName(p.name);
+    const tier = (v, t) => (v >= t[0] ? 1 : v >= t[1] ? 0.8 : v >= t[2] ? 0.5 : v >= t[3] ? 0.3 : 0.1);
+    const signals = [], parts = [];
+    const usage = nflverse?.usage?.get(n);
+    const tgt = usage?.recent_tgt_share || usage?.season_tgt_share;
+    if (tgt > 0) {
+      signals.push([tier(tgt, { WR: [.28, .22, .16, .10], TE: [.22, .18, .13, .08], RB: [.18, .12, .07, .03] }[p.pos]), 0.4]);
+      parts.push(`${(tgt * 100).toFixed(0)}% tgts`);
+    }
+    const routes = nflverse?.routeParticipation?.get(n);
+    const rt = nflverse?.routeThresholds?.[p.pos];
+    const pct = routes?.recent_route_pct || routes?.season_route_pct;
+    if (pct > 0 && rt) {
+      signals.push([tier(pct, [rt.elite, rt.starter, rt.rotational, rt.spot]), 0.4]);
+      parts.push(`${(pct * 100).toFixed(0)}% routes`);
+    }
+    const xfp = nflverse?.xfpComputed?.get(n)?.recent_xfp_avg;
+    if (xfp > 0) signals.push([tier(xfp, { RB: [18, 14, 10, 6], WR: [16, 13, 9, 5], TE: [13, 10, 7, 4] }[p.pos]), 0.2]);
+    if (!signals.length) return { mult: 1, label: null };
+    const s = signals.reduce((a, [v, w]) => a + v * w, 0) / signals.reduce((a, [, w]) => a + w, 0);
+    const [mult, word] = s >= 0.9 ? [1.2, 'elite opportunity'] : s >= 0.7 ? [1.1, 'strong opportunity']
+      : s >= 0.4 ? [1, null] : s >= 0.2 ? [0.92, 'low opportunity'] : [0.85, 'minimal opportunity'];
+    return { mult, label: [word, parts.join(', ')].filter(Boolean).join(' · ') || null };
   }
 
-  // Add depth chart status to the status line
-  const statusEl = container.querySelector('.ss-status');
-  if (statusEl) {
-    let depthStatus;
-    let sleeperDepthCount = 0;
-    if (sleeperPlayers) {
-      for (const sp of Object.values(sleeperPlayers)) {
-        if (sp.depth_chart_position && sp.depth_chart_order != null) sleeperDepthCount++;
-      }
+  function score(p) {
+    const key = _ssKey(p.name, p.pos);
+    const wk = data.weeks[week];
+    const row = wk.players[key] || {};
+    const src = { sleeper: row.s ?? null, ffb: ffbNow[key] ?? null, nflverse: row.n ?? null };
+    const sp = sleeperByKey.get(key);
+    const status = [sp?.injury_status, p._injury].find(isPlayerOut) || sp?.injury_status || p._injury || null;
+    const isNow = week === currentWeek;
+    const team = _teamKey(sp?.team || p.team);
+    const matchup = computeMatchupRating({ team, pos: p.pos }, matchupData, week);
+    const sit = (label) => ({ total: 0, proj: 0, src, matchup, injuryLabel: label, isOut: true });
+
+    if (data.games?.[team] && !data.games[team][week]) return { ...sit(`BYE Week ${week}`), isOut: false, isBye: true };
+    // "Out" this week says nothing about a later week; trust Sleeper's number there.
+    if (isPlayerOut(status) && (isNow || (src.sleeper == null && String(status).toUpperCase() !== 'OUT'))) return sit(status);
+    if (wk.sleeper_at && src.sleeper == null && src.ffb == null) return sit('No projection — not expected to play');
+
+    const have = Object.entries(src).filter(([, v]) => v != null);
+    if (!have.length) return { ...sit('No projection yet'), isOut: false, noData: true };
+    const weight = have.reduce((a, [k]) => a + SS_WEIGHTS[k], 0);
+    const proj = have.reduce((a, [k, v]) => a + v * SS_WEIGHTS[k], 0) / weight;
+
+    let snapMult = 1, snapLabel = null;
+    if (p.pos !== 'QB' && p._snap_trend != null && Math.abs(p._snap_trend) > 0.05) {
+      snapMult = Math.max(0.85, Math.min(1.15, 1 + p._snap_trend * 0.5));
+      snapLabel = `${p._snap_trend > 0 ? '↑' : '↓'} ${Math.abs(p._snap_trend * 100).toFixed(0)}%`;
     }
-    if (sleeperPlayers && Object.keys(sleeperPlayers).length > 0) {
-      depthStatus = `✓ Depth chart (Sleeper live, ${overlayCount} uplifts active)`;
-    } else {
-      depthStatus = '⏳ Depth chart (waiting on data)';
-    }
-    statusEl.textContent = statusEl.textContent + ' · ' + depthStatus;
-  }
-
-  /* VACATED-TARGET POOL (v4)
-     When a teammate is OUT, their vacated opportunity flows to healthy teammates
-     at the same position group (and partially to adjacent groups).
-     Target redistribution (based on 3-season actuals when a WR1 is out):
-       WR1 Out → WR2 +25%, WR3 +15%, TE1 +8%  of vacated targets
-       RB1 Out → RB2 +40%, RB3 +15%  of vacated carries
-       TE1 Out → TE2 +50%, WR2 +10%
-       QB1 Out → QB2 gets 100% of role (handled by depth overlay already)
-     This runs ONCE per render — not per compare — so it's cheap. */
-  const vacatedPool = new Map(); // normalizedName → bonus FP to add
-  (() => {
-    // Group healthy players by team & position
-    const byTeam = new Map();
-    for (const p of allPlayers) {
-      if (!p.team || !p.pos) continue;
-      const k = p.team;
-      if (!byTeam.has(k)) byTeam.set(k, []);
-      byTeam.get(k).push(p);
-    }
-    for (const [team, players] of byTeam) {
-      // Sum vacated weekly projection from OUT teammates by position
-      const vacByPos = { QB:0, RB:0, WR:0, TE:0 };
-      for (const p of players) {
-        if (p._injury && isPlayerOut(p._injury) && p.weekly_proj > 0) {
-          if (vacByPos[p.pos] != null) vacByPos[p.pos] += Number(p.weekly_proj);
-        }
-      }
-      // Distribute to healthy same-position teammates by depth order
-      const healthyBy = (pos) => players
-        .filter(p => p.pos === pos && !(p._injury && isPlayerOut(p._injury)))
-        .sort((a,b) => (a._sleeperOrder || 99) - (b._sleeperOrder || 99));
-      const assign = (pos, shares) => {
-        const list = healthyBy(pos);
-        const vac = vacByPos[pos] || 0;
-        if (vac <= 0) return;
-        shares.forEach((share, i) => {
-          const p = list[i];
-          if (!p) return;
-          const bonus = vac * share;
-          const key = normalizeName(p.name);
-          vacatedPool.set(key, (vacatedPool.get(key) || 0) + bonus);
-        });
-      };
-      // Same-position redistribution
-      assign('RB', [0.55, 0.20]);   // RB2 55%, RB3 20% of vacated carries
-      assign('WR', [0.30, 0.18, 0.10]); // WR2/3/4
-      assign('TE', [0.55, 0.15]);
-      assign('QB', [0.0]);  // QB2 handled elsewhere
-      // Cross-position: WR1 Out → TE1 +8% of vacated WR targets
-      if (vacByPos.WR > 0) {
-        const topTE = healthyBy('TE')[0];
-        if (topTE) {
-          const key = normalizeName(topTE.name);
-          vacatedPool.set(key, (vacatedPool.get(key) || 0) + vacByPos.WR * 0.08);
-        }
-      }
-    }
-    console.log(`[vacated-pool] distributed targets from OUT players across ${vacatedPool.size} healthy teammates`);
-  })();
-
-  const computeSsScore = (p) => {
-    // Prefer weekly consensus projection (multi-source average) over season/17.
-    // CRITICAL FIX: the consensus file is built for ONE specific week. If the
-    // user picks a different week in the dropdown (common during playoffs when
-    // you want to peek at W17 on Wednesday), the "weekly" projection is for
-    // the WRONG week. Detect that and fall back to ROS/remaining-games so we
-    // don't double-apply matchup math to a stale number.
-    let proj;
-    let projSource;
-    const consensusWeek = window._consensusInfo?.week ? Number(window._consensusInfo.week) : null;
-    const weekMismatch = consensusWeek != null && consensusWeek !== previewWeek;
-
-    if (p.weekly_proj != null && !isNaN(p.weekly_proj) && p.weekly_proj > 0 && !weekMismatch) {
-      proj = Number(p.weekly_proj);
-      projSource = 'weekly consensus';
-    } else if (p.proj_pts != null && !isNaN(p.proj_pts) && p.proj_pts > 0) {
-      // ROS / remaining-games average — better than season/17 for playoff weeks
-      // because it reflects what the player projects per game going forward
-      // (already injury-zeroed for IR/PUP/NFI by the pipeline).
-      const gamesRemaining = Math.max(1, 18 - previewWeek + 1);
-      // Season total / total-games approximates per-week; we deliberately don't
-      // divide by remaining since proj_pts is a season-long total.
-      proj = Number(p.proj_pts) / 17;
-      projSource = weekMismatch
-        ? `ROS avg (consensus is W${consensusWeek}, you picked W${previewWeek})`
-        : 'season/17 fallback';
-    } else {
-      proj = 0;
-      projSource = 'no projection';
-    }
-    // VACATED-TARGET BONUS (v4): add this player's share of OUT-teammate opportunity
-    let vacatedBonus = 0;
-    const vac = vacatedPool.get(normalizeName(p.name));
-    if (vac && vac > 0) {
-      vacatedBonus = vac;
-      proj += vacatedBonus;
-    }
-    const playerBye = Number(p.bye);
-
-    // DEPTH CHART OVERLAY — boost projection if teammate ahead of them is Out
-    let depthUpliftLabel = null;
-    const overlayKey = normalizeName(p.name);
-    const STARTER_FLOOR = { QB: 16, RB: 13, WR: 10, TE: 7 };
-    const floor = STARTER_FLOOR[p.pos];
-
-    if (depthOverlay[overlayKey]) {
-      const uplift = depthOverlay[overlayKey];
-      proj = proj * uplift.uplift;
-
-      // STARTER BASELINE FLOOR for role inheritance:
-      //   PRIMARY   (uplift ≥ 1.30) → full floor
-      //   SECONDARY (uplift ≥ 1.15) → 70% floor
-      if (floor) {
-        if (uplift.uplift >= 1.30 && proj < floor) proj = floor;
-        else if (uplift.uplift >= 1.15 && proj < floor * 0.7) proj = floor * 0.7;
-      }
-
-      depthUpliftLabel = `${uplift.role} · ${uplift.reason} (${uplift.uplift > 1 ? '+' : ''}${((uplift.uplift - 1) * 100).toFixed(0)}%)`;
-    } else if (p._sleeperOrder === 1 && floor && proj < floor && !isPlayerOut(p._injury)) {
-      // CONFIRMED-STARTER FLOOR — player is Sleeper's depth-chart #1 at their
-      // position but no "promotion" triggered because nobody above them was out
-      // (they already ARE the starter). If their stale weekly projection is below
-      // the realistic starter baseline, floor it so the tool doesn't tell you to
-      // sit a team's actual RB1 at 2 points.
-      proj = floor;
-      depthUpliftLabel = `Confirmed starter · floor applied`;
-    }
-
-    // BYE WEEK CHECK — if player is on bye this week, they score 0
-    if (playerBye && playerBye === previewWeek) {
-      return {
-        total: 0,
-        proj: proj,
-        isBye: true,
-        matchup: { opp: null, stars: 0 },
-        injuryLabel: `BYE Week ${playerBye}`,
-      };
-    }
-
-    // OUT / IR / SUSPENDED CHECK — authoritative auto-sit
-    // Players marked OUT by any source (Sleeper, FantasyPros, etc.) score 0.
-    // This prevents stale projections from ranking an inactive player ahead of
-    // a healthy one (e.g., Achane IR with torn ACL being recommended to start).
-    if (p._injury && isPlayerOut(p._injury)) {
-      return {
-        total: 0,
-        proj: proj,
-        isOut: true,
-        matchup: { opp: null, stars: 0 },
-        injuryLabel: p._injury,
-      };
-    }
-
-    // Injury
-    let injuryMult = 1.0;
-    let injuryLabel = null;
-    if (p._injury_prob != null && p._injury_prob >= 0 && p._injury_prob <= 1) {
-      injuryMult = p._injury_prob;
-      injuryLabel = `${(p._injury_prob * 100).toFixed(0)}% play prob`;
-    } else if (p._injury && INJURY_STATUS_FALLBACK[p._injury] != null) {
-      injuryMult = INJURY_STATUS_FALLBACK[p._injury];
-      injuryLabel = p._injury;
-    }
-
-    // Matchup rating (this week)
-    const matchup = computeMatchupRating(p, nflverse, previewWeek);
-
-    // Snap trend
-    let snapMult = 1.0, snapLabel = null;
-    if (p._snap_trend != null && Math.abs(p._snap_trend) > 0.05) {
-      snapMult = Math.max(0.85, Math.min(1.15, 1.0 + p._snap_trend * 0.5));
-      snapLabel = p._snap_trend > 0
-        ? `↑ ${(p._snap_trend * 100).toFixed(0)}%`
-        : `↓ ${(p._snap_trend * 100).toFixed(0)}%`;
-    }
-
-    // OPPORTUNITY WEIGHT — the biggest single predictive factor
-    // Blends 3 signals: target share (40%) + route participation (40%) + xFP-based (20%)
-    // This matches how professional analysts weight opportunity data.
-    let opportunityMult = 1.0;
-    let opportunityLabel = null;
-    let routeChip = null;
-
-    if (['WR', 'TE', 'RB'].includes(p.pos)) {
-      const usage = nflverse?.usage?.get(normalizeName(p.name));
-      const routeData = nflverse?.routeParticipation?.get(normalizeName(p.name));
-      const xfpData = nflverse?.xfpComputed?.get(normalizeName(p.name));
-
-      // SIGNAL 1: Target share (existing metric)
-      let tgtScore = null; // 0-1 normalized score
-      const POS_TGT_THRESHOLDS = {
-        WR: { elite: 0.28, strong: 0.22, average: 0.16, weak: 0.10 },
-        TE: { elite: 0.22, strong: 0.18, average: 0.13, weak: 0.08 },
-        RB: { elite: 0.18, strong: 0.12, average: 0.07, weak: 0.03 },
-      };
-      const tgtThresh = POS_TGT_THRESHOLDS[p.pos];
-      let tgtShare = null;
-      if (usage?.recent_tgt_share > 0) tgtShare = usage.recent_tgt_share;
-      else if (usage?.season_tgt_share > 0) tgtShare = usage.season_tgt_share;
-
-      if (tgtShare != null) {
-        if (tgtShare >= tgtThresh.elite) tgtScore = 1.0;
-        else if (tgtShare >= tgtThresh.strong) tgtScore = 0.8;
-        else if (tgtShare >= tgtThresh.average) tgtScore = 0.5;
-        else if (tgtShare >= tgtThresh.weak) tgtScore = 0.3;
-        else tgtScore = 0.1;
-      }
-
-      // SIGNAL 2: Route participation (NEW — the JJ Zachariason metric)
-      let routeScore = null;
-      const routeThresh = nflverse?.routeThresholds?.[p.pos];
-      if (routeData && routeThresh) {
-        const routePct = routeData.recent_route_pct || routeData.season_route_pct || 0;
-        if (routePct > 0) {
-          if (routePct >= routeThresh.elite) routeScore = 1.0;
-          else if (routePct >= routeThresh.starter) routeScore = 0.8;
-          else if (routePct >= routeThresh.rotational) routeScore = 0.5;
-          else if (routePct >= routeThresh.spot) routeScore = 0.3;
-          else routeScore = 0.1;
-          routeChip = `${(routePct * 100).toFixed(0)}% routes`;
-        }
-      }
-
-      // SIGNAL 3: xFP-based opportunity (NEW — captures underlying value)
-      let xfpScore = null;
-      if (xfpData?.recent_xfp_avg > 0) {
-        // Compare recent xFP to position tier
-        const xfpAvg = xfpData.recent_xfp_avg;
-        const XFP_TIERS = {
-          QB: { elite: 22, strong: 18, average: 14, weak: 10 },
-          RB: { elite: 18, strong: 14, average: 10, weak: 6 },
-          WR: { elite: 16, strong: 13, average: 9, weak: 5 },
-          TE: { elite: 13, strong: 10, average: 7, weak: 4 },
-        };
-        const tier = XFP_TIERS[p.pos];
-        if (tier) {
-          if (xfpAvg >= tier.elite) xfpScore = 1.0;
-          else if (xfpAvg >= tier.strong) xfpScore = 0.8;
-          else if (xfpAvg >= tier.average) xfpScore = 0.5;
-          else if (xfpAvg >= tier.weak) xfpScore = 0.3;
-          else xfpScore = 0.1;
-        }
-      }
-
-      // Blend the signals we have (skip nulls, re-weight remaining)
-      const availableSignals = [
-        { score: tgtScore, weight: 0.40 },
-        { score: routeScore, weight: 0.40 },
-        { score: xfpScore, weight: 0.20 },
-      ].filter(s => s.score != null);
-
-      if (availableSignals.length > 0) {
-        const totalWeight = availableSignals.reduce((sum, s) => sum + s.weight, 0);
-        const weightedScore = availableSignals.reduce((sum, s) => sum + s.score * s.weight, 0) / totalWeight;
-
-        // Convert weighted score (0-1) to multiplier (0.85 to 1.20)
-        if (weightedScore >= 0.9) {
-          opportunityMult = 1.20;
-          opportunityLabel = `elite opportunity`;
-        } else if (weightedScore >= 0.7) {
-          opportunityMult = 1.10;
-          opportunityLabel = `strong opportunity`;
-        } else if (weightedScore >= 0.4) {
-          opportunityMult = 1.00;
-          // No label for average
-        } else if (weightedScore >= 0.2) {
-          opportunityMult = 0.92;
-          opportunityLabel = `low opportunity`;
-        } else {
-          opportunityMult = 0.85;
-          opportunityLabel = `minimal opportunity`;
-        }
-
-        // Add detail to label showing which signals contributed
-        const parts = [];
-        if (tgtScore != null && tgtShare) parts.push(`${(tgtShare * 100).toFixed(0)}% tgts`);
-        if (routeScore != null) parts.push(routeChip);
-        if (parts.length > 0) {
-          // If no tier label (average opportunity), just show the raw signals — never
-          // prepend the literal string "null" to the chip (previous bug).
-          opportunityLabel = opportunityLabel
-            ? `${opportunityLabel} · ${parts.join(', ')}`
-            : parts.join(', ');
-        }
-      }
-    }
-
-    // Regression (xFP gap)
-    let regressionMult = 1.0, regressionLabel = null;
+    let luckMult = 1, regressionLabel = null;
     if (p._xfp_gap != null && Math.abs(p._xfp_gap) > 15) {
-      const adj = Math.max(-0.15, Math.min(0.15, -p._xfp_gap / 200));
-      regressionMult = 1.0 + adj;
+      luckMult = 1 + Math.max(-0.15, Math.min(0.15, -p._xfp_gap / 200));
       regressionLabel = p._xfp_gap > 0 ? 'regress ↓' : 'regress ↑';
     }
+    const opp = opportunity(p);
+    const raw = matchup.matchupMult * matchup.gameScriptMult * matchup.weatherMult * snapMult * luckMult * opp.mult;
+    const adj = Math.max(1 - SS_MAX_ADJ, Math.min(1 + SS_MAX_ADJ, raw));
 
-    // Target share (WR/TE only — informational chip when opportunity label not shown)
-    let tgtShareLabel = null;
-    if (['WR', 'TE'].includes(p.pos) && !opportunityLabel) {
-      const usage = nflverse?.usage?.get(normalizeName(p.name));
-      if (usage && usage.recent_tgt_share > 0) {
-        tgtShareLabel = `${(usage.recent_tgt_share * 100).toFixed(0)}% tgts`;
-        if (usage.tgt_share_delta > 0.05) tgtShareLabel += ' ↑';
-        else if (usage.tgt_share_delta < -0.05) tgtShareLabel += ' ↓';
-      }
+    // Chance to play only applies to the current week's injury report
+    let playMult = 1, injuryLabel = isNow ? status : (status ? `${status} now` : null);
+    if (isNow && status) {
+      const prob = p._injury_prob;
+      playMult = prob != null && prob > 0 && prob < 1 ? prob : (INJURY_STATUS_FALLBACK[status] ?? 1);
+      if (playMult < 1) injuryLabel = `${status} · ${(playMult * 100).toFixed(0)}% to play`;
     }
-
-    const total = proj
-      * injuryMult
-      * matchup.matchupMult
-      * matchup.gameScriptMult
-      * matchup.weatherMult
-      * snapMult
-      * opportunityMult
-      * regressionMult;
-
+    const vals = have.map(([, v]) => v);
     return {
-      total, proj,
-      injuryMult, injuryLabel,
-      matchup,
-      snapMult, snapLabel,
-      opportunityMult, opportunityLabel,
-      regressionMult, regressionLabel,
-      tgtShareLabel,
-      depthUpliftLabel,
+      total: proj * adj * playMult, proj, src, matchup, adj, injuryLabel, snapLabel, regressionLabel,
+      opportunityLabel: opp.label,
+      split: vals.length > 1 && Math.max(...vals) - Math.min(...vals) >= 5,
     };
-  };
+  }
 
   const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+  const fmt = (v) => (v == null ? '—' : Number(v).toFixed(1));
+  // Normal curve, spread fitted to 2026 Weeks 13-14 results
+  const winChance = (gap) => {
+    const x = gap / 10.2;
+    const t = 1 / (1 + 0.2316419 * x);
+    const tail = 0.3989423 * Math.exp(-x * x / 2) * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return Math.min(0.85, 1 - tail);
+  };
 
   function repaint() {
-    const picksEl = document.getElementById('ss-picks');
-    const verdictEl = document.getElementById('ss-verdict');
-
+    const picksEl = $('ss-picks');
+    const verdictEl = $('ss-verdict');
     if (!picks.length) {
       picksEl.innerHTML = '<div class="ss-empty">Add 2-4 players to compare</div>';
       verdictEl.innerHTML = '';
       return;
     }
-
-    const scored = picks.map(p => ({ p, s: computeSsScore(p) }))
-      .sort((a, b) => b.s.total - a.s.total);
+    const scored = picks.map(p => ({ p, s: score(p) })).sort((a, b) => b.s.total - a.s.total);
+    const badge = (x, i) => (x.s.isOut ? '🚑 SIT' : x.s.isBye ? '🏖 BYE' : x.s.noData ? 'NO DATA' : i === 0 ? '✓ START' : 'SIT');
 
     picksEl.innerHTML = `
       <div class="ss-list">
-        ${scored.map((x, i) => `
-          <div class="ss-card ${x.s.isOut ? 'ss-card-out' : (x.s.isBye ? 'ss-card-bye' : (i === 0 ? 'ss-card-start' : ''))}">
-            <div class="ss-card-badge">${x.s.isOut ? `🚑 ${esc(x.s.injuryLabel || 'OUT')}` : (x.s.isBye ? '🏖 BYE' : (i === 0 ? '✓ START' : 'SIT'))}</div>
+        ${scored.map((x, i) => {
+          const m = x.s.matchup;
+          const line = m.spread == null ? '' : m.spread === 0 ? 'pick’em'
+            : m.spread > 0 ? `−${m.spread.toFixed(1)} fav` : `+${Math.abs(m.spread).toFixed(1)} dog`;
+          return `
+          <div class="ss-card ${i === 0 && x.s.total > 0 ? 'ss-card-start' : ''} ${x.s.isBye ? 'ss-card-bye' : ''} ${x.s.isOut ? 'ss-card-out' : ''}">
+            <div class="ss-card-badge">${badge(x, i)}</div>
             <div class="ss-card-name">${esc(x.p.name)}
               ${x.s.injuryLabel ? `<span class="trade-injury">${esc(x.s.injuryLabel)}</span>` : ''}
             </div>
             <div class="ss-card-meta">
               <span class="${_pillClass(x.p.pos)}">${esc(x.p.pos)}</span>
               <span>${esc(x.p.team || '')}</span>
-              ${x.p.bye ? `<span>BYE ${esc(x.p.bye)}</span>` : ''}
             </div>
-
-            ${x.s.matchup.opp ? `
+            ${m.opp ? `
               <div class="ss-matchup">
                 <div class="ss-matchup-line">
-                  <span class="ss-stars">${stars(x.s.matchup.stars)}</span>
-                  <span class="ss-opp">${x.s.matchup.home ? 'vs' : '@'} ${esc(x.s.matchup.opp)}</span>
-                  ${x.s.matchup.defRank != null ? `<span class="ss-def-rank">D#${x.s.matchup.defRank}</span>` : ''}
+                  <span class="ss-stars">${stars(m.stars)}</span>
+                  <span class="ss-opp">${m.home ? 'vs' : '@'} ${esc(m.opp)}</span>
+                  ${m.defRank != null ? `<span class="ss-def-rank" title="1 = toughest, 32 = softest">D#${m.defRank}</span>` : ''}
                 </div>
                 <div class="ss-matchup-details">
-                  ${x.s.matchup.spread != null ? `<span>${x.s.matchup.spread > 0 ? '−' + x.s.matchup.spread.toFixed(1) + ' fav' : '+' + Math.abs(x.s.matchup.spread).toFixed(1) + ' dog'}</span>` : ''}
-                  ${x.s.matchup.total != null ? `<span>O/U ${x.s.matchup.total.toFixed(1)}</span>` : ''}
-                  ${x.s.matchup.weatherWarning ? `<span class="ss-weather-warn">${esc(x.s.matchup.weatherWarning)}</span>` : ''}
+                  ${line ? `<span>${line}</span>` : ''}
+                  ${m.total != null ? `<span>O/U ${m.total.toFixed(1)}</span>` : ''}
+                  ${m.weatherWarning ? `<span class="ss-weather-warn">${esc(m.weatherWarning)}</span>` : ''}
                 </div>
               </div>` : ''}
-
             <div class="ss-signals">
-              ${x.s.depthUpliftLabel ? `<span class="chip chip-depth-uplift">📈 ${esc(x.s.depthUpliftLabel)}</span>` : ''}
-              ${x.p._weekly_variance != null && x.p._weekly_variance >= 0.20 ? `<span class="chip chip-uncertain" title="Sources disagree by ${(x.p._weekly_variance * 100).toFixed(0)}% — high uncertainty">⚠️ uncertain (${(x.p._weekly_variance * 100).toFixed(0)}%)</span>` : ''}
+              <span class="chip chip-tgt">Sleeper ${fmt(x.s.src.sleeper)}</span>
+              ${x.s.src.ffb != null ? `<span class="chip chip-tgt">Footballers ${fmt(x.s.src.ffb)}</span>` : ''}
+              <span class="chip chip-tgt">nflverse ${fmt(x.s.src.nflverse)}</span>
+              ${x.s.split ? '<span class="chip chip-uncertain">⚠️ sources disagree</span>' : ''}
               ${x.s.opportunityLabel ? `<span class="chip chip-opportunity">🎯 ${esc(x.s.opportunityLabel)}</span>` : ''}
-              ${x.s.tgtShareLabel ? `<span class="chip chip-tgt">${esc(x.s.tgtShareLabel)}</span>` : ''}
               ${x.s.snapLabel ? `<span class="chip chip-snap">snap ${esc(x.s.snapLabel)}</span>` : ''}
               ${x.s.regressionLabel ? `<span class="chip chip-regression">${esc(x.s.regressionLabel)}</span>` : ''}
             </div>
-
             <div class="ss-card-stats">
-              <div><span class="lbl">ECR</span><span class="val">${x.p.rank ?? '—'}</span></div>
-              <div><span class="lbl">Proj</span><span class="val">${x.s.proj != null ? Math.round(x.s.proj) : '—'}</span></div>
+              <div><span class="lbl">Proj</span><span class="val">${fmt(x.s.proj)}</span></div>
+              <div><span class="lbl">Adj</span><span class="val">${x.s.adj ? `${x.s.adj >= 1 ? '+' : '−'}${Math.abs((x.s.adj - 1) * 100).toFixed(0)}%` : '—'}</span></div>
               <div><span class="lbl">Score</span><span class="val gold">${x.s.total.toFixed(1)}</span></div>
             </div>
-            <button class="ss-remove" data-idx="${picks.indexOf(x.p)}">✕</button>
-          </div>`).join('')}
+            <button class="ss-remove" data-idx="${picks.indexOf(x.p)}" aria-label="Remove ${esc(x.p.name)}">✕</button>
+          </div>`;
+        }).join('')}
       </div>`;
+    picksEl.querySelectorAll('.ss-remove').forEach(btn => btn.addEventListener('click', () => {
+      picks.splice(Number(btn.dataset.idx), 1);
+      repaint();
+    }));
 
-    picksEl.querySelectorAll('.ss-remove').forEach(btn => {
-      btn.addEventListener('click', () => {
-        picks.splice(Number(btn.dataset.idx), 1);
-        repaint();
-      });
-    });
-
-    if (scored.length >= 2) {
-      const top = scored[0], second = scored[1];
-
-      // OUT / IR OVERRIDE — if a player is OUT, they're an auto-sit
-      const outCount = scored.filter(x => x.s.isOut).length;
-      if (outCount > 0 && !top.s.isOut) {
-        const outNames = scored.filter(x => x.s.isOut)
-          .map(x => `${esc(x.p.name)} (${esc(x.s.injuryLabel || 'OUT')})`).join(', ');
-        verdictEl.innerHTML = `
-          <div class="ss-verdict">
-            <div class="ss-verdict-title">START <strong>${esc(top.p.name)}</strong></div>
-            <div class="ss-verdict-conf">Auto-decision • ${outNames} — not playing</div>
-          </div>`;
-        return;
-      }
-      if (outCount === scored.length) {
-        verdictEl.innerHTML = `
-          <div class="ss-verdict">
-            <div class="ss-verdict-title">⚠️ ALL PLAYERS OUT</div>
-            <div class="ss-verdict-conf">Every player selected is inactive (OUT / IR). Pick from your bench.</div>
-          </div>`;
-        return;
-      }
-
-      // BYE WEEK OVERRIDE — if a player is on bye, they're an auto-sit
-      const byeCount = scored.filter(x => x.s.isBye).length;
-      if (byeCount > 0 && !top.s.isBye) {
-        const byeNames = scored.filter(x => x.s.isBye).map(x => esc(x.p.name)).join(', ');
-        verdictEl.innerHTML = `
-          <div class="ss-verdict">
-            <div class="ss-verdict-title">START <strong>${esc(top.p.name)}</strong></div>
-            <div class="ss-verdict-conf">Auto-decision • ${byeNames} on BYE Week ${previewWeek}</div>
-          </div>`;
-        return;
-      }
-      if (byeCount === scored.length) {
-        verdictEl.innerHTML = `
-          <div class="ss-verdict">
-            <div class="ss-verdict-title">⚠️ ALL PLAYERS ON BYE</div>
-            <div class="ss-verdict-conf">Every player selected is on BYE Week ${previewWeek}. Pick from your bench.</div>
-          </div>`;
-        return;
-      }
-
-      const gap = top.s.total > 0 ? (top.s.total - second.s.total) / top.s.total : 0;
-      const pointGap = top.s.total - second.s.total;
-
-      // Coin flip when the scores are effectively identical
-      if (pointGap < 1.0) {
-        verdictEl.innerHTML = `
-          <div class="ss-verdict">
-            <div class="ss-verdict-title">🪙 COIN FLIP — <strong>${esc(top.p.name)}</strong> or <strong>${esc(second.p.name)}</strong></div>
-            <div class="ss-verdict-conf">Gap only ${pointGap.toFixed(1)} pts • Lean toward the one with the better matchup • Week ${previewWeek}</div>
-          </div>`;
-      } else {
-        // Real gap — compute confidence
-        // Small gap (1-3 pts) = low confidence, big gap = high confidence
-        let confidence;
-        if (pointGap < 3) confidence = 55 + pointGap * 3;      // 55-64%
-        else if (pointGap < 8) confidence = 65 + (pointGap - 3) * 3; // 65-80%
-        else confidence = Math.min(95, 80 + (pointGap - 8) * 1.5);   // 80-95%
-
-        verdictEl.innerHTML = `
-          <div class="ss-verdict">
-            <div class="ss-verdict-title">START <strong>${esc(top.p.name)}</strong></div>
-            <div class="ss-verdict-conf">${confidence.toFixed(0)}% confidence • ${pointGap.toFixed(1)} pt edge • Week ${previewWeek}</div>
-          </div>`;
-      }
-    } else {
+    const verdict = (title, conf) => {
+      verdictEl.innerHTML = `<div class="ss-verdict"><div class="ss-verdict-title">${title}</div><div class="ss-verdict-conf">${conf}</div></div>`;
+    };
+    if (scored.length < 2) {
       verdictEl.innerHTML = '<div class="ss-empty">Add one more player to see a verdict</div>';
+      return;
     }
+    const name = (x) => `<strong>${esc(x.p.name)}</strong>`;
+    const missing = scored.filter(x => x.s.noData);
+    if (missing.length) {
+      verdict('Not enough data yet', `No Week ${week} projection for ${missing.map(x => esc(x.p.name)).join(', ')}`);
+      return;
+    }
+    const live = scored.filter(x => !x.s.isOut && !x.s.isBye);
+    if (!live.length) { verdict('⚠️ Nobody here is expected to play', 'Pick from your bench.'); return; }
+    if (live.length === 1) {
+      verdict(`START ${name(live[0])}`, `The others aren't expected to play in Week ${week}`);
+      return;
+    }
+    const gap = live[0].s.total - live[1].s.total;
+    const pct = (winChance(gap) * 100).toFixed(0);
+    if (gap < 1) verdict(`🪙 COIN FLIP — ${name(live[0])} or ${name(live[1])}`, `Only ${gap.toFixed(1)} pts apart • Week ${week}`);
+    else verdict(`START ${name(live[0])}`, `${pct}% chance to outscore ${esc(live[1].p.name)} • ${gap.toFixed(1)} pt edge • Week ${week}`);
   }
 
   attachPlayerSearch('ss-search', allPlayers, (p) => {
+    if (picks.includes(p)) return;
     if (picks.length >= 4) picks.shift();
     picks.push(p);
     repaint();
   });
+  paintStatus();
   repaint();
 }
 

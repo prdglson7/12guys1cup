@@ -3,7 +3,6 @@
  *
  * Fetches weekly and rest-of-season projections from multiple sources:
  *   - FantasyPros HOF (weekly + ROS endpoints)
- *   - ESPN player projections
  *   - Sleeper (uses their internal projections)
  *
  * Averages them into a consensus projection per player per week.
@@ -17,9 +16,9 @@
  *     players: {
  *       "normalized name": {
  *         name, pos, team,
- *         weekly: { fp, espn, sleeper, consensus },
- *         ros:    { fp, espn, sleeper, consensus },
- *         sources_used: ["fp", "espn", "sleeper"],
+ *         weekly: { fp, sleeper, consensus },
+ *         ros:    { fp, sleeper, consensus },
+ *         sources_used: ["fp", "sleeper"],
  *         variance: 0.12  // std dev / mean, higher = more disagreement
  *       }
  *     }
@@ -42,10 +41,7 @@ const num = (v) => {
   return Number.isFinite(n) ? n : null;
 };
 
-// Keep IDENTICAL to pages.js normalizeName — any divergence silently breaks
-// name-based lookups between the generated JSON and the browser-side consumer.
-// Both ends must produce the same key for "Marvin Harrison Jr.", "Kenneth Walker III",
-// "Patrick Mahomes II", etc. Strip punctuation, lowercase, collapse whitespace — nothing else.
+// pages.js strips Jr./Sr./III suffixes when it reads these keys.
 const normalizeName = (name) =>
   String(name || '')
     .toLowerCase()
@@ -60,12 +56,11 @@ const normalizeName = (name) =>
    ───────────────────────────────────────────── */
 const SOURCE_WEIGHTS = {
   fp: 1.0,      // FantasyPros consensus (already an aggregator)
-  espn: 0.85,   // ESPN — decent but slower to react to news
   sleeper: 0.90, // Sleeper — aggregates but sometimes stale
 };
 
 /* ─────────────────────────────────────────────
-   Determine current NFL week via ESPN scoreboard
+   Determine current NFL week via Sleeper
    ───────────────────────────────────────────── */
 async function fetchCurrentWeek() {
   // Sleeper's state endpoint returns a FLAT shape: { week: 13, season: "2026", ... }
@@ -83,16 +78,11 @@ async function fetchCurrentWeek() {
       season: Number.isFinite(s) && s > 2000 ? s : SEASON,
     };
   } catch (e) {
-    console.log(`[current-week] Sleeper failed (${e.message}) — falling back to ESPN`);
-    try {
-      const espnRes = await fetch('https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/' + SEASON + '/types/2/weeks/');
-      const espnData = await espnRes.json();
-      // ESPN gives a list of week refs; pick the active one if indicated, else count defaults
-      const w = Number(espnData?.items?.length || 1);
-      return { week: w, season: SEASON };
-    } catch (e2) {
-      return { week: 1, season: SEASON };
-    }
+    // Keep the last known week. Never fall back to Week 1: that overwrote
+    // real projections for weeks at a time.
+    const prev = JSON.parse(fs.readFileSync(OUTPUT, 'utf8'));
+    console.log(`[current-week] Sleeper failed (${e.message}) — staying on Week ${prev.week}`);
+    return { week: prev.week, season: prev.season };
   }
 }
 
@@ -203,79 +193,6 @@ async function fetchFpRos(position) {
 }
 
 /* ─────────────────────────────────────────────
-   ESPN weekly projections
-   Uses undocumented but public endpoint that returns fantasy projections
-   ───────────────────────────────────────────── */
-async function fetchEspnWeekly(week) {
-  const label = `[ESPN W${week}]`;
-  // ESPN's fantasy projection endpoint
-  const url = `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/${SEASON}/segments/0/leaguedefaults/3?view=kona_player_info`;
-  try {
-    const res = await fetch(url, {
-      headers: {
-        'Accept': 'application/json',
-        'x-fantasy-filter': JSON.stringify({
-          players: {
-            filterStatsForTopScoringPeriodIds: {
-              value: 2,
-              additionalValue: [`00${SEASON}`, `10${SEASON}`, `10${SEASON}0`, `00${SEASON}0`],
-            },
-            sortAppliedStatTotal: { sortAsc: false, sortPriority: 3, value: `10${SEASON}0` },
-            sortDraftRanks: { sortPriority: 100, sortAsc: true, value: 'STANDARD' },
-            sortPercOwned: { sortPriority: 4, sortAsc: false },
-            limit: 500,
-            filterStatsForTopScoringPeriodIds_typing_error: 2,
-          },
-        }),
-      },
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const players = (data.players || []).map(p => {
-      const player = p.player || {};
-      // Find weekly projection stat
-      const stats = player.stats || [];
-      const weeklyProj = stats.find(s => s.scoringPeriodId === week && s.statSourceId === 1);
-      const rosProj = stats.find(s => s.statSplitTypeId === 0 && s.statSourceId === 1);
-
-      return {
-        name: player.fullName || player.firstName + ' ' + player.lastName,
-        pos: mapEspnPos(player.defaultPositionId),
-        team: mapEspnTeam(player.proTeamId),
-        weekly_pts: weeklyProj?.appliedTotal ?? null,
-        ros_pts: rosProj?.appliedTotal ?? null,
-      };
-    }).filter(p => p.name && (p.weekly_pts || p.ros_pts));
-
-    console.log(`${label} ✓ ${players.length}`);
-    return { ok: true, players };
-  } catch (e) {
-    console.log(`${label} ✗ ${e.message}`);
-    return { ok: false, players: [] };
-  }
-}
-
-// ESPN position ID → standard position
-function mapEspnPos(id) {
-  const map = { 1: 'QB', 2: 'RB', 3: 'WR', 4: 'TE', 5: 'K', 16: 'DST' };
-  return map[id] || null;
-}
-
-// ESPN team ID → team abbreviation
-function mapEspnTeam(id) {
-  const map = {
-    22: 'ARI', 1: 'ATL', 33: 'BAL', 2: 'BUF', 29: 'CAR', 3: 'CHI',
-    4: 'CIN', 5: 'CLE', 6: 'DAL', 7: 'DEN', 8: 'DET', 9: 'GB',
-    34: 'HOU', 11: 'IND', 30: 'JAX', 12: 'KC', 24: 'LAC', 14: 'LAR',
-    13: 'LV', 15: 'MIA', 16: 'MIN', 17: 'NE', 18: 'NO', 19: 'NYG',
-    20: 'NYJ', 21: 'PHI', 23: 'PIT', 26: 'SEA', 25: 'SF', 27: 'TB',
-    10: 'TEN', 28: 'WAS',
-  };
-  return map[id] || null;
-}
-
-/* ─────────────────────────────────────────────
    Sleeper projections
    Public endpoint that returns projections for a given week
    ───────────────────────────────────────────── */
@@ -383,7 +300,6 @@ async function main() {
   const [
     fpWeeklyQb, fpWeeklyRb, fpWeeklyWr, fpWeeklyTe,
     fpRosQb, fpRosRb, fpRosWr, fpRosTe,
-    espn,
     sleeperWeekly, sleeperSeason,
   ] = await Promise.all([
     fetchFpWeekly('QB', week),
@@ -394,7 +310,6 @@ async function main() {
     fetchFpRos('RB'),
     fetchFpRos('WR'),
     fetchFpRos('TE'),
-    fetchEspnWeekly(week),
     fetchSleeperWeekly(week),
     fetchSleeperSeason(),
   ]);
@@ -408,9 +323,6 @@ async function main() {
   [...fpRosQb.players, ...fpRosRb.players, ...fpRosWr.players, ...fpRosTe.players]
     .forEach(p => fpRosMap.set(normalizeName(p.name), p));
 
-  const espnMap = new Map();
-  espn.players.forEach(p => espnMap.set(normalizeName(p.name), p));
-
   const sleeperWeeklyMap = new Map();
   sleeperWeekly.players.forEach(p => sleeperWeeklyMap.set(normalizeName(p.name), p));
 
@@ -421,7 +333,6 @@ async function main() {
   const allNames = new Set([
     ...fpWeeklyMap.keys(),
     ...fpRosMap.keys(),
-    ...espnMap.keys(),
     ...sleeperWeeklyMap.keys(),
     ...sleeperSeasonMap.keys(),
   ]);
@@ -430,18 +341,16 @@ async function main() {
   for (const key of allNames) {
     const fpWeekly = fpWeeklyMap.get(key);
     const fpRos = fpRosMap.get(key);
-    const espnP = espnMap.get(key);
     const sleeperW = sleeperWeeklyMap.get(key);
     const sleeperS = sleeperSeasonMap.get(key);
 
     // Use first available for name/pos/team
-    const nameSource = fpWeekly || fpRos || espnP || sleeperW || sleeperS;
+    const nameSource = fpWeekly || fpRos || sleeperW || sleeperS;
     if (!nameSource?.name) continue;
 
     // Weekly consensus
     const weeklyValues = {
       fp: fpWeekly?.pts,
-      espn: espnP?.weekly_pts,
       sleeper: sleeperW?.pts,
     };
     const weekly = computeConsensus(weeklyValues);
@@ -449,7 +358,6 @@ async function main() {
     // ROS consensus (weekly × games remaining, but sources give this directly)
     const rosValues = {
       fp: fpRos?.pts,
-      espn: espnP?.ros_pts,
       sleeper: sleeperS?.pts,
     };
     const ros = computeConsensus(rosValues);
@@ -470,14 +378,12 @@ async function main() {
       is_season_ending: seasonEnding,
       weekly: {
         fp: weeklyValues.fp,
-        espn: weeklyValues.espn,
         sleeper: weeklyValues.sleeper,
         consensus: weeklyOut ? 0 : weekly.consensus,
         variance: weekly.variance,
       },
       ros: {
         fp: rosValues.fp,
-        espn: rosValues.espn,
         sleeper: rosValues.sleeper,
         consensus: seasonEnding ? 0 : ros.consensus,
         variance: ros.variance,
@@ -506,7 +412,6 @@ async function main() {
       fp_ros_rb: fpRosRb.ok,
       fp_ros_wr: fpRosWr.ok,
       fp_ros_te: fpRosTe.ok,
-      espn: espn.ok,
       sleeper_weekly: sleeperWeekly.ok,
       sleeper_season: sleeperSeason.ok,
     },
@@ -524,7 +429,7 @@ async function main() {
   sanity.forEach(key => {
     const p = players[key];
     if (p) {
-      console.log(`${p.name} (${p.pos}): Weekly=${p.weekly.consensus} [FP=${p.weekly.fp}, ESPN=${p.weekly.espn}, Sleeper=${p.weekly.sleeper}]`);
+      console.log(`${p.name} (${p.pos}): Weekly=${p.weekly.consensus} [FP=${p.weekly.fp}, Sleeper=${p.weekly.sleeper}]`);
     }
   });
 }
