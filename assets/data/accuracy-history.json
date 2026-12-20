@@ -887,7 +887,7 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-20T03:45:47.583566Z",
+      "evaluated_at": "2026-12-20T09:56:05.878847Z",
       "accuracy": {
         "by_position": {
           "QB": {
@@ -897,30 +897,30 @@
           },
           "RB": {
             "count": 56,
-            "mae": 5.38,
-            "rmse": 6.62
+            "mae": 5.4,
+            "rmse": 6.63
           },
           "WR": {
             "count": 96,
-            "mae": 4.55,
+            "mae": 4.56,
             "rmse": 6.16
           },
           "TE": {
             "count": 51,
             "mae": 4.2,
-            "rmse": 5.47
+            "rmse": 5.45
           },
           "K": {
             "count": 28,
-            "mae": 7.9,
-            "rmse": 7.96
+            "mae": 7.89,
+            "rmse": 7.95
           }
         },
         "by_source": {
           "fp": {
             "count": 227,
             "mae": 4.89,
-            "rmse": 6.41
+            "rmse": 6.42
           },
           "espn": null,
           "sleeper": {
@@ -968,14 +968,6 @@
             "error": -0.2
           },
           {
-            "name": "Bhayshul Tuten",
-            "pos": "RB",
-            "team": "JAC",
-            "proj": 13.7,
-            "actual": 13.9,
-            "error": 0.2
-          },
-          {
             "name": "Omarion Hampton",
             "pos": "RB",
             "team": "LAC",
@@ -1000,6 +992,14 @@
             "error": 0.2
           },
           {
+            "name": "Bhayshul Tuten",
+            "pos": "RB",
+            "team": "JAC",
+            "proj": 13.6,
+            "actual": 13.9,
+            "error": 0.3
+          },
+          {
             "name": "Chris Brooks",
             "pos": "RB",
             "team": "GB",
@@ -1008,12 +1008,12 @@
             "error": 0.3
           },
           {
-            "name": "Pat Freiermuth",
+            "name": "Kenyon Sadiq",
             "pos": "TE",
-            "team": "PIT",
-            "proj": 8.9,
-            "actual": 9.2,
-            "error": 0.3
+            "team": "NYJ",
+            "proj": 4.7,
+            "actual": 4.4,
+            "error": -0.3
           }
         ],
         "top_misses": [
@@ -1021,9 +1021,9 @@
             "name": "Jameson Williams",
             "pos": "WR",
             "team": "DET",
-            "proj": 11.9,
+            "proj": 12.0,
             "actual": 31.5,
-            "error": 19.6
+            "error": 19.5
           },
           {
             "name": "Chuba Hubbard",
@@ -1107,5 +1107,5 @@
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-20T03:45:47.583585Z"
+  "updated_at": "2026-12-20T09:56:05.878867Z"
 }
