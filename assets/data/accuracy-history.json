@@ -887,54 +887,86 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-20T09:56:05.878847Z",
+      "evaluated_at": "2026-12-20T15:34:11.193538Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
-            "mae": 7.72,
-            "rmse": 9.05
+            "mae": 7.68,
+            "rmse": 9.01
           },
           "RB": {
             "count": 56,
-            "mae": 5.4,
-            "rmse": 6.63
+            "mae": 5.28,
+            "rmse": 6.53
           },
           "WR": {
             "count": 96,
-            "mae": 4.56,
-            "rmse": 6.16
+            "mae": 4.55,
+            "rmse": 6.15
           },
           "TE": {
             "count": 51,
-            "mae": 4.2,
+            "mae": 4.25,
             "rmse": 5.45
           },
           "K": {
             "count": 28,
-            "mae": 7.89,
-            "rmse": 7.95
+            "mae": 7.9,
+            "rmse": 7.96
           }
         },
         "by_source": {
           "fp": {
-            "count": 227,
-            "mae": 4.89,
-            "rmse": 6.42
+            "count": 177,
+            "mae": 5.11,
+            "rmse": 6.66
           },
           "espn": null,
           "sleeper": {
-            "count": 251,
-            "mae": 5.26,
-            "rmse": 6.58
+            "count": 252,
+            "mae": 5.21,
+            "rmse": 6.52
           },
           "consensus": {
             "count": 261,
-            "mae": 5.39,
-            "rmse": 6.74
+            "mae": 5.37,
+            "rmse": 6.71
           }
         },
         "top_hits": [
+          {
+            "name": "Chris Bell",
+            "pos": "WR",
+            "team": "MIA",
+            "proj": 6.1,
+            "actual": 6.1,
+            "error": 0.0
+          },
+          {
+            "name": "Bo Nix",
+            "pos": "QB",
+            "team": "DEN",
+            "proj": 17.3,
+            "actual": 17.2,
+            "error": -0.1
+          },
+          {
+            "name": "Shedeur Sanders",
+            "pos": "QB",
+            "team": "CLE",
+            "proj": 15.8,
+            "actual": 15.7,
+            "error": -0.1
+          },
+          {
+            "name": "Bhayshul Tuten",
+            "pos": "RB",
+            "team": "JAC",
+            "proj": 13.8,
+            "actual": 13.9,
+            "error": 0.1
+          },
           {
             "name": "Elic Ayomanor",
             "pos": "WR",
@@ -944,28 +976,12 @@
             "error": -0.1
           },
           {
-            "name": "Chris Bell",
-            "pos": "WR",
-            "team": "MIA",
-            "proj": 6.0,
-            "actual": 6.1,
-            "error": 0.1
-          },
-          {
-            "name": "Bo Nix",
-            "pos": "QB",
-            "team": "DEN",
-            "proj": 17.4,
-            "actual": 17.2,
-            "error": -0.2
-          },
-          {
-            "name": "Shedeur Sanders",
-            "pos": "QB",
-            "team": "CLE",
-            "proj": 15.9,
-            "actual": 15.7,
-            "error": -0.2
+            "name": "Pat Freiermuth",
+            "pos": "TE",
+            "team": "PIT",
+            "proj": 9.3,
+            "actual": 9.2,
+            "error": -0.1
           },
           {
             "name": "Omarion Hampton",
@@ -973,6 +989,14 @@
             "team": "LAC",
             "proj": 12.7,
             "actual": 12.9,
+            "error": 0.2
+          },
+          {
+            "name": "Chris Brooks",
+            "pos": "RB",
+            "team": "GB",
+            "proj": 4.6,
+            "actual": 4.8,
             "error": 0.2
           },
           {
@@ -990,30 +1014,6 @@
             "proj": 2.9,
             "actual": 3.1,
             "error": 0.2
-          },
-          {
-            "name": "Bhayshul Tuten",
-            "pos": "RB",
-            "team": "JAC",
-            "proj": 13.6,
-            "actual": 13.9,
-            "error": 0.3
-          },
-          {
-            "name": "Chris Brooks",
-            "pos": "RB",
-            "team": "GB",
-            "proj": 4.5,
-            "actual": 4.8,
-            "error": 0.3
-          },
-          {
-            "name": "Kenyon Sadiq",
-            "pos": "TE",
-            "team": "NYJ",
-            "proj": 4.7,
-            "actual": 4.4,
-            "error": -0.3
           }
         ],
         "top_misses": [
@@ -1066,28 +1066,20 @@
             "error": 16.9
           },
           {
-            "name": "Spencer Rattler",
-            "pos": "QB",
-            "team": "NO",
-            "proj": 14.4,
-            "actual": 30.9,
-            "error": 16.5
-          },
-          {
             "name": "Ted Hurst III",
             "pos": "WR",
             "team": "TB",
-            "proj": 9.0,
+            "proj": 9.1,
             "actual": 25.5,
-            "error": 16.5
+            "error": 16.4
           },
           {
-            "name": "Tommy Tremble",
-            "pos": "TE",
-            "team": "CAR",
-            "proj": 10.0,
-            "actual": 25.7,
-            "error": 15.7
+            "name": "Spencer Rattler",
+            "pos": "QB",
+            "team": "NO",
+            "proj": 14.6,
+            "actual": 30.9,
+            "error": 16.3
           },
           {
             "name": "Quentin Johnston",
@@ -1096,16 +1088,24 @@
             "proj": 9.2,
             "actual": 24.6,
             "error": 15.4
+          },
+          {
+            "name": "Tommy Tremble",
+            "pos": "TE",
+            "team": "CAR",
+            "proj": 10.6,
+            "actual": 25.7,
+            "error": 15.2
           }
         ],
         "overall": {
           "count": 261,
-          "mae": 5.39,
-          "rmse": 6.74
+          "mae": 5.37,
+          "rmse": 6.71
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-20T09:56:05.878867Z"
+  "updated_at": "2026-12-20T15:34:11.193555Z"
 }
