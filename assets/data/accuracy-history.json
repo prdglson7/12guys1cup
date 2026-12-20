@@ -887,51 +887,51 @@
     "2026_W14": {
       "season": 2026,
       "week": 14,
-      "evaluated_at": "2026-12-20T19:48:25.299345Z",
+      "evaluated_at": "2026-12-20T23:04:40.988184Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 30,
-            "mae": 7.66,
+            "mae": 7.65,
             "rmse": 9.01
           },
           "RB": {
             "count": 56,
-            "mae": 5.27,
-            "rmse": 6.53
+            "mae": 5.28,
+            "rmse": 6.54
           },
           "WR": {
             "count": 96,
-            "mae": 4.52,
-            "rmse": 6.11
+            "mae": 4.9,
+            "rmse": 7.02
           },
           "TE": {
             "count": 51,
-            "mae": 4.27,
+            "mae": 4.22,
             "rmse": 5.47
           },
           "K": {
             "count": 27,
-            "mae": 7.91,
-            "rmse": 7.97
+            "mae": 7.92,
+            "rmse": 7.98
           }
         },
         "by_source": {
           "fp": {
-            "count": 177,
-            "mae": 5.09,
-            "rmse": 6.64
+            "count": 226,
+            "mae": 4.86,
+            "rmse": 6.39
           },
           "espn": null,
           "sleeper": {
-            "count": 252,
-            "mae": 5.18,
-            "rmse": 6.5
+            "count": 250,
+            "mae": 5.2,
+            "rmse": 6.52
           },
           "consensus": {
             "count": 260,
-            "mae": 5.35,
-            "rmse": 6.69
+            "mae": 5.48,
+            "rmse": 7.02
           }
         },
         "top_hits": [
@@ -963,9 +963,9 @@
             "name": "Bhayshul Tuten",
             "pos": "RB",
             "team": "JAC",
-            "proj": 13.8,
+            "proj": 13.7,
             "actual": 13.9,
-            "error": 0.1
+            "error": 0.2
           },
           {
             "name": "Omarion Hampton",
@@ -1008,22 +1008,38 @@
             "error": 0.2
           },
           {
-            "name": "Pat Freiermuth",
-            "pos": "TE",
-            "team": "PIT",
-            "proj": 9.3,
-            "actual": 9.2,
-            "error": -0.2
+            "name": "Josh Jacobs",
+            "pos": "RB",
+            "team": "GB",
+            "proj": 17.8,
+            "actual": 18.1,
+            "error": 0.3
           }
         ],
         "top_misses": [
           {
+            "name": "Drake London",
+            "pos": "WR",
+            "team": "ATL",
+            "proj": 0.0,
+            "actual": 26.6,
+            "error": 26.6
+          },
+          {
+            "name": "Carnell Tate",
+            "pos": "WR",
+            "team": "TEN",
+            "proj": 0.0,
+            "actual": 23.2,
+            "error": 23.2
+          },
+          {
             "name": "Jameson Williams",
             "pos": "WR",
             "team": "DET",
-            "proj": 12.1,
+            "proj": 12.2,
             "actual": 31.5,
-            "error": 19.4
+            "error": 19.3
           },
           {
             "name": "Chuba Hubbard",
@@ -1080,32 +1096,16 @@
             "proj": 9.1,
             "actual": 25.5,
             "error": 16.4
-          },
-          {
-            "name": "Quentin Johnston",
-            "pos": "WR",
-            "team": "LAC",
-            "proj": 9.2,
-            "actual": 24.6,
-            "error": 15.4
-          },
-          {
-            "name": "Tommy Tremble",
-            "pos": "TE",
-            "team": "CAR",
-            "proj": 10.5,
-            "actual": 25.7,
-            "error": 15.2
           }
         ],
         "overall": {
           "count": 260,
-          "mae": 5.35,
-          "rmse": 6.69
+          "mae": 5.48,
+          "rmse": 7.02
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-20T19:48:25.299363Z"
+  "updated_at": "2026-12-20T23:04:40.988203Z"
 }
