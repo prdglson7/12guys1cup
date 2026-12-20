@@ -1449,15 +1449,20 @@ async function renderHistory() {
 
     // Hardcoded past champions (pre-Sleeper history), most recent first
     const HISTORICAL_CHAMPIONS = [
-      { season: "2025-26", team: "Indiana Jones",  manager: "Andrew Morales",  reigning: true  },
-      { season: "2024-25", team: "CeeDees TD's",   manager: "Andry Nunez",     reigning: false },
-      { season: "2023-24", team: "Kittle Cookd",   manager: "Keyro Collado",   reigning: false },
-      { season: "2022-23", team: "King",           manager: "Jon King",        reigning: false },
-      { season: "2021-22", team: "Gaskin For Air", manager: "Adam Morales",    reigning: false },
+      { season: "2025-26", team: "Indiana Jones",  manager: "Andrew Morales" },
+      { season: "2024-25", team: "CeeDees TD's",   manager: "Andry Nunez" },
+      { season: "2023-24", team: "Kittle Cookd",   manager: "Keyro Collado" },
+      { season: "2022-23", team: "King",           manager: "Jon King" },
+      { season: "2021-22", team: "Gaskin For Air", manager: "Adam Morales" },
     ];
 
-    // Any Sleeper-archived champions get merged in (they'll usually be newer than 2024-25)
-    const combined = [...champions, ...HISTORICAL_CHAMPIONS];
+    // The list above is the official record. Sleeper only adds seasons that aren't on it.
+    const listed = new Set(HISTORICAL_CHAMPIONS.map(c => c.season.slice(0, 4)));
+    const combined = [
+      ...champions.filter(c => !listed.has(String(c.season)))
+        .map(c => ({ ...c, season: `${c.season}-${String(Number(c.season) + 1).slice(-2)}` })),
+      ...HISTORICAL_CHAMPIONS,
+    ];
 
     if (!combined.length) {
       listEl.innerHTML = empty("No completed seasons on record yet.");
@@ -1465,12 +1470,12 @@ async function renderHistory() {
       listEl.innerHTML = `
         <div class="champ-wall">
           ${combined.map((c, i) => `
-            <div class="champ-card ${c.reigning || i === 0 ? 'reigning' : ''}">
+            <div class="champ-card ${i === 0 ? 'reigning' : ''}">
               <div class="champ-trophy">🏆</div>
               <div class="champ-season">${esc(c.season)}</div>
               <div class="champ-team">${esc(c.team)}</div>
               ${c.manager ? `<div class="champ-manager">${esc(c.manager)}</div>` : ''}
-              ${c.reigning || i === 0 ? '<div class="champ-badge">Reigning</div>' : ''}
+              ${i === 0 ? '<div class="champ-badge">Reigning</div>' : ''}
             </div>`).join("")}
         </div>`;
     }
