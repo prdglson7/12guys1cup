@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-20T23:04:09.567Z",
+  "fetched_at": "2026-12-21T04:04:38.091Z",
   "season": 2026,
   "week": 15,
   "source_weights": {
     "fp": 1,
     "sleeper": 0.9
   },
-  "player_count": 751,
+  "player_count": 750,
   "sources_status": {
     "fp_weekly_qb": true,
     "fp_weekly_rb": true,
@@ -265,10 +265,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 17.85,
+        "fp": 17.83,
         "sleeper": 17.15,
         "consensus": 17.5,
-        "variance": 0.02
+        "variance": 0.019
       },
       "ros": {
         "fp": 297.64,
@@ -289,10 +289,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 17.82,
+        "fp": 17.81,
         "sleeper": 18.27,
         "consensus": 18,
-        "variance": 0.012
+        "variance": 0.013
       },
       "ros": {
         "fp": 285.51,
@@ -313,7 +313,7 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 17.74,
+        "fp": 17.8,
         "sleeper": 17.78,
         "consensus": 17.8,
         "variance": 0.001
@@ -385,10 +385,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 17.3,
+        "fp": 17.28,
         "sleeper": 18.08,
         "consensus": 17.7,
-        "variance": 0.022
+        "variance": 0.023
       },
       "ros": {
         "fp": 230.56,
@@ -425,6 +425,30 @@
         "sleeper"
       ]
     },
+    "kirk cousins": {
+      "name": "Kirk Cousins",
+      "pos": "QB",
+      "team": "MIN",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 16.2,
+        "sleeper": 18.27,
+        "consensus": 17.2,
+        "variance": 0.06
+      },
+      "ros": {
+        "fp": 62.69,
+        "sleeper": 39.16,
+        "consensus": 51.5,
+        "variance": 0.231
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "justin herbert": {
       "name": "Justin Herbert",
       "pos": "QB",
@@ -443,30 +467,6 @@
         "sleeper": 295.48,
         "consensus": 299.6,
         "variance": 0.013
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "kirk cousins": {
-      "name": "Kirk Cousins",
-      "pos": "QB",
-      "team": "MIN",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 15.96,
-        "sleeper": 18.02,
-        "consensus": 16.9,
-        "variance": 0.061
-      },
-      "ros": {
-        "fp": 62.69,
-        "sleeper": 39.16,
-        "consensus": 51.5,
-        "variance": 0.231
       },
       "sources_used": [
         "fp",
@@ -505,10 +505,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 15.36,
-        "sleeper": 15.42,
-        "consensus": 15.4,
-        "variance": 0.002
+        "fp": 15.48,
+        "sleeper": 15.44,
+        "consensus": 15.5,
+        "variance": 0.001
       },
       "ros": {
         "fp": 293.11,
@@ -529,38 +529,16 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 15.21,
+        "fp": 15.25,
         "sleeper": 16.07,
         "consensus": 15.6,
-        "variance": 0.027
+        "variance": 0.026
       },
       "ros": {
         "fp": 170.47,
         "sleeper": 212.16,
         "consensus": 190.2,
         "variance": 0.109
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "kedon slovis": {
-      "name": "Kedon Slovis",
-      "pos": "QB",
-      "team": "ARI",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 15.15,
-        "sleeper": 14.73,
-        "consensus": 15,
-        "variance": 0.014
-      },
-      "ros": {
-        "consensus": null,
-        "variance": null
       },
       "sources_used": [
         "fp",
@@ -661,6 +639,26 @@
       "sources_used": [
         "fp",
         "sleeper"
+      ]
+    },
+    "kedon slovis": {
+      "name": "Kedon Slovis",
+      "pos": "QB",
+      "team": "ARI",
+      "injury_status": "Out",
+      "is_out": true,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 13.46,
+        "consensus": 0,
+        "variance": 0
+      },
+      "ros": {
+        "consensus": null,
+        "variance": null
+      },
+      "sources_used": [
+        "fp"
       ]
     },
     "quinn ewers": {
@@ -764,10 +762,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 11.21,
-        "sleeper": 9.69,
-        "consensus": 10.5,
-        "variance": 0.073
+        "fp": 11.18,
+        "sleeper": 9.48,
+        "consensus": 10.4,
+        "variance": 0.082
       },
       "ros": {
         "fp": 8.98,
@@ -1453,10 +1451,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 22.9,
-        "sleeper": 21.96,
+        "fp": 22.96,
+        "sleeper": 21.92,
         "consensus": 22.5,
-        "variance": 0.021
+        "variance": 0.023
       },
       "ros": {
         "fp": 370.43,
@@ -1478,9 +1476,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 20.95,
-        "sleeper": 22.18,
+        "sleeper": 22.11,
         "consensus": 21.5,
-        "variance": 0.029
+        "variance": 0.027
       },
       "ros": {
         "fp": 257.02,
@@ -1549,7 +1547,7 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 18.43,
+        "fp": 18.44,
         "sleeper": 19.8,
         "consensus": 19.1,
         "variance": 0.036
@@ -1641,7 +1639,7 @@
       "name": "Bijan Robinson",
       "pos": "RB",
       "team": "ATL",
-      "injury_status": null,
+      "injury_status": "Questionable",
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
@@ -1665,7 +1663,7 @@
       "name": "Josh Jacobs",
       "pos": "RB",
       "team": "GB",
-      "injury_status": null,
+      "injury_status": "Questionable",
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
@@ -1741,10 +1739,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 13.84,
+        "fp": 13.86,
         "sleeper": 13.68,
         "consensus": 13.8,
-        "variance": 0.006
+        "variance": 0.007
       },
       "ros": {
         "fp": 38.38,
@@ -1813,10 +1811,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 14.78,
+        "fp": 14.8,
         "sleeper": 14.95,
         "consensus": 14.9,
-        "variance": 0.006
+        "variance": 0.005
       },
       "ros": {
         "fp": 233.24,
@@ -1833,7 +1831,7 @@
       "name": "Chase Brown",
       "pos": "RB",
       "team": "CIN",
-      "injury_status": null,
+      "injury_status": "Questionable",
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
@@ -1957,10 +1955,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 13.33,
+        "fp": 13.34,
         "sleeper": 13.19,
         "consensus": 13.3,
-        "variance": 0.005
+        "variance": 0.006
       },
       "ros": {
         "fp": 225.99,
@@ -1981,10 +1979,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 13.19,
+        "fp": 13.17,
         "sleeper": 11.94,
         "consensus": 12.6,
-        "variance": 0.05
+        "variance": 0.049
       },
       "ros": {
         "fp": 246.5,
@@ -2005,10 +2003,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 13.79,
+        "fp": 13.84,
         "sleeper": 13.64,
         "consensus": 13.7,
-        "variance": 0.005
+        "variance": 0.007
       },
       "ros": {
         "fp": 253.65,
@@ -2029,7 +2027,7 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 12.37,
+        "fp": 12.39,
         "sleeper": 12.99,
         "consensus": 12.7,
         "variance": 0.024
@@ -2053,10 +2051,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 12.84,
-        "sleeper": 13.33,
+        "fp": 13.04,
+        "sleeper": 13.14,
         "consensus": 13.1,
-        "variance": 0.019
+        "variance": 0.004
       },
       "ros": {
         "fp": 198.25,
@@ -2101,10 +2099,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 11.07,
+        "fp": 11.06,
         "sleeper": 10.99,
         "consensus": 11,
-        "variance": 0.004
+        "variance": 0.003
       },
       "ros": {
         "fp": 94.42,
@@ -2173,10 +2171,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 9.43,
-        "sleeper": 9.83,
-        "consensus": 9.6,
-        "variance": 0.021
+        "fp": 9.47,
+        "sleeper": 9.91,
+        "consensus": 9.7,
+        "variance": 0.023
       },
       "ros": {
         "fp": 140.17,
@@ -2221,10 +2219,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 10.29,
-        "sleeper": 10.62,
-        "consensus": 10.4,
-        "variance": 0.016
+        "fp": 10.32,
+        "sleeper": 10.69,
+        "consensus": 10.5,
+        "variance": 0.018
       },
       "ros": {
         "fp": 169.16,
@@ -2269,10 +2267,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 11.42,
+        "fp": 11.41,
         "sleeper": 10.44,
         "consensus": 11,
-        "variance": 0.045
+        "variance": 0.044
       },
       "ros": {
         "fp": 162.41,
@@ -2293,10 +2291,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 9.9,
+        "fp": 9.89,
         "sleeper": 9.22,
         "consensus": 9.6,
-        "variance": 0.036
+        "variance": 0.035
       },
       "ros": {
         "fp": 131.48,
@@ -2356,6 +2354,27 @@
         "sleeper"
       ]
     },
+    "bam knight": {
+      "name": "Bam Knight",
+      "pos": "RB",
+      "team": "ARI",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 7.92,
+        "consensus": 7.92,
+        "variance": 0
+      },
+      "ros": {
+        "fp": 10.5,
+        "consensus": 10.5,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp"
+      ]
+    },
     "josh williams": {
       "name": "Josh Williams",
       "pos": "RB",
@@ -2377,27 +2396,6 @@
       "sources_used": [
         "fp",
         "sleeper"
-      ]
-    },
-    "bam knight": {
-      "name": "Bam Knight",
-      "pos": "RB",
-      "team": "ARI",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 7.79,
-        "consensus": 7.79,
-        "variance": 0
-      },
-      "ros": {
-        "fp": 10.5,
-        "consensus": 10.5,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp"
       ]
     },
     "rico dowdle": {
@@ -2524,7 +2522,7 @@
       "name": "Justice Hill",
       "pos": "RB",
       "team": "BAL",
-      "injury_status": null,
+      "injury_status": "Questionable",
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
@@ -2624,10 +2622,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 6.54,
-        "sleeper": 6.88,
+        "fp": 6.55,
+        "sleeper": 6.86,
         "consensus": 6.7,
-        "variance": 0.025
+        "variance": 0.023
       },
       "ros": {
         "fp": 28.28,
@@ -2887,10 +2885,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 3.54,
-        "sleeper": 3.97,
+        "fp": 3.55,
+        "sleeper": 3.96,
         "consensus": 3.7,
-        "variance": 0.057
+        "variance": 0.055
       },
       "ros": {
         "fp": 34.18,
@@ -2911,10 +2909,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 2.56,
-        "sleeper": 2.65,
-        "consensus": 2.6,
-        "variance": 0.017
+        "fp": 2.77,
+        "sleeper": 2.61,
+        "consensus": 2.7,
+        "variance": 0.03
       },
       "ros": {
         "fp": 15.06,
@@ -2966,29 +2964,6 @@
         "sleeper": 65.2,
         "consensus": 72.7,
         "variance": 0.099
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "treveyon henderson": {
-      "name": "TreVeyon Henderson",
-      "pos": "RB",
-      "team": "NE",
-      "injury_status": "IR",
-      "is_out": true,
-      "is_season_ending": true,
-      "weekly": {
-        "fp": 2.49,
-        "consensus": 0,
-        "variance": 0
-      },
-      "ros": {
-        "fp": 179.69,
-        "sleeper": 171,
-        "consensus": 0,
-        "variance": 0.025
       },
       "sources_used": [
         "fp",
@@ -3105,6 +3080,29 @@
         "sleeper": 30.6,
         "consensus": 30.9,
         "variance": 0.009
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "treveyon henderson": {
+      "name": "TreVeyon Henderson",
+      "pos": "RB",
+      "team": "NE",
+      "injury_status": "IR",
+      "is_out": true,
+      "is_season_ending": true,
+      "weekly": {
+        "fp": 1.84,
+        "consensus": 0,
+        "variance": 0
+      },
+      "ros": {
+        "fp": 179.69,
+        "sleeper": 171,
+        "consensus": 0,
+        "variance": 0.025
       },
       "sources_used": [
         "fp",
@@ -3271,6 +3269,27 @@
         "sleeper"
       ]
     },
+    "jerome ford": {
+      "name": "Jerome Ford",
+      "pos": "RB",
+      "team": "ARI",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 1.01,
+        "consensus": 1.01,
+        "variance": 0
+      },
+      "ros": {
+        "fp": 3.28,
+        "consensus": 3.28,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp"
+      ]
+    },
     "gregory desrosiers": {
       "name": "Gregory Desrosiers",
       "pos": "RB",
@@ -3283,6 +3302,28 @@
         "sleeper": 0.36,
         "consensus": 0.7,
         "variance": 0.5
+      },
+      "ros": {
+        "consensus": null,
+        "variance": null
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "lan larison": {
+      "name": "Lan Larison",
+      "pos": "RB",
+      "team": "NE",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 1.06,
+        "sleeper": 1.11,
+        "consensus": 1.1,
+        "variance": 0.023
       },
       "ros": {
         "consensus": null,
@@ -3325,34 +3366,13 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 0.76,
-        "consensus": 0.76,
+        "fp": 0.77,
+        "consensus": 0.77,
         "variance": 0
       },
       "ros": {
         "consensus": null,
         "variance": null
-      },
-      "sources_used": [
-        "fp"
-      ]
-    },
-    "jerome ford": {
-      "name": "Jerome Ford",
-      "pos": "RB",
-      "team": "ARI",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.88,
-        "consensus": 0.88,
-        "variance": 0
-      },
-      "ros": {
-        "fp": 3.28,
-        "consensus": 3.28,
-        "variance": 0
       },
       "sources_used": [
         "fp"
@@ -3451,6 +3471,29 @@
         "sleeper"
       ]
     },
+    "kendre miller": {
+      "name": "Kendre Miller",
+      "pos": "RB",
+      "team": "DAL",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 0.66,
+        "consensus": 0.66,
+        "variance": 0
+      },
+      "ros": {
+        "fp": 19.34,
+        "sleeper": 5.6,
+        "consensus": 12.8,
+        "variance": 0.551
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "emari demercado": {
       "name": "Emari Demercado",
       "pos": "RB",
@@ -3484,9 +3527,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 1.1,
-        "sleeper": 1.54,
+        "sleeper": 1.55,
         "consensus": 1.3,
-        "variance": 0.167
+        "variance": 0.17
       },
       "ros": {
         "consensus": null,
@@ -3574,10 +3617,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 0.82,
+        "fp": 0.81,
         "sleeper": 0.84,
         "consensus": 0.8,
-        "variance": 0.012
+        "variance": 0.018
       },
       "ros": {
         "fp": 29.43,
@@ -3607,29 +3650,6 @@
         "sleeper": 132.5,
         "consensus": 109.3,
         "variance": 0.2
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "kendre miller": {
-      "name": "Kendre Miller",
-      "pos": "RB",
-      "team": "DAL",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.5,
-        "consensus": 0.5,
-        "variance": 0
-      },
-      "ros": {
-        "fp": 19.34,
-        "sleeper": 5.6,
-        "consensus": 12.8,
-        "variance": 0.551
       },
       "sources_used": [
         "fp",
@@ -3798,28 +3818,6 @@
         "sleeper"
       ]
     },
-    "lan larison": {
-      "name": "Lan Larison",
-      "pos": "RB",
-      "team": "NE",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.46,
-        "sleeper": 1.13,
-        "consensus": 0.8,
-        "variance": 0.421
-      },
-      "ros": {
-        "consensus": null,
-        "variance": null
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
     "dare ogunbowale": {
       "name": "Dare Ogunbowale",
       "pos": "RB",
@@ -3896,10 +3894,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 0.41,
+        "fp": 0.42,
         "sleeper": 0.41,
         "consensus": 0.4,
-        "variance": 0
+        "variance": 0.012
       },
       "ros": {
         "fp": 18.72,
@@ -3932,6 +3930,30 @@
         "fp"
       ]
     },
+    "ronnie rivers": {
+      "name": "Ronnie Rivers",
+      "pos": "RB",
+      "team": "LAR",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 0.24,
+        "sleeper": 0.51,
+        "consensus": 0.4,
+        "variance": 0.36
+      },
+      "ros": {
+        "fp": 17.16,
+        "sleeper": 7.1,
+        "consensus": 12.4,
+        "variance": 0.415
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "patrick ricard": {
       "name": "Patrick Ricard",
       "pos": "RB",
@@ -3949,30 +3971,6 @@
         "fp": 20.57,
         "consensus": 20.57,
         "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "ronnie rivers": {
-      "name": "Ronnie Rivers",
-      "pos": "RB",
-      "team": "LAR",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.22,
-        "sleeper": 0.51,
-        "consensus": 0.4,
-        "variance": 0.397
-      },
-      "ros": {
-        "fp": 17.16,
-        "sleeper": 7.1,
-        "consensus": 12.4,
-        "variance": 0.415
       },
       "sources_used": [
         "fp",
@@ -4217,10 +4215,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 20.28,
+        "fp": 20.32,
         "sleeper": 19.53,
         "consensus": 19.9,
-        "variance": 0.019
+        "variance": 0.02
       },
       "ros": {
         "sleeper": 270.5,
@@ -4263,14 +4261,37 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 19.23,
-        "sleeper": 19.2,
-        "consensus": 19.2,
+        "fp": 19.35,
+        "sleeper": 19.32,
+        "consensus": 19.3,
         "variance": 0.001
       },
       "ros": {
         "sleeper": 250.4,
         "consensus": 250.4,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "carnell tate": {
+      "name": "Carnell Tate",
+      "pos": "WR",
+      "team": "TEN",
+      "injury_status": "Out",
+      "is_out": true,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 16.93,
+        "sleeper": 16.23,
+        "consensus": 0,
+        "variance": 0.021
+      },
+      "ros": {
+        "sleeper": 177.3,
+        "consensus": 177.3,
         "variance": 0
       },
       "sources_used": [
@@ -4301,22 +4322,22 @@
         "sleeper"
       ]
     },
-    "carnell tate": {
-      "name": "Carnell Tate",
+    "amonra st brown": {
+      "name": "Amon-Ra St. Brown",
       "pos": "WR",
-      "team": "TEN",
-      "injury_status": "Out",
-      "is_out": true,
+      "team": "DET",
+      "injury_status": null,
+      "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 16.77,
-        "sleeper": 16.23,
-        "consensus": 0,
-        "variance": 0.016
+        "fp": 17.64,
+        "sleeper": 18.9,
+        "consensus": 18.2,
+        "variance": 0.034
       },
       "ros": {
-        "sleeper": 177.3,
-        "consensus": 177.3,
+        "sleeper": 280.5,
+        "consensus": 280.5,
         "variance": 0
       },
       "sources_used": [
@@ -4347,29 +4368,6 @@
         "sleeper"
       ]
     },
-    "amonra st brown": {
-      "name": "Amon-Ra St. Brown",
-      "pos": "WR",
-      "team": "DET",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 17.55,
-        "sleeper": 18.87,
-        "consensus": 18.2,
-        "variance": 0.036
-      },
-      "ros": {
-        "sleeper": 280.5,
-        "consensus": 280.5,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
     "drake london": {
       "name": "Drake London",
       "pos": "WR",
@@ -4378,10 +4376,10 @@
       "is_out": true,
       "is_season_ending": false,
       "weekly": {
-        "fp": 16.24,
+        "fp": 16.41,
         "sleeper": 18.05,
         "consensus": 0,
-        "variance": 0.053
+        "variance": 0.048
       },
       "ros": {
         "sleeper": 250.2,
@@ -4439,29 +4437,6 @@
         "sleeper"
       ]
     },
-    "george pickens": {
-      "name": "George Pickens",
-      "pos": "WR",
-      "team": "DAL",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 14.67,
-        "sleeper": 13.95,
-        "consensus": 14.3,
-        "variance": 0.025
-      },
-      "ros": {
-        "sleeper": 245.7,
-        "consensus": 245.7,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
     "nico collins": {
       "name": "Nico Collins",
       "pos": "WR",
@@ -4470,14 +4445,37 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 14.37,
+        "fp": 14.5,
         "sleeper": 14.72,
-        "consensus": 14.5,
-        "variance": 0.012
+        "consensus": 14.6,
+        "variance": 0.008
       },
       "ros": {
         "sleeper": 262,
         "consensus": 262,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "george pickens": {
+      "name": "George Pickens",
+      "pos": "WR",
+      "team": "DAL",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 14.72,
+        "sleeper": 13.95,
+        "consensus": 14.4,
+        "variance": 0.027
+      },
+      "ros": {
+        "sleeper": 245.7,
+        "consensus": 245.7,
         "variance": 0
       },
       "sources_used": [
@@ -4769,10 +4767,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 11.86,
-        "sleeper": 12.58,
+        "fp": 11.93,
+        "sleeper": 12.6,
         "consensus": 12.2,
-        "variance": 0.029
+        "variance": 0.027
       },
       "ros": {
         "sleeper": 206.2,
@@ -4838,7 +4836,7 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 11.38,
+        "fp": 11.37,
         "sleeper": 9.53,
         "consensus": 10.5,
         "variance": 0.088
@@ -4930,10 +4928,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 10.64,
+        "fp": 10.65,
         "sleeper": 11.25,
         "consensus": 10.9,
-        "variance": 0.028
+        "variance": 0.027
       },
       "ros": {
         "sleeper": 221,
@@ -4977,9 +4975,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 10.66,
-        "sleeper": 10.28,
+        "sleeper": 10.24,
         "consensus": 10.5,
-        "variance": 0.018
+        "variance": 0.02
       },
       "ros": {
         "sleeper": 229.3,
@@ -5136,10 +5134,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 9.32,
-        "sleeper": 9.85,
+        "fp": 9.36,
+        "sleeper": 9.91,
         "consensus": 9.6,
-        "variance": 0.028
+        "variance": 0.029
       },
       "ros": {
         "sleeper": 171.7,
@@ -5160,9 +5158,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 9.8,
-        "sleeper": 9.15,
+        "sleeper": 9.11,
         "consensus": 9.5,
-        "variance": 0.034
+        "variance": 0.036
       },
       "ros": {
         "sleeper": 172.3,
@@ -5204,10 +5202,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 8.57,
+        "fp": 8.68,
         "sleeper": 9.26,
-        "consensus": 8.9,
-        "variance": 0.039
+        "consensus": 9,
+        "variance": 0.032
       },
       "ros": {
         "sleeper": 125.9,
@@ -5273,10 +5271,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 8.12,
+        "fp": 8.24,
         "sleeper": 7.67,
-        "consensus": 7.9,
-        "variance": 0.028
+        "consensus": 8,
+        "variance": 0.036
       },
       "ros": {
         "sleeper": 186.2,
@@ -5357,6 +5355,29 @@
         "sleeper"
       ]
     },
+    "xavier hutchinson": {
+      "name": "Xavier Hutchinson",
+      "pos": "WR",
+      "team": "HOU",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 8.21,
+        "sleeper": 6.49,
+        "consensus": 7.4,
+        "variance": 0.117
+      },
+      "ros": {
+        "sleeper": 36.7,
+        "consensus": 36.7,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "keenan allen": {
       "name": "Keenan Allen",
       "pos": "WR",
@@ -5373,29 +5394,6 @@
       "ros": {
         "sleeper": 106.8,
         "consensus": 106.8,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "xavier hutchinson": {
-      "name": "Xavier Hutchinson",
-      "pos": "WR",
-      "team": "HOU",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 8.1,
-        "sleeper": 6.49,
-        "consensus": 7.3,
-        "variance": 0.11
-      },
-      "ros": {
-        "sleeper": 36.7,
-        "consensus": 36.7,
         "variance": 0
       },
       "sources_used": [
@@ -5480,10 +5478,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 7.46,
-        "sleeper": 6.29,
+        "fp": 7.44,
+        "sleeper": 6.2,
         "consensus": 6.9,
-        "variance": 0.085
+        "variance": 0.091
       },
       "ros": {
         "sleeper": 161.2,
@@ -5503,10 +5501,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 7.02,
+        "fp": 7.03,
         "sleeper": 5.06,
         "consensus": 6.1,
-        "variance": 0.162
+        "variance": 0.163
       },
       "ros": {
         "sleeper": 26.1,
@@ -5549,14 +5547,37 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 7.67,
+        "fp": 7.7,
         "sleeper": 6.88,
         "consensus": 7.3,
-        "variance": 0.054
+        "variance": 0.056
       },
       "ros": {
         "sleeper": 121.2,
         "consensus": 121.2,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "tank dell": {
+      "name": "Tank Dell",
+      "pos": "WR",
+      "team": "HOU",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 7.42,
+        "sleeper": 6.66,
+        "consensus": 7.1,
+        "variance": 0.054
+      },
+      "ros": {
+        "sleeper": 51.9,
+        "consensus": 51.9,
         "variance": 0
       },
       "sources_used": [
@@ -5580,29 +5601,6 @@
       "ros": {
         "sleeper": 111,
         "consensus": 111,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "tank dell": {
-      "name": "Tank Dell",
-      "pos": "WR",
-      "team": "HOU",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 7.2,
-        "sleeper": 6.66,
-        "consensus": 6.9,
-        "variance": 0.039
-      },
-      "ros": {
-        "sleeper": 51.9,
-        "consensus": 51.9,
         "variance": 0
       },
       "sources_used": [
@@ -5687,10 +5685,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 7.54,
-        "sleeper": 6.68,
+        "fp": 7.52,
+        "sleeper": 6.6,
         "consensus": 7.1,
-        "variance": 0.06
+        "variance": 0.065
       },
       "ros": {
         "sleeper": 57.6,
@@ -5779,10 +5777,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 6.92,
-        "sleeper": 6.18,
-        "consensus": 6.6,
-        "variance": 0.056
+        "fp": 6.91,
+        "sleeper": 6.09,
+        "consensus": 6.5,
+        "variance": 0.063
       },
       "ros": {
         "sleeper": 80.4,
@@ -5847,10 +5845,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 5.75,
+        "fp": 5.76,
         "sleeper": 5.3,
         "consensus": 5.5,
-        "variance": 0.041
+        "variance": 0.042
       },
       "ros": {
         "sleeper": 10.7,
@@ -6101,9 +6099,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 5.09,
-        "sleeper": 4.3,
+        "sleeper": 4.28,
         "consensus": 4.7,
-        "variance": 0.084
+        "variance": 0.086
       },
       "ros": {
         "sleeper": 161.5,
@@ -6124,9 +6122,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 4.68,
-        "sleeper": 3.15,
-        "consensus": 4,
-        "variance": 0.195
+        "sleeper": 3.13,
+        "consensus": 3.9,
+        "variance": 0.198
       },
       "ros": {
         "sleeper": 94.5,
@@ -6154,6 +6152,29 @@
       "ros": {
         "sleeper": 38.4,
         "consensus": 38.4,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "jalen nailor": {
+      "name": "Jalen Nailor",
+      "pos": "WR",
+      "team": "LV",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 4.83,
+        "sleeper": 3.51,
+        "consensus": 4.2,
+        "variance": 0.158
+      },
+      "ros": {
+        "sleeper": 130.6,
+        "consensus": 130.6,
         "variance": 0
       },
       "sources_used": [
@@ -6207,29 +6228,6 @@
         "sleeper"
       ]
     },
-    "jalen nailor": {
-      "name": "Jalen Nailor",
-      "pos": "WR",
-      "team": "LV",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 4.49,
-        "sleeper": 3.51,
-        "consensus": 4,
-        "variance": 0.123
-      },
-      "ros": {
-        "sleeper": 130.6,
-        "consensus": 130.6,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
     "michael pittman jr": {
       "name": "Michael Pittman Jr.",
       "pos": "WR",
@@ -6261,10 +6259,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 4.21,
+        "fp": 4.2,
         "sleeper": 3.35,
         "consensus": 3.8,
-        "variance": 0.114
+        "variance": 0.113
       },
       "ros": {
         "sleeper": 39.3,
@@ -6284,10 +6282,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 5.06,
+        "fp": 5.05,
         "sleeper": 4.47,
         "consensus": 4.8,
-        "variance": 0.062
+        "variance": 0.061
       },
       "ros": {
         "sleeper": 78.5,
@@ -6307,10 +6305,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 3.95,
+        "fp": 3.96,
         "sleeper": 3.14,
         "consensus": 3.6,
-        "variance": 0.114
+        "variance": 0.115
       },
       "ros": {
         "sleeper": 87.1,
@@ -6579,10 +6577,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 2.71,
+        "fp": 2.75,
         "sleeper": 2.18,
         "consensus": 2.5,
-        "variance": 0.108
+        "variance": 0.116
       },
       "ros": {
         "sleeper": 71.5,
@@ -6648,10 +6646,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 2.83,
-        "sleeper": 3.98,
+        "fp": 2.84,
+        "sleeper": 4,
         "consensus": 3.4,
-        "variance": 0.169
+        "variance": 0.17
       },
       "ros": {
         "sleeper": 29.2,
@@ -6923,10 +6921,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 1.81,
-        "sleeper": 2.2,
+        "fp": 1.8,
+        "sleeper": 2.17,
         "consensus": 2,
-        "variance": 0.097
+        "variance": 0.093
       },
       "ros": {
         "sleeper": 31.2,
@@ -6954,6 +6952,29 @@
       "ros": {
         "consensus": null,
         "variance": null
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "troy franklin": {
+      "name": "Troy Franklin",
+      "pos": "WR",
+      "team": "DEN",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 1.71,
+        "sleeper": 2,
+        "consensus": 1.8,
+        "variance": 0.078
+      },
+      "ros": {
+        "sleeper": 66.1,
+        "consensus": 66.1,
+        "variance": 0
       },
       "sources_used": [
         "fp",
@@ -7027,6 +7048,29 @@
         "sleeper"
       ]
     },
+    "dareke young": {
+      "name": "Dareke Young",
+      "pos": "WR",
+      "team": "LV",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 1.68,
+        "sleeper": 1.01,
+        "consensus": 1.4,
+        "variance": 0.249
+      },
+      "ros": {
+        "sleeper": 4.6,
+        "consensus": 4.6,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "myles price": {
       "name": "Myles Price",
       "pos": "WR",
@@ -7035,8 +7079,8 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 1.57,
-        "sleeper": 1.87,
+        "fp": 1.58,
+        "sleeper": 1.88,
         "consensus": 1.7,
         "variance": 0.087
       },
@@ -7058,9 +7102,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 1.81,
-        "sleeper": 1.25,
+        "sleeper": 1.23,
         "consensus": 1.5,
-        "variance": 0.183
+        "variance": 0.191
       },
       "ros": {
         "sleeper": 4.6,
@@ -7072,22 +7116,44 @@
         "sleeper"
       ]
     },
-    "troy franklin": {
-      "name": "Troy Franklin",
+    "chris blair": {
+      "name": "Chris Blair",
       "pos": "WR",
-      "team": "DEN",
+      "team": "ATL",
       "injury_status": null,
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 1.4,
-        "sleeper": 2,
-        "consensus": 1.7,
-        "variance": 0.176
+        "fp": 1.42,
+        "sleeper": 1.57,
+        "consensus": 1.5,
+        "variance": 0.05
       },
       "ros": {
-        "sleeper": 66.1,
-        "consensus": 66.1,
+        "consensus": null,
+        "variance": null
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "malik benson": {
+      "name": "Malik Benson",
+      "pos": "WR",
+      "team": "LV",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 1.24,
+        "sleeper": 1.27,
+        "consensus": 1.3,
+        "variance": 0.012
+      },
+      "ros": {
+        "sleeper": 60.6,
+        "consensus": 60.6,
         "variance": 0
       },
       "sources_used": [
@@ -7135,28 +7201,6 @@
         "sleeper": 73.4,
         "consensus": 73.4,
         "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "chris blair": {
-      "name": "Chris Blair",
-      "pos": "WR",
-      "team": "ATL",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 1.07,
-        "sleeper": 1.57,
-        "consensus": 1.3,
-        "variance": 0.189
-      },
-      "ros": {
-        "consensus": null,
-        "variance": null
       },
       "sources_used": [
         "fp",
@@ -7223,29 +7267,6 @@
       "ros": {
         "consensus": null,
         "variance": null
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "dareke young": {
-      "name": "Dareke Young",
-      "pos": "WR",
-      "team": "LV",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.85,
-        "sleeper": 1.01,
-        "consensus": 0.9,
-        "variance": 0.086
-      },
-      "ros": {
-        "sleeper": 4.6,
-        "consensus": 4.6,
-        "variance": 0
       },
       "sources_used": [
         "fp",
@@ -7321,28 +7342,6 @@
         "sleeper"
       ]
     },
-    "jonathan mingo": {
-      "name": "Jonathan Mingo",
-      "pos": "WR",
-      "team": "DAL",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.68,
-        "sleeper": 0.72,
-        "consensus": 0.7,
-        "variance": 0.029
-      },
-      "ros": {
-        "consensus": null,
-        "variance": null
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
     "cedric tillman": {
       "name": "Cedric Tillman",
       "pos": "WR",
@@ -7360,6 +7359,28 @@
         "sleeper": 6.6,
         "consensus": 6.6,
         "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "jonathan mingo": {
+      "name": "Jonathan Mingo",
+      "pos": "WR",
+      "team": "DAL",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 0.53,
+        "sleeper": 0.72,
+        "consensus": 0.6,
+        "variance": 0.152
+      },
+      "ros": {
+        "consensus": null,
+        "variance": null
       },
       "sources_used": [
         "fp",
@@ -7412,29 +7433,6 @@
         "sleeper"
       ]
     },
-    "malik benson": {
-      "name": "Malik Benson",
-      "pos": "WR",
-      "team": "LV",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.46,
-        "sleeper": 1.27,
-        "consensus": 0.8,
-        "variance": 0.468
-      },
-      "ros": {
-        "sleeper": 60.6,
-        "consensus": 60.6,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
     "andrew armstrong": {
       "name": "Andrew Armstrong",
       "pos": "WR",
@@ -7458,55 +7456,11 @@
         "sleeper"
       ]
     },
-    "jeshaun jones": {
-      "name": "Jeshaun Jones",
-      "pos": "WR",
-      "team": "MIN",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.42,
-        "sleeper": 0.87,
-        "consensus": 0.6,
-        "variance": 0.349
-      },
-      "ros": {
-        "consensus": null,
-        "variance": null
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "cedrick wilson jr": {
-      "name": "Cedrick Wilson Jr.",
-      "pos": "WR",
-      "team": "DET",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.37,
-        "sleeper": 0.35,
-        "consensus": 0.4,
-        "variance": 0.028
-      },
-      "ros": {
-        "consensus": null,
-        "variance": null
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
     "kameron johnson": {
       "name": "Kameron Johnson",
       "pos": "WR",
       "team": "TB",
-      "injury_status": null,
+      "injury_status": "Questionable",
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
@@ -7590,6 +7544,28 @@
         "fp"
       ]
     },
+    "cedrick wilson jr": {
+      "name": "Cedrick Wilson Jr.",
+      "pos": "WR",
+      "team": "DET",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 0.28,
+        "sleeper": 0.35,
+        "consensus": 0.3,
+        "variance": 0.111
+      },
+      "ros": {
+        "consensus": null,
+        "variance": null
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "jaden bradley": {
       "name": "Jaden Bradley",
       "pos": "WR",
@@ -7598,10 +7574,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 0.25,
+        "fp": 0.23,
         "sleeper": 0.24,
         "consensus": 0.2,
-        "variance": 0.02
+        "variance": 0.021
       },
       "ros": {
         "consensus": null,
@@ -7667,9 +7643,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 0.17,
-        "sleeper": 0.27,
+        "sleeper": 0.28,
         "consensus": 0.2,
-        "variance": 0.227
+        "variance": 0.244
       },
       "ros": {
         "consensus": null,
@@ -7745,18 +7721,18 @@
         "sleeper"
       ]
     },
-    "irvin charles": {
-      "name": "Irvin Charles",
+    "jalen cropper": {
+      "name": "Jalen Cropper",
       "pos": "WR",
-      "team": "SEA",
+      "team": "NO",
       "injury_status": null,
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 0.08,
+        "fp": 0.06,
         "sleeper": 0.1,
         "consensus": 0.1,
-        "variance": 0.111
+        "variance": 0.25
       },
       "ros": {
         "consensus": null,
@@ -7767,18 +7743,18 @@
         "sleeper"
       ]
     },
-    "jalen cropper": {
-      "name": "Jalen Cropper",
+    "irvin charles": {
+      "name": "Irvin Charles",
       "pos": "WR",
-      "team": "NO",
+      "team": "SEA",
       "injury_status": null,
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 0.08,
+        "fp": 0.05,
         "sleeper": 0.1,
         "consensus": 0.1,
-        "variance": 0.111
+        "variance": 0.333
       },
       "ros": {
         "consensus": null,
@@ -7797,10 +7773,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 0.06,
+        "fp": 0.05,
         "sleeper": 0.14,
         "consensus": 0.1,
-        "variance": 0.4
+        "variance": 0.474
       },
       "ros": {
         "sleeper": 30.2,
@@ -7887,7 +7863,7 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 16.79,
+        "fp": 16.8,
         "sleeper": 15.78,
         "consensus": 16.3,
         "variance": 0.031
@@ -7910,10 +7886,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 14.28,
+        "fp": 14.35,
         "sleeper": 16.7,
-        "consensus": 15.4,
-        "variance": 0.078
+        "consensus": 15.5,
+        "variance": 0.076
       },
       "ros": {
         "sleeper": 226.5,
@@ -7980,9 +7956,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 11.46,
-        "sleeper": 11.75,
+        "sleeper": 11.7,
         "consensus": 11.6,
-        "variance": 0.012
+        "variance": 0.01
       },
       "ros": {
         "sleeper": 171.4,
@@ -8025,9 +8001,9 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 11.28,
-        "sleeper": 11.79,
-        "consensus": 11.5,
+        "fp": 11.34,
+        "sleeper": 11.86,
+        "consensus": 11.6,
         "variance": 0.022
       },
       "ros": {
@@ -8117,10 +8093,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 9.46,
-        "sleeper": 9.92,
+        "fp": 9.51,
+        "sleeper": 9.94,
         "consensus": 9.7,
-        "variance": 0.024
+        "variance": 0.022
       },
       "ros": {
         "sleeper": 196.5,
@@ -8232,10 +8208,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 8.34,
+        "fp": 8.33,
         "sleeper": 7.31,
-        "consensus": 7.9,
-        "variance": 0.066
+        "consensus": 7.8,
+        "variance": 0.065
       },
       "ros": {
         "sleeper": 76.3,
@@ -8255,10 +8231,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 8.31,
+        "fp": 8.29,
         "sleeper": 8.86,
         "consensus": 8.6,
-        "variance": 0.032
+        "variance": 0.033
       },
       "ros": {
         "sleeper": 171.6,
@@ -8485,10 +8461,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 6.5,
-        "sleeper": 6.18,
+        "fp": 6.49,
+        "sleeper": 6.11,
         "consensus": 6.3,
-        "variance": 0.025
+        "variance": 0.03
       },
       "ros": {
         "sleeper": 153.5,
@@ -8508,10 +8484,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 6.21,
+        "fp": 6.26,
         "sleeper": 6.58,
         "consensus": 6.4,
-        "variance": 0.029
+        "variance": 0.025
       },
       "ros": {
         "sleeper": 80.8,
@@ -8592,29 +8568,6 @@
         "sleeper"
       ]
     },
-    "eli raridon": {
-      "name": "Eli Raridon",
-      "pos": "TE",
-      "team": "NE",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 5.12,
-        "sleeper": 4.24,
-        "consensus": 4.7,
-        "variance": 0.094
-      },
-      "ros": {
-        "sleeper": 33,
-        "consensus": 33,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
     "mitchell evans": {
       "name": "Mitchell Evans",
       "pos": "TE",
@@ -8631,6 +8584,29 @@
       "ros": {
         "sleeper": 15.7,
         "consensus": 15.7,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "eli raridon": {
+      "name": "Eli Raridon",
+      "pos": "TE",
+      "team": "NE",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 5.11,
+        "sleeper": 4.19,
+        "consensus": 4.7,
+        "variance": 0.099
+      },
+      "ros": {
+        "sleeper": 33,
+        "consensus": 33,
         "variance": 0
       },
       "sources_used": [
@@ -8773,6 +8749,29 @@
         "fp"
       ]
     },
+    "brevyn spannford": {
+      "name": "Brevyn Spann-Ford",
+      "pos": "TE",
+      "team": "DAL",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 4.39,
+        "sleeper": 4.39,
+        "consensus": 4.4,
+        "variance": 0
+      },
+      "ros": {
+        "sleeper": 29.4,
+        "consensus": 29.4,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "josh cuevas": {
       "name": "Josh Cuevas",
       "pos": "TE",
@@ -8828,9 +8827,9 @@
       "is_season_ending": false,
       "weekly": {
         "fp": 3.83,
-        "sleeper": 3.44,
+        "sleeper": 3.43,
         "consensus": 3.6,
-        "variance": 0.054
+        "variance": 0.055
       },
       "ros": {
         "sleeper": 59.1,
@@ -8873,10 +8872,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 3.72,
+        "fp": 3.73,
         "sleeper": 4.57,
         "consensus": 4.1,
-        "variance": 0.103
+        "variance": 0.101
       },
       "ros": {
         "sleeper": 41.9,
@@ -8950,29 +8949,6 @@
       "ros": {
         "sleeper": 53.3,
         "consensus": 53.3,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "brevyn spannford": {
-      "name": "Brevyn Spann-Ford",
-      "pos": "TE",
-      "team": "DAL",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 3.26,
-        "sleeper": 4.39,
-        "consensus": 3.8,
-        "variance": 0.148
-      },
-      "ros": {
-        "sleeper": 29.4,
-        "consensus": 29.4,
         "variance": 0
       },
       "sources_used": [
@@ -9094,6 +9070,29 @@
         "sleeper"
       ]
     },
+    "luke schoonmaker": {
+      "name": "Luke Schoonmaker",
+      "pos": "TE",
+      "team": "DAL",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 2.64,
+        "sleeper": 4.08,
+        "consensus": 3.3,
+        "variance": 0.214
+      },
+      "ros": {
+        "sleeper": 31.4,
+        "consensus": 31.4,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "nate adkins": {
       "name": "Nate Adkins",
       "pos": "TE",
@@ -9148,10 +9147,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 2.16,
+        "fp": 2.17,
         "sleeper": 2.23,
         "consensus": 2.2,
-        "variance": 0.016
+        "variance": 0.014
       },
       "ros": {
         "sleeper": 9.8,
@@ -9171,10 +9170,10 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 1.94,
+        "fp": 1.95,
         "sleeper": 0.68,
         "consensus": 1.3,
-        "variance": 0.481
+        "variance": 0.483
       },
       "ros": {
         "sleeper": 4,
@@ -9217,37 +9216,14 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "fp": 1.9,
+        "fp": 1.91,
         "sleeper": 1.6,
         "consensus": 1.8,
-        "variance": 0.086
+        "variance": 0.088
       },
       "ros": {
         "sleeper": 27.3,
         "consensus": 27.3,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "charlie woerner": {
-      "name": "Charlie Woerner",
-      "pos": "TE",
-      "team": "ATL",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 1.72,
-        "sleeper": 0.77,
-        "consensus": 1.3,
-        "variance": 0.382
-      },
-      "ros": {
-        "sleeper": 8,
-        "consensus": 8,
         "variance": 0
       },
       "sources_used": [
@@ -9271,6 +9247,29 @@
       "ros": {
         "sleeper": 10.1,
         "consensus": 10.1,
+        "variance": 0
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
+    "charlie woerner": {
+      "name": "Charlie Woerner",
+      "pos": "TE",
+      "team": "ATL",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 1.7,
+        "sleeper": 0.77,
+        "consensus": 1.3,
+        "variance": 0.377
+      },
+      "ros": {
+        "sleeper": 8,
+        "consensus": 8,
         "variance": 0
       },
       "sources_used": [
@@ -9659,6 +9658,28 @@
         "sleeper"
       ]
     },
+    "james mitchell": {
+      "name": "James Mitchell",
+      "pos": "TE",
+      "team": "DAL",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 1,
+        "sleeper": 1.17,
+        "consensus": 1.1,
+        "variance": 0.078
+      },
+      "ros": {
+        "consensus": null,
+        "variance": null
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "thomas fidone ii": {
       "name": "Thomas Fidone II",
       "pos": "TE",
@@ -9795,29 +9816,6 @@
         "sleeper"
       ]
     },
-    "luke schoonmaker": {
-      "name": "Luke Schoonmaker",
-      "pos": "TE",
-      "team": "DAL",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.88,
-        "sleeper": 4.08,
-        "consensus": 2.4,
-        "variance": 0.645
-      },
-      "ros": {
-        "sleeper": 31.4,
-        "consensus": 31.4,
-        "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
     "chris manhertz": {
       "name": "Chris Manhertz",
       "pos": "TE",
@@ -9841,6 +9839,28 @@
         "sleeper"
       ]
     },
+    "drake dabney": {
+      "name": "Drake Dabney",
+      "pos": "TE",
+      "team": "GB",
+      "injury_status": null,
+      "is_out": false,
+      "is_season_ending": false,
+      "weekly": {
+        "fp": 0.65,
+        "sleeper": 0.24,
+        "consensus": 0.5,
+        "variance": 0.461
+      },
+      "ros": {
+        "consensus": null,
+        "variance": null
+      },
+      "sources_used": [
+        "fp",
+        "sleeper"
+      ]
+    },
     "brevin jordan": {
       "name": "Brevin Jordan",
       "pos": "TE",
@@ -9858,28 +9878,6 @@
         "sleeper": 6.1,
         "consensus": 6.1,
         "variance": 0
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "drake dabney": {
-      "name": "Drake Dabney",
-      "pos": "TE",
-      "team": "GB",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.65,
-        "sleeper": 0.24,
-        "consensus": 0.5,
-        "variance": 0.461
-      },
-      "ros": {
-        "consensus": null,
-        "variance": null
       },
       "sources_used": [
         "fp",
@@ -10032,28 +10030,6 @@
         "sleeper": 0.71,
         "consensus": 0.6,
         "variance": 0.101
-      },
-      "ros": {
-        "consensus": null,
-        "variance": null
-      },
-      "sources_used": [
-        "fp",
-        "sleeper"
-      ]
-    },
-    "james mitchell": {
-      "name": "James Mitchell",
-      "pos": "TE",
-      "team": "DAL",
-      "injury_status": null,
-      "is_out": false,
-      "is_season_ending": false,
-      "weekly": {
-        "fp": 0.54,
-        "sleeper": 1.17,
-        "consensus": 0.8,
-        "variance": 0.368
       },
       "ros": {
         "consensus": null,
@@ -11696,8 +11672,8 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "sleeper": 8.31,
-        "consensus": 8.31,
+        "sleeper": 8.28,
+        "consensus": 8.28,
         "variance": 0
       },
       "ros": {
@@ -11717,8 +11693,8 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "sleeper": 4.8,
-        "consensus": 4.8,
+        "sleeper": 4.77,
+        "consensus": 4.77,
         "variance": 0
       },
       "ros": {
@@ -11738,8 +11714,8 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "sleeper": 17.73,
-        "consensus": 17.73,
+        "sleeper": 17.62,
+        "consensus": 17.62,
         "variance": 0
       },
       "ros": {
@@ -11759,8 +11735,8 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "sleeper": 11.84,
-        "consensus": 11.84,
+        "sleeper": 11.81,
+        "consensus": 11.81,
         "variance": 0
       },
       "ros": {
@@ -11780,8 +11756,8 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "sleeper": 5.62,
-        "consensus": 5.62,
+        "sleeper": 5.59,
+        "consensus": 5.59,
         "variance": 0
       },
       "ros": {
@@ -12199,8 +12175,8 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "sleeper": 6.98,
-        "consensus": 6.98,
+        "sleeper": 7.04,
+        "consensus": 7.04,
         "variance": 0
       },
       "ros": {
@@ -12492,8 +12468,8 @@
       "is_out": false,
       "is_season_ending": false,
       "weekly": {
-        "sleeper": 9.22,
-        "consensus": 9.22,
+        "sleeper": 9.3,
+        "consensus": 9.3,
         "variance": 0
       },
       "ros": {
@@ -14701,11 +14677,11 @@
       "name": "Carson Wentz",
       "pos": "QB",
       "team": "MIN",
-      "injury_status": null,
-      "is_out": false,
+      "injury_status": "Out",
+      "is_out": true,
       "is_season_ending": false,
       "weekly": {
-        "consensus": null,
+        "consensus": 0,
         "variance": null
       },
       "ros": {
