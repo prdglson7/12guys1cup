@@ -1,9 +1,113 @@
 {
-  "fetched_at": "2026-12-21T04:53:37.935Z",
+  "fetched_at": "2026-12-21T14:43:18.672Z",
   "season": 2026,
   "week": 15,
   "game_count": 16,
   "teams": {
+    "KC": {
+      "15": {
+        "opp": "NE",
+        "home": true,
+        "spread": 10.5,
+        "total": 37.5,
+        "roof": "outdoors",
+        "temp": 58,
+        "wind": 23,
+        "precip": null,
+        "kickoff": "2026-12-22T01:15Z"
+      }
+    },
+    "NE": {
+      "15": {
+        "opp": "KC",
+        "home": false,
+        "spread": -10.5,
+        "total": 37.5,
+        "roof": "outdoors",
+        "temp": 58,
+        "wind": 23,
+        "precip": null,
+        "kickoff": "2026-12-22T01:15Z"
+      }
+    },
+    "LAC": {
+      "15": {
+        "opp": "SF",
+        "home": true,
+        "spread": null,
+        "total": null,
+        "roof": "dome",
+        "temp": null,
+        "wind": null,
+        "precip": null,
+        "kickoff": "2026-12-18T01:15Z"
+      }
+    },
+    "SF": {
+      "15": {
+        "opp": "LAC",
+        "home": false,
+        "spread": null,
+        "total": null,
+        "roof": "dome",
+        "temp": null,
+        "wind": null,
+        "precip": null,
+        "kickoff": "2026-12-18T01:15Z"
+      }
+    },
+    "PHI": {
+      "15": {
+        "opp": "SEA",
+        "home": true,
+        "spread": null,
+        "total": null,
+        "roof": "outdoors",
+        "temp": 32,
+        "wind": 4,
+        "precip": null,
+        "kickoff": "2026-12-19T22:00Z"
+      }
+    },
+    "SEA": {
+      "15": {
+        "opp": "PHI",
+        "home": false,
+        "spread": null,
+        "total": null,
+        "roof": "outdoors",
+        "temp": 32,
+        "wind": 4,
+        "precip": null,
+        "kickoff": "2026-12-19T22:00Z"
+      }
+    },
+    "BUF": {
+      "15": {
+        "opp": "CHI",
+        "home": true,
+        "spread": null,
+        "total": null,
+        "roof": "outdoors",
+        "temp": 32,
+        "wind": 12,
+        "precip": null,
+        "kickoff": "2026-12-20T01:20Z"
+      }
+    },
+    "CHI": {
+      "15": {
+        "opp": "BUF",
+        "home": false,
+        "spread": null,
+        "total": null,
+        "roof": "outdoors",
+        "temp": 32,
+        "wind": 12,
+        "precip": null,
+        "kickoff": "2026-12-20T01:20Z"
+      }
+    },
     "GB": {
       "15": {
         "opp": "MIA",
@@ -314,110 +418,6 @@
         "wind": null,
         "precip": null,
         "kickoff": "2026-12-21T01:20Z"
-      }
-    },
-    "LAC": {
-      "15": {
-        "opp": "SF",
-        "home": true,
-        "spread": null,
-        "total": null,
-        "roof": "dome",
-        "temp": null,
-        "wind": null,
-        "precip": null,
-        "kickoff": "2026-12-18T01:15Z"
-      }
-    },
-    "SF": {
-      "15": {
-        "opp": "LAC",
-        "home": false,
-        "spread": null,
-        "total": null,
-        "roof": "dome",
-        "temp": null,
-        "wind": null,
-        "precip": null,
-        "kickoff": "2026-12-18T01:15Z"
-      }
-    },
-    "PHI": {
-      "15": {
-        "opp": "SEA",
-        "home": true,
-        "spread": null,
-        "total": null,
-        "roof": "outdoors",
-        "temp": 32,
-        "wind": 4,
-        "precip": null,
-        "kickoff": "2026-12-19T22:00Z"
-      }
-    },
-    "SEA": {
-      "15": {
-        "opp": "PHI",
-        "home": false,
-        "spread": null,
-        "total": null,
-        "roof": "outdoors",
-        "temp": 32,
-        "wind": 4,
-        "precip": null,
-        "kickoff": "2026-12-19T22:00Z"
-      }
-    },
-    "BUF": {
-      "15": {
-        "opp": "CHI",
-        "home": true,
-        "spread": null,
-        "total": null,
-        "roof": "outdoors",
-        "temp": 32,
-        "wind": 12,
-        "precip": null,
-        "kickoff": "2026-12-20T01:20Z"
-      }
-    },
-    "CHI": {
-      "15": {
-        "opp": "BUF",
-        "home": false,
-        "spread": null,
-        "total": null,
-        "roof": "outdoors",
-        "temp": 32,
-        "wind": 12,
-        "precip": null,
-        "kickoff": "2026-12-20T01:20Z"
-      }
-    },
-    "KC": {
-      "15": {
-        "opp": "NE",
-        "home": true,
-        "spread": 10.5,
-        "total": 36.5,
-        "roof": "outdoors",
-        "temp": 58,
-        "wind": 21,
-        "precip": null,
-        "kickoff": "2026-12-22T01:15Z"
-      }
-    },
-    "NE": {
-      "15": {
-        "opp": "KC",
-        "home": false,
-        "spread": -10.5,
-        "total": 36.5,
-        "roof": "outdoors",
-        "temp": 58,
-        "wind": 21,
-        "precip": null,
-        "kickoff": "2026-12-22T01:15Z"
       }
     }
   }
