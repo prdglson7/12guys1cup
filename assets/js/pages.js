@@ -6772,42 +6772,62 @@ function psosTier(rank) {
   return             { label: 'Avoid',  cls: 'psos-tier-avoid' };
 }
 
+/* Signed number: +2.3 / -1.4 */
+function psosSigned(v) {
+  const n = Number(v) || 0;
+  return (n > 0 ? '+' : '') + n.toFixed(1);
+}
+
 /* Opponent chip for offensive positions (QB/RB/WR/TE) */
 function psosOppChipOff(o) {
-  // Higher DVP rank = softer defense = green
+  // Higher rank = softer defense = green
   const r = o.dvp_rank;
   let cls = 'opp-mid';
   if (r >= 24) cls = 'opp-soft';
   else if (r >= 17) cls = 'opp-okay';
   else if (r >= 9)  cls = 'opp-tough';
   else              cls = 'opp-brick';
-  return `<span class="opp-chip ${cls}" title="Allows ${o.avg_allowed} FP/g — rank #${r}">
+  const tip = o.pae != null
+    ? `Allows ${psosSigned(o.pae)} FP/g vs what offenses usually score (raw ${o.avg_allowed} FP/g) — #${r} of 32, 32 = softest`
+    : `Allows ${o.avg_allowed} FP/g — rank #${r}`;
+  return `<span class="opp-chip ${cls}" title="${tip}">
     W${o.wk} <b>${o.opp}</b> <em>#${r}</em>
   </span>`;
 }
 
-/* Opponent chip for DST (lower opp PPG = better DST matchup) */
+/* Opponent chip for DST (offense scoring below expectation = better DST matchup) */
 function psosOppChipDst(o) {
-  const p = o.opp_ppg;
+  if (o.opp_adj == null) {
+    const p = o.opp_ppg;
+    let c = 'opp-mid';
+    if (p <= 19) c = 'opp-soft'; else if (p <= 22) c = 'opp-okay'; else if (p <= 26) c = 'opp-tough'; else c = 'opp-brick';
+    return `<span class="opp-chip ${c}" title="Opponent scores ${p} PPG">W${o.wk} <b>${o.opp}</b> <em>${p}</em></span>`;
+  }
+  const a = o.opp_adj;
   let cls = 'opp-mid';
-  if (p <= 19) cls = 'opp-soft';
-  else if (p <= 22) cls = 'opp-okay';
-  else if (p <= 26) cls = 'opp-tough';
+  if (a <= -3) cls = 'opp-soft';
+  else if (a <= 0) cls = 'opp-okay';
+  else if (a <= 3) cls = 'opp-tough';
   else cls = 'opp-brick';
-  return `<span class="opp-chip ${cls}" title="Opponent scores ${p} PPG">
-    W${o.wk} <b>${o.opp}</b> <em>${p}</em>
+  return `<span class="opp-chip ${cls}" title="Scores ${psosSigned(a)} pts/g vs what its opponents usually allow (raw ${o.opp_ppg} PPG)">
+    W${o.wk} <b>${o.opp}</b> <em>${psosSigned(a)}</em>
   </span>`;
 }
 
-function renderPlayoffSoSTable(pos, rows) {
+function renderPlayoffSoSTable(pos, rows, weeks) {
   const isDst = (pos === 'DST');
   const chip  = isDst ? psosOppChipDst : psosOppChipOff;
-  const metricHdr = isDst ? 'Avg opp PPG (lower = better)' : 'Avg FP allowed to pos (higher = better)';
+  const pae   = rows.length && (rows[0].avg_opp_pae != null || rows[0].avg_opp_adj != null);
+  const metricHdr = isDst
+    ? (pae ? 'Opp scoring vs expected (lower = better)' : 'Avg opp PPG (lower = better)')
+    : (pae ? 'FP allowed vs expected (higher = better)' : 'Avg FP allowed to pos (higher = better)');
 
   const body = rows.map(r => {
     const tier = psosTier(r.rank);
     const opps = r.opponents.map(chip).join('');
-    const metric = isDst ? r.avg_opp_ppg : r.avg_opp_allowed;
+    const metric = isDst
+      ? (r.avg_opp_adj != null ? psosSigned(r.avg_opp_adj) : r.avg_opp_ppg)
+      : (r.avg_opp_pae != null ? psosSigned(r.avg_opp_pae) : r.avg_opp_allowed);
     return `
       <tr>
         <td class="psos-rk"><span class="psos-rank-pill">${r.rank}</span></td>
@@ -6823,7 +6843,7 @@ function renderPlayoffSoSTable(pos, rows) {
         <tr>
           <th style="width:48px">#</th>
           <th>Team</th>
-          <th>Playoff slate (W15 · W16 · W17)</th>
+          <th>Playoff slate (${weeks.map(w => 'W' + w).join(' · ')})</th>
           <th style="width:140px" class="psos-metric-hdr">${metricHdr}</th>
         </tr>
       </thead>
@@ -6856,7 +6876,7 @@ async function renderPlayoffSoS() {
     return `
       <div class="psos-panel ${i===0?'active':''}" data-pos="${p}">
         <h3 class="psos-section-hdr">${p} playoff schedules, easiest (1) to toughest (${rows.length})</h3>
-        ${renderPlayoffSoSTable(p, rows)}
+        ${renderPlayoffSoSTable(p, rows, data.playoff_weeks)}
       </div>`;
   }).join('');
 
@@ -6882,17 +6902,19 @@ async function renderPlayoffSoS() {
     <details class="psos-method">
       <summary>How this is calculated</summary>
       <div class="psos-method-body">
-        <p><b>Offense (QB / RB / WR / TE)</b> — For each playoff opponent we take the average fantasy
-        points its defense allows to that position. Teams are ranked 1 to 32 by the average of their
-        three opponents: #1 has the easiest playoff slate. The number beside each opponent is that
-        defense's own rank, from 1 (toughest) to 32 (softest).</p>
-        <p><b>DST</b> — Fantasy defenses score most of their points against bad offenses: they get
-        sacks, picks, short fields, and fewer points allowed. So we rank by the <em>average points
-        per game scored</em> by the three playoff opponents — the lower, the better. #1 DST slate
-        plays the three worst offenses in the league during championship weeks.</p>
-        <p><b>Updates</b> — Numbers refresh automatically every Tuesday and Thursday during the
-        season, right after nflverse's weekly stats land. Opponent defenses update continuously as
-        the season goes on, so rankings move around through Week 14.</p>
+        <p><b>Only the weeks left</b> — Finished playoff weeks drop off automatically, so the slate
+        shows just the games still to play (right now Weeks ${data.playoff_weeks.join(' and ')}).</p>
+        <p><b>Offense (QB / RB / WR / TE)</b> — For every game a defense has played, we compare the
+        fantasy points it allowed to the position with what that offense usually scores there in its
+        other games. That gap is "points above expectation." A defense that only gave up a lot because
+        it faced great offenses doesn't get called soft. Recent games count a little more, and defenses
+        with few games are pulled toward average. Teams are ranked 1 to 32 by the average of their
+        remaining opponents: #1 has the easiest slate. The number on each opponent is that defense's
+        rank from 1 (toughest) to 32 (softest). Hover or tap for the details.</p>
+        <p><b>DST</b> — Same idea for offenses: how many real points each opponent scores compared with
+        what the defenses it faced usually allow. Below zero means a weak offense, which is good for
+        your DST. #1 faces the weakest offenses.</p>
+        <p><b>Updates</b> — Rebuilds automatically after each nflverse stats update.</p>
         <p><b>Not included</b> — Vegas lines, home field, weather and injuries. Start/Sit covers those.</p>
       </div>
     </details>
