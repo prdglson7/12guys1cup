@@ -4620,6 +4620,17 @@ main { padding: 32px 0 60px; }
   background: var(--navy, #1a2440); color: var(--gold, #e8b64c);
 }
 
+.psos-weeks {
+  display: flex; gap: 6px; margin: 4px 0 10px; flex-wrap: wrap;
+}
+.psos-week {
+  font: 700 13px/1 system-ui, sans-serif; letter-spacing: .03em; text-transform: uppercase;
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--gold, #e8b64c); background: transparent; color: var(--gold, #e8b64c);
+}
+.psos-week:hover { background: rgba(232,182,76,.15); }
+.psos-week.active { background: var(--gold, #e8b64c); color: var(--navy, #1a2440); }
+
 .psos-panel { display: none; }
 .psos-panel.active { display: block; }
 

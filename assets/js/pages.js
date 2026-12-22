@@ -6871,14 +6871,47 @@ async function renderPlayoffSoS() {
     `<button class="psos-tab ${i===0?'active':''}" data-pos="${p}">${p}</button>`
   ).join('');
 
-  const panelsHtml = positions.map((p, i) => {
-    const rows = data.by_position[p] || [];
+  // Week filter: "all" ranks by every remaining week; a single week ranks by that game only.
+  const weeks = data.playoff_weeks || [];
+  const weekBtns = weeks.length > 1
+    ? [['all', `Weeks ${weeks.join(' + ')}`], ...weeks.map(w => [String(w), `Week ${w}`])]
+    : [];
+  const weekHtml = weekBtns.length
+    ? `<div class="psos-weeks" role="group" aria-label="Filter by week">
+         ${weekBtns.map(([k, l], i) => `<button class="psos-week ${i===0?'active':''}" data-week="${k}">${l}</button>`).join('')}
+       </div>`
+    : '';
+
+  const rowsFor = (pos, wk) => {
+    const rows = data.by_position[pos] || [];
+    if (wk === 'all') return rows;
+    const isDst = pos === 'DST';
+    const out = rows.map(r => {
+      const opps = r.opponents.filter(o => String(o.wk) === wk);
+      if (!opps.length) return null;
+      const o = opps[0];
+      const row = { ...r, opponents: opps };
+      if (isDst) { row.avg_opp_adj = o.opp_adj; row.avg_opp_ppg = o.opp_ppg; }
+      else { row.avg_opp_pae = o.pae; row.avg_opp_allowed = o.avg_allowed; }
+      return row;
+    }).filter(Boolean);
+    out.sort((a, b) => isDst
+      ? (a.avg_opp_adj ?? a.avg_opp_ppg) - (b.avg_opp_adj ?? b.avg_opp_ppg)
+      : (b.avg_opp_pae ?? b.avg_opp_allowed) - (a.avg_opp_pae ?? a.avg_opp_allowed));
+    out.forEach((r, i) => { r.rank = i + 1; });
+    return out;
+  };
+
+  const panelsFor = (wk, activePos) => positions.map(p => {
+    const rows = rowsFor(p, wk);
+    const label = wk === 'all' ? 'playoff schedules' : `Week ${wk} matchups`;
     return `
-      <div class="psos-panel ${i===0?'active':''}" data-pos="${p}">
-        <h3 class="psos-section-hdr">${p} playoff schedules, easiest (1) to toughest (${rows.length})</h3>
-        ${renderPlayoffSoSTable(p, rows, data.playoff_weeks)}
+      <div class="psos-panel ${p===activePos?'active':''}" data-pos="${p}">
+        <h3 class="psos-section-hdr">${p} ${label}, easiest (1) to toughest (${rows.length})</h3>
+        ${renderPlayoffSoSTable(p, rows, wk === 'all' ? weeks : [Number(wk)])}
       </div>`;
   }).join('');
+  const panelsHtml = panelsFor('all', positions[0]);
 
   el.innerHTML = `
     <div class="psos-header">
@@ -6896,6 +6929,7 @@ async function renderPlayoffSoS() {
       </div>
     </div>
 
+    ${weekHtml}
     <div class="psos-tabs">${tabsHtml}</div>
     <div class="psos-panels">${panelsHtml}</div>
 
@@ -6919,6 +6953,15 @@ async function renderPlayoffSoS() {
       </div>
     </details>
   `;
+
+  // Week filter wiring
+  el.querySelectorAll('.psos-week').forEach(btn => {
+    btn.addEventListener('click', () => {
+      el.querySelectorAll('.psos-week').forEach(b => b.classList.toggle('active', b === btn));
+      const activePos = el.querySelector('.psos-tab.active')?.dataset.pos || positions[0];
+      el.querySelector('.psos-panels').innerHTML = panelsFor(btn.dataset.week, activePos);
+    });
+  });
 
   // Tab wiring
   el.querySelectorAll('.psos-tab').forEach(btn => {
