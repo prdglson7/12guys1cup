@@ -5,12 +5,17 @@ name: Update projections consensus
 # Then builds start-sit.json (Sleeper + nflverse, current week through Week 17).
 # Reduces bias from any single projection source.
 #
-# Runs every 2 hours during the season.
+# Runs every 2 hours during the season, and right after each nflverse update.
 
 on:
   schedule:
     - cron: "0 */2 * * *"   # every 2 hours
   workflow_dispatch:
+  # Rebuild Start/Sit as soon as fresh nflverse stats land
+  workflow_run:
+    workflows: ["Update nflverse data"]
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -27,6 +32,8 @@ concurrency:
 
 jobs:
   fetch:
+    # After a failed nflverse run there's nothing new to use
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
