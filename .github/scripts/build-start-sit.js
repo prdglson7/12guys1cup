@@ -20,6 +20,65 @@ const POSITIONS = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
 const MIN_SLEEPER_PLAYERS = 150;   // fewer than this = broken response, keep old data
 const LAST_FANTASY_WEEK = 17;
 
+const W = { s: 0.45, f: 0.35, n: 0.20 };   // Sleeper, Footballers, nflverse
+
+/* Fantasy Footballers rankings, locked in footballers.enc.json.
+   Opened with the FFB_CODE secret. Their own numbers are never written out:
+   only the combined projection is. Returns { week: { key: points } }. */
+async function loadFootballers() {
+  const code = String(process.env.FFB_CODE || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const file = path.join(DATA, 'footballers.enc.json');
+  if (!code || !fs.existsSync(file)) {
+    console.log(`[Footballers] ${code ? 'no file yet' : 'FFB_CODE secret not set'}, skipped`);
+    return {};
+  }
+  const { subtle } = require('crypto').webcrypto;
+  const locked = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const b = (x) => Buffer.from(x, 'base64');
+  const base = await subtle.importKey('raw', Buffer.from(code), 'PBKDF2', false, ['deriveKey']);
+  const key = await subtle.deriveKey({ name: 'PBKDF2', salt: b(locked.salt), iterations: 300000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  let files;
+  try { files = JSON.parse(Buffer.from(await subtle.decrypt({ name: 'AES-GCM', iv: b(locked.iv) }, key, b(locked.data)))).files; }
+  catch (_) { console.log('[Footballers] FFB_CODE does not open the file, skipped'); return {}; }
+
+  const out = {};
+  for (const f of files) {
+    const week = Number(/week[\s_-]*(\d{1,2})/i.exec(f.name)?.[1]);
+    const pos = /(?:^|[\s_-])(QB|RB|WR|TE|K|DST|DEF)(?=[\s_-]*rankings)/i.exec(f.name)?.[1];
+    if (!week || !pos) continue;
+    const rows = [];
+    let row = [], cell = '', q = false;
+    for (const ch of f.text.replace(/^\uFEFF/, '') + '\n') {
+      if (q) { if (ch === '"') q = false; else cell += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (ch !== '\r') cell += ch;
+    }
+    const head = rows[0].map(h => h.trim().toLowerCase());
+    const iName = head.indexOf('name');
+    const iPts = head.findIndex(h => ['proj. pts', 'proj pts', 'points', 'pts', 'projected points'].includes(h));
+    if (iName < 0 || iPts < 0) continue;
+    for (const r of rows.slice(1)) {
+      const pts = Number(r[iPts]);
+      if (r[iName] && r[iPts] !== '' && Number.isFinite(pts)) {
+        (out[week] ??= {})[playerKey(r[iName].normalize('NFD').replace(/\p{M}/gu, ''), pos)] = pts;
+      }
+    }
+  }
+  console.log(`[Footballers] weeks ${Object.keys(out).join(', ') || 'none'}`);
+  return out;
+}
+
+/* Footballers in: one combined number. nflverse is left out when it's far from
+   Sleeper, which means the player's role just changed. Same rule as pages.js. */
+function combine(s, f, n) {
+  const gap = s != null && n != null ? Math.abs(s - n) : 0;
+  const parts = [[s, W.s], [f, W.f], [gap >= 5 && gap >= 0.4 * s ? null : n, W.n]].filter(([v]) => v != null);
+  return Math.round(parts.reduce((a, [v, w]) => a + v * w, 0) / parts.reduce((a, [, w]) => a + w, 0) * 10) / 10;
+}
+
 const readJson = (p) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, p), 'utf8')); } catch (_) { return null; } };
 const num = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
 const round1 = (v) => Math.round(v * 10) / 10;
@@ -166,6 +225,7 @@ async function main() {
   if (!week) throw new Error('Could not work out the current week — nothing written.');
 
   const nfl = buildNflverse(games, season, week);
+  const ffb = await loadFootballers();
   const weeks = {};
   for (let w = week; w <= Math.max(LAST_FANTASY_WEEK, week); w++) {
     let sleeper = null;
@@ -191,8 +251,13 @@ async function main() {
       const n = nfl.estimate(p, w);
       if (n != null) (players[p.key] ??= {}).n = n;
     }
-    weeks[w] = { sleeper_at: sleeper ? sleeperAt : null, players };
-    console.log(`[W${w}] Sleeper ${Object.keys(sleeper || {}).length} · nflverse ${Object.values(players).filter(p => p.n != null).length}`);
+    const f = ffb[w] || {};
+    for (const [k, pts] of Object.entries(f)) {
+      const p = (players[k] ??= {});
+      p.p = combine(p.s ?? null, pts, p.n ?? null);
+    }
+    weeks[w] = { sleeper_at: sleeper ? sleeperAt : null, footballers: Object.keys(f).length > 0, players };
+    console.log(`[W${w}] Sleeper ${Object.keys(sleeper || {}).length} · nflverse ${Object.values(players).filter(p => p.n != null).length} · Footballers ${Object.keys(ffb[w] || {}).length}`);
   }
 
   const keep = new Set(Object.keys(weeks));
