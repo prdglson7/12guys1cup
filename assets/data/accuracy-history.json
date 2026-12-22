@@ -1108,62 +1108,54 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-22T05:40:16.024574Z",
+      "evaluated_at": "2026-12-22T13:31:52.257286Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 33,
-            "mae": 7.15,
-            "rmse": 8.39
+            "mae": 7.26,
+            "rmse": 8.5
           },
           "RB": {
-            "count": 59,
-            "mae": 4.76,
-            "rmse": 5.78
+            "count": 60,
+            "mae": 4.68,
+            "rmse": 5.71
           },
           "WR": {
             "count": 109,
             "mae": 5.4,
-            "rmse": 6.85
+            "rmse": 6.84
           },
           "TE": {
             "count": 51,
-            "mae": 4.05,
-            "rmse": 5.1
+            "mae": 4.03,
+            "rmse": 5.08
           },
           "K": {
             "count": 29,
             "mae": 8.16,
-            "rmse": 8.26
+            "rmse": 8.27
           }
         },
         "by_source": {
           "fp": {
-            "count": 251,
+            "count": 252,
             "mae": 5.02,
             "rmse": 6.3
           },
           "espn": null,
           "sleeper": {
-            "count": 274,
-            "mae": 5.53,
-            "rmse": 6.67
+            "count": 275,
+            "mae": 5.51,
+            "rmse": 6.66
           },
           "consensus": {
-            "count": 281,
-            "mae": 5.51,
-            "rmse": 6.73
+            "count": 282,
+            "mae": 5.5,
+            "rmse": 6.72
           }
         },
         "top_hits": [
-          {
-            "name": "Cam Ward",
-            "pos": "QB",
-            "team": "TEN",
-            "proj": 18.8,
-            "actual": 18.8,
-            "error": -0.0
-          },
           {
             "name": "Ryan Flournoy",
             "pos": "WR",
@@ -1173,12 +1165,20 @@
             "error": 0.0
           },
           {
+            "name": "Tony Pollard",
+            "pos": "RB",
+            "team": "TEN",
+            "proj": 17.7,
+            "actual": 17.8,
+            "error": 0.1
+          },
+          {
             "name": "J.K. Dobbins",
             "pos": "RB",
             "team": "JAC",
-            "proj": 6.5,
+            "proj": 6.7,
             "actual": 6.6,
-            "error": 0.1
+            "error": -0.1
           },
           {
             "name": "Mike Washington Jr.",
@@ -1197,6 +1197,14 @@
             "error": -0.1
           },
           {
+            "name": "Bam Knight",
+            "pos": "RB",
+            "team": "ARI",
+            "proj": 3.3,
+            "actual": 3.4,
+            "error": 0.1
+          },
+          {
             "name": "Jameson Williams",
             "pos": "WR",
             "team": "DET",
@@ -1213,12 +1221,12 @@
             "error": 0.1
           },
           {
-            "name": "Mack Hollins",
-            "pos": "WR",
-            "team": "NE",
-            "proj": 8.3,
-            "actual": 8.2,
-            "error": -0.1
+            "name": "Tyler Warren",
+            "pos": "TE",
+            "team": "IND",
+            "proj": 12.4,
+            "actual": 12.5,
+            "error": 0.1
           },
           {
             "name": "Evan Engram",
@@ -1227,14 +1235,6 @@
             "proj": 5.1,
             "actual": 5.0,
             "error": -0.1
-          },
-          {
-            "name": "Simi Fehoko",
-            "pos": "WR",
-            "team": "ARI",
-            "proj": 4.0,
-            "actual": 4.2,
-            "error": 0.2
           }
         ],
         "top_misses": [
@@ -1245,6 +1245,14 @@
             "proj": 15.1,
             "actual": 34.1,
             "error": 19.0
+          },
+          {
+            "name": "Joe Milton III",
+            "pos": "QB",
+            "team": "PHI",
+            "proj": 6.5,
+            "actual": 22.8,
+            "error": 16.4
           },
           {
             "name": "Mason Rudolph",
@@ -1258,9 +1266,9 @@
             "name": "CeeDee Lamb",
             "pos": "WR",
             "team": "DAL",
-            "proj": 20.3,
+            "proj": 20.4,
             "actual": 4.1,
-            "error": -16.2
+            "error": -16.3
           },
           {
             "name": "DJ Moore",
@@ -1282,51 +1290,43 @@
             "name": "Audric Estime",
             "pos": "RB",
             "team": "NO",
-            "proj": 6.3,
+            "proj": 6.5,
             "actual": 21.3,
-            "error": 15.0
+            "error": 14.8
           },
           {
             "name": "John Metchie III",
             "pos": "WR",
             "team": "CAR",
-            "proj": 2.4,
+            "proj": 2.5,
             "actual": 17.3,
-            "error": 14.9
-          },
-          {
-            "name": "Joe Milton III",
-            "pos": "QB",
-            "team": "PHI",
-            "proj": 8.2,
-            "actual": 22.8,
-            "error": 14.6
+            "error": 14.8
           },
           {
             "name": "Khalil Shakir",
             "pos": "WR",
             "team": "BUF",
-            "proj": 11.0,
+            "proj": 11.1,
             "actual": 25.0,
-            "error": 14.0
+            "error": 13.9
           },
           {
             "name": "Jordan Addison",
             "pos": "WR",
             "team": "MIN",
-            "proj": 9.8,
+            "proj": 9.9,
             "actual": 23.6,
-            "error": 13.8
+            "error": 13.7
           }
         ],
         "overall": {
-          "count": 281,
-          "mae": 5.51,
-          "rmse": 6.73
+          "count": 282,
+          "mae": 5.5,
+          "rmse": 6.72
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-22T05:40:16.024584Z"
+  "updated_at": "2026-12-22T13:31:52.257304Z"
 }
