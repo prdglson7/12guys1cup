@@ -4678,14 +4678,17 @@ async function renderStartSit(allPlayers, container, nflverse, sleeperPlayers) {
       <strong>Start/Sit.</strong> Projections from Sleeper, nflverse usage data and the Fantasy Footballers.
       <div class="ss-status" id="ss-status"></div>
     </div>
-    <div class="ss-controls" style="flex-wrap:wrap">
-      <label for="ss-week-select">Week to analyze:</label>
-      <select id="ss-week-select">
-        ${weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Week ${w}${w === currentWeek ? ' (now)' : ''}</option>`).join('')}
-      </select>
-    <div class="ss-search-row">${playerSearchHtml('ss-search', 'Search player to compare…')}</div>
-    <div id="ss-picks"></div>
+    <div class="ss-controls">
+      <div class="ss-week">
+        <label for="ss-week-select">Week</label>
+        <select id="ss-week-select">
+          ${weeks.map(w => `<option value="${w}"${w === week ? ' selected' : ''}>Week ${w}${w === currentWeek ? ' (now)' : ''}</option>`).join('')}
+        </select>
+      </div>
+      <div class="ss-search-row">${playerSearchHtml('ss-search', 'Add a player to compare (up to 4)…')}</div>
+    </div>
     <div id="ss-verdict"></div>
+    <div id="ss-picks"></div>
     <button class="tools-toggle" id="ss-toggle-math">Show me the math ▼</button>
     <div id="ss-math" class="tools-math hidden">
       <h4>How the score works</h4>
@@ -4848,53 +4851,61 @@ CHANCE TO OUTSCORE
     const scored = picks.map(p => ({ p, s: score(p) })).sort((a, b) => b.s.total - a.s.total);
     const badge = (x, i) => (x.s.isOut ? '🚑 SIT' : x.s.isBye ? '🏖 BYE' : x.s.noData ? 'NO DATA' : i === 0 ? '✓ START' : 'SIT');
 
+    const srcCell = (label, val, on = true) =>
+      `<div class="ss-src ${on ? '' : 'ss-src-off'}"><span class="lbl">${label}</span><span class="val">${val}</span></div>`;
     picksEl.innerHTML = `
-      <div class="ss-list">
+      <div class="ss-list" style="--ss-n:${scored.length}">
         ${scored.map((x, i) => {
           const m = x.s.matchup;
           const line = m.spread == null ? '' : m.spread === 0 ? 'pick’em'
             : m.spread > 0 ? `−${m.spread.toFixed(1)} fav` : `+${Math.abs(m.spread).toFixed(1)} dog`;
+          const flags = [
+            x.s.newRole ? `<span class="chip chip-uncertain">New role: past usage not counted</span>` : '',
+            x.s.split ? '<span class="chip chip-uncertain">⚠️ Sources disagree</span>' : '',
+            !x.s.newRole && x.s.opportunityLabel ? `<span class="chip chip-opportunity">🎯 ${esc(x.s.opportunityLabel)}</span>` : '',
+            !x.s.newRole && x.s.snapLabel ? `<span class="chip chip-snap">Snaps ${esc(x.s.snapLabel)}</span>` : '',
+            !x.s.newRole && x.s.regressionLabel ? `<span class="chip chip-regression">${esc(x.s.regressionLabel)}</span>` : '',
+          ].filter(Boolean).join('');
+          const adjTxt = x.s.adj ? `${x.s.adj >= 1 ? '+' : '−'}${Math.abs((x.s.adj - 1) * 100).toFixed(0)}%` : '—';
           return `
-          <div class="ss-card ${i === 0 && x.s.total > 0 ? 'ss-card-start' : ''} ${x.s.isBye ? 'ss-card-bye' : ''} ${x.s.isOut ? 'ss-card-out' : ''}">
-            <div class="ss-card-badge">${badge(x, i)}</div>
-            <div class="ss-card-name">${esc(x.p.name)}
-              ${x.s.injuryLabel ? `<span class="trade-injury">${esc(x.s.injuryLabel)}</span>` : ''}
-            </div>
+          <article class="ss-card ${i === 0 && x.s.total > 0 ? 'ss-card-start' : ''} ${x.s.isBye ? 'ss-card-bye' : ''} ${x.s.isOut ? 'ss-card-out' : ''}">
+            <header class="ss-card-head">
+              <span class="ss-card-badge">${badge(x, i)}</span>
+              <button class="ss-remove" data-idx="${picks.indexOf(x.p)}" aria-label="Remove ${esc(x.p.name)}">✕</button>
+            </header>
+            <div class="ss-card-name">${esc(x.p.name)}</div>
             <div class="ss-card-meta">
               <span class="${_pillClass(x.p.pos)}">${esc(x.p.pos)}</span>
               <span>${esc(x.p.team || '')}</span>
+              ${x.s.injuryLabel ? `<span class="trade-injury">${esc(x.s.injuryLabel)}</span>` : ''}
             </div>
-            ${m.opp ? `
-              <div class="ss-matchup">
+            <div class="ss-matchup">
+              ${m.opp ? `
                 <div class="ss-matchup-line">
-                  <span class="ss-stars">${stars(m.stars)}</span>
                   <span class="ss-opp">${m.home ? 'vs' : '@'} ${esc(m.opp)}</span>
-                  ${m.defRank != null ? `<span class="ss-def-rank" title="1 = toughest, 32 = softest">D#${m.defRank}</span>` : ''}
+                  ${m.defRank != null ? `<span class="ss-def-rank" title="Defense rank vs this position: 1 = toughest, 32 = softest">D#${m.defRank}</span>` : ''}
+                  <span class="ss-stars" title="Matchup rating">${stars(m.stars)}</span>
                 </div>
                 <div class="ss-matchup-details">
-                  ${line ? `<span>${line}</span>` : ''}
-                  ${m.total != null ? `<span>O/U ${m.total.toFixed(1)}</span>` : ''}
+                  <span>${line || 'No line yet'}</span>
+                  <span>${m.total != null ? `O/U ${m.total.toFixed(1)}` : ''}</span>
                   ${m.weatherWarning ? `<span class="ss-weather-warn">${esc(m.weatherWarning)}</span>` : ''}
-                </div>
-              </div>` : ''}
-            <div class="ss-signals">
-              <span class="chip chip-tgt">Sleeper ${fmt(x.s.src.sleeper)}</span>
-              ${x.s.withFfb ? '<span class="chip chip-tgt">+ Footballers</span>' : ''}
-              ${x.s.newRole
-                ? `<span class="chip chip-uncertain">New role: past usage (nflverse ${fmt(x.s.src.nflverse)}) not counted</span>`
-                : `<span class="chip chip-tgt">nflverse ${fmt(x.s.src.nflverse)}</span>`}
-              ${x.s.split ? '<span class="chip chip-uncertain">⚠️ sources disagree</span>' : ''}
-              ${!x.s.newRole && x.s.opportunityLabel ? `<span class="chip chip-opportunity">🎯 ${esc(x.s.opportunityLabel)}</span>` : ''}
-              ${!x.s.newRole && x.s.snapLabel ? `<span class="chip chip-snap">snap ${esc(x.s.snapLabel)}</span>` : ''}
-              ${!x.s.newRole && x.s.regressionLabel ? `<span class="chip chip-regression">${esc(x.s.regressionLabel)}</span>` : ''}
+                </div>` : `<div class="ss-matchup-line"><span class="ss-opp">${x.s.isBye ? 'Bye week' : 'No game found'}</span></div>`}
             </div>
+            <div class="ss-section-lbl">Sources</div>
+            <div class="ss-sources">
+              ${srcCell('Sleeper', fmt(x.s.src.sleeper))}
+              ${srcCell('Footballers', x.s.withFfb ? '✓' : '—', x.s.withFfb)}
+              ${srcCell('nflverse', x.s.newRole ? 'skip' : fmt(x.s.src.nflverse), !x.s.newRole)}
+            </div>
+            <div class="ss-section-lbl">Usage</div>
+            <div class="ss-signals">${flags || '<span class="ss-none">Nothing unusual</span>'}</div>
             <div class="ss-card-stats">
               <div><span class="lbl">Proj</span><span class="val">${fmt(x.s.proj)}</span></div>
-              <div><span class="lbl">Adj</span><span class="val">${x.s.adj ? `${x.s.adj >= 1 ? '+' : '−'}${Math.abs((x.s.adj - 1) * 100).toFixed(0)}%` : '—'}</span></div>
-              <div><span class="lbl">Score</span><span class="val gold">${x.s.total.toFixed(1)}</span></div>
+              <div><span class="lbl">Adj</span><span class="val">${adjTxt}</span></div>
+              <div class="ss-score"><span class="lbl">Score</span><span class="val gold">${x.s.total.toFixed(1)}</span></div>
             </div>
-            <button class="ss-remove" data-idx="${picks.indexOf(x.p)}" aria-label="Remove ${esc(x.p.name)}">✕</button>
-          </div>`;
+          </article>`;
         }).join('')}
       </div>`;
     picksEl.querySelectorAll('.ss-remove').forEach(btn => btn.addEventListener('click', () => {
