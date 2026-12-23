@@ -1108,28 +1108,28 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-23T17:02:04.542996Z",
+      "evaluated_at": "2026-12-23T18:58:08.847884Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
-            "mae": 7.36,
-            "rmse": 8.8
+            "mae": 7.45,
+            "rmse": 9.04
           },
           "RB": {
             "count": 61,
-            "mae": 4.37,
-            "rmse": 5.4
+            "mae": 4.17,
+            "rmse": 5.13
+          },
+          "WR": {
+            "count": 112,
+            "mae": 5.21,
+            "rmse": 6.65
           },
           "TE": {
             "count": 51,
-            "mae": 3.97,
-            "rmse": 4.97
-          },
-          "WR": {
-            "count": 111,
-            "mae": 5.42,
-            "rmse": 6.85
+            "mae": 3.93,
+            "rmse": 4.9
           },
           "K": {
             "count": 29,
@@ -1139,31 +1139,23 @@
         },
         "by_source": {
           "fp": {
-            "count": 141,
-            "mae": 4.76,
-            "rmse": 6.02
+            "count": 253,
+            "mae": 4.87,
+            "rmse": 6.22
           },
           "espn": null,
           "sleeper": {
-            "count": 277,
-            "mae": 5.34,
-            "rmse": 6.51
+            "count": 278,
+            "mae": 5.27,
+            "rmse": 6.44
           },
           "consensus": {
-            "count": 283,
-            "mae": 5.43,
-            "rmse": 6.68
+            "count": 284,
+            "mae": 5.3,
+            "rmse": 6.58
           }
         },
         "top_hits": [
-          {
-            "name": "Ryan Flournoy",
-            "pos": "WR",
-            "team": "DAL",
-            "proj": 8.2,
-            "actual": 8.2,
-            "error": -0.0
-          },
           {
             "name": "Jonathon Brooks",
             "pos": "RB",
@@ -1173,12 +1165,20 @@
             "error": -0.1
           },
           {
-            "name": "Mack Hollins",
+            "name": "Ryan Flournoy",
             "pos": "WR",
-            "team": "NE",
-            "proj": 8.1,
+            "team": "DAL",
+            "proj": 8.3,
             "actual": 8.2,
-            "error": 0.1
+            "error": -0.1
+          },
+          {
+            "name": "Evan Engram",
+            "pos": "TE",
+            "team": "DEN",
+            "proj": 5.1,
+            "actual": 5.0,
+            "error": -0.1
           },
           {
             "name": "Cam Ward",
@@ -1197,30 +1197,6 @@
             "error": -0.2
           },
           {
-            "name": "Tyler Warren",
-            "pos": "TE",
-            "team": "IND",
-            "proj": 12.3,
-            "actual": 12.5,
-            "error": 0.2
-          },
-          {
-            "name": "Evan Engram",
-            "pos": "TE",
-            "team": "DEN",
-            "proj": 5.2,
-            "actual": 5.0,
-            "error": -0.2
-          },
-          {
-            "name": "Kyle Williams",
-            "pos": "WR",
-            "team": "NE",
-            "proj": 3.1,
-            "actual": 3.3,
-            "error": 0.2
-          },
-          {
             "name": "Dylan Sampson",
             "pos": "RB",
             "team": "CLE",
@@ -1229,12 +1205,36 @@
             "error": 0.3
           },
           {
-            "name": "Jalen McMillan",
+            "name": "Deebo Samuel Sr.",
             "pos": "WR",
-            "team": "TB",
-            "proj": 4.2,
-            "actual": 4.5,
+            "team": "SF",
+            "proj": 9.2,
+            "actual": 9.5,
             "error": 0.3
+          },
+          {
+            "name": "Mack Hollins",
+            "pos": "WR",
+            "team": "NE",
+            "proj": 8.5,
+            "actual": 8.2,
+            "error": -0.3
+          },
+          {
+            "name": "Xavier Hutchinson",
+            "pos": "WR",
+            "team": "HOU",
+            "proj": 6.7,
+            "actual": 6.4,
+            "error": -0.3
+          },
+          {
+            "name": "Jaylen Wright",
+            "pos": "RB",
+            "team": "MIA",
+            "proj": 4.0,
+            "actual": 3.6,
+            "error": -0.4
           }
         ],
         "top_misses": [
@@ -1242,9 +1242,9 @@
             "name": "Andy Dalton",
             "pos": "QB",
             "team": "ATL",
-            "proj": 3.6,
+            "proj": 0.5,
             "actual": 24.3,
-            "error": 20.6
+            "error": 23.7
           },
           {
             "name": "Tetairoa McMillan",
@@ -1266,67 +1266,67 @@
             "name": "CeeDee Lamb",
             "pos": "WR",
             "team": "DAL",
-            "proj": 20.1,
+            "proj": 20.3,
             "actual": 4.1,
-            "error": -16.0
+            "error": -16.2
           },
           {
             "name": "DJ Moore",
             "pos": "WR",
             "team": "BUF",
-            "proj": 14.0,
+            "proj": 13.5,
             "actual": 29.3,
-            "error": 15.3
+            "error": 15.8
           },
           {
             "name": "John Metchie III",
             "pos": "WR",
             "team": "CAR",
-            "proj": 2.0,
+            "proj": 2.7,
             "actual": 17.3,
-            "error": 15.2
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "team": "ATL",
-            "proj": 14.6,
-            "actual": 0,
-            "error": -14.6
-          },
-          {
-            "name": "Khalil Shakir",
-            "pos": "WR",
-            "team": "BUF",
-            "proj": 10.9,
-            "actual": 25.0,
-            "error": 14.1
+            "error": 14.6
           },
           {
             "name": "Audric Estime",
             "pos": "RB",
             "team": "NO",
-            "proj": 7.3,
+            "proj": 7.4,
             "actual": 21.3,
-            "error": 14.0
+            "error": 13.9
           },
           {
-            "name": "Jordan Addison",
+            "name": "Bryce Young",
+            "pos": "QB",
+            "team": "CAR",
+            "proj": 16.8,
+            "actual": 30.5,
+            "error": 13.7
+          },
+          {
+            "name": "Khalil Shakir",
             "pos": "WR",
-            "team": "MIN",
-            "proj": 9.8,
-            "actual": 23.6,
-            "error": 13.8
+            "team": "BUF",
+            "proj": 11.3,
+            "actual": 25.0,
+            "error": 13.7
+          },
+          {
+            "name": "Caleb Williams",
+            "pos": "QB",
+            "team": "CHI",
+            "proj": 19.1,
+            "actual": 32.5,
+            "error": 13.4
           }
         ],
         "overall": {
-          "count": 283,
-          "mae": 5.43,
-          "rmse": 6.68
+          "count": 284,
+          "mae": 5.3,
+          "rmse": 6.58
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-23T17:02:04.543011Z"
+  "updated_at": "2026-12-23T18:58:08.847906Z"
 }
