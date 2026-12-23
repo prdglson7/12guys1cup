@@ -1108,28 +1108,28 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-22T21:14:57.671882Z",
+      "evaluated_at": "2026-12-23T01:57:56.136666Z",
       "accuracy": {
         "by_position": {
+          "QB": {
+            "count": 31,
+            "mae": 7.36,
+            "rmse": 8.8
+          },
           "RB": {
             "count": 61,
             "mae": 4.56,
-            "rmse": 5.57
+            "rmse": 5.58
           },
           "WR": {
             "count": 111,
-            "mae": 5.22,
-            "rmse": 6.68
+            "mae": 5.19,
+            "rmse": 6.65
           },
           "TE": {
             "count": 51,
-            "mae": 3.96,
+            "mae": 3.95,
             "rmse": 4.96
-          },
-          "QB": {
-            "count": 29,
-            "mae": 6.93,
-            "rmse": 8.18
           },
           "K": {
             "count": 29,
@@ -1139,20 +1139,20 @@
         },
         "by_source": {
           "fp": {
-            "count": 223,
-            "mae": 4.65,
-            "rmse": 5.93
+            "count": 252,
+            "mae": 4.9,
+            "rmse": 6.23
           },
           "espn": null,
           "sleeper": {
             "count": 277,
-            "mae": 5.29,
-            "rmse": 6.45
+            "mae": 5.28,
+            "rmse": 6.44
           },
           "consensus": {
-            "count": 281,
-            "mae": 5.33,
-            "rmse": 6.54
+            "count": 283,
+            "mae": 5.38,
+            "rmse": 6.63
           }
         },
         "top_hits": [
@@ -1192,9 +1192,9 @@
             "name": "Cam Ward",
             "pos": "QB",
             "team": "TEN",
-            "proj": 18.7,
+            "proj": 19.0,
             "actual": 18.8,
-            "error": 0.1
+            "error": -0.2
           },
           {
             "name": "Mike Washington Jr.",
@@ -1221,30 +1221,38 @@
             "error": -0.2
           },
           {
-            "name": "Xavier Hutchinson",
-            "pos": "WR",
-            "team": "HOU",
-            "proj": 6.6,
-            "actual": 6.4,
-            "error": -0.2
-          },
-          {
             "name": "Kyle Williams",
             "pos": "WR",
             "team": "NE",
             "proj": 3.1,
             "actual": 3.3,
             "error": 0.2
+          },
+          {
+            "name": "Tyler Warren",
+            "pos": "TE",
+            "team": "IND",
+            "proj": 12.3,
+            "actual": 12.5,
+            "error": 0.2
           }
         ],
         "top_misses": [
           {
+            "name": "Andy Dalton",
+            "pos": "QB",
+            "team": "ATL",
+            "proj": 3.6,
+            "actual": 24.3,
+            "error": 20.6
+          },
+          {
             "name": "Tetairoa McMillan",
             "pos": "WR",
             "team": "CAR",
-            "proj": 15.0,
+            "proj": 15.1,
             "actual": 34.1,
-            "error": 19.1
+            "error": 19.0
           },
           {
             "name": "Mason Rudolph",
@@ -1282,9 +1290,9 @@
             "name": "John Metchie III",
             "pos": "WR",
             "team": "CAR",
-            "proj": 2.4,
+            "proj": 2.6,
             "actual": 17.3,
-            "error": 14.9
+            "error": 14.7
           },
           {
             "name": "Audric Estime",
@@ -1303,30 +1311,22 @@
             "error": 13.9
           },
           {
-            "name": "Caleb Williams",
-            "pos": "QB",
-            "team": "CHI",
-            "proj": 18.7,
-            "actual": 32.5,
-            "error": 13.8
-          },
-          {
             "name": "Bryce Young",
             "pos": "QB",
             "team": "CAR",
-            "proj": 16.9,
+            "proj": 16.7,
             "actual": 30.5,
-            "error": 13.6
+            "error": 13.8
           }
         ],
         "overall": {
-          "count": 281,
-          "mae": 5.33,
-          "rmse": 6.54
+          "count": 283,
+          "mae": 5.38,
+          "rmse": 6.63
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-22T21:14:57.671899Z"
+  "updated_at": "2026-12-23T01:57:56.136684Z"
 }
