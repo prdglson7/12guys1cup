@@ -1108,18 +1108,18 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-24T14:36:22.647043Z",
+      "evaluated_at": "2026-12-24T19:47:25.304419Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
-            "mae": 7.42,
+            "mae": 7.43,
             "rmse": 9.02
           },
           "RB": {
             "count": 60,
             "mae": 4.33,
-            "rmse": 5.31
+            "rmse": 5.32
           },
           "WR": {
             "count": 115,
@@ -1128,13 +1128,13 @@
           },
           "TE": {
             "count": 51,
-            "mae": 3.96,
+            "mae": 3.97,
             "rmse": 4.9
           },
           "K": {
             "count": 29,
-            "mae": 8.17,
-            "rmse": 8.28
+            "mae": 8.16,
+            "rmse": 8.27
           }
         },
         "by_source": {
@@ -1156,14 +1156,6 @@
           }
         },
         "top_hits": [
-          {
-            "name": "Xavier Hutchinson",
-            "pos": "WR",
-            "team": "HOU",
-            "proj": 6.4,
-            "actual": 6.4,
-            "error": 0.0
-          },
           {
             "name": "Evan Engram",
             "pos": "TE",
@@ -1187,6 +1179,14 @@
             "proj": 8.3,
             "actual": 8.2,
             "error": -0.1
+          },
+          {
+            "name": "Xavier Hutchinson",
+            "pos": "WR",
+            "team": "HOU",
+            "proj": 6.3,
+            "actual": 6.4,
+            "error": 0.1
           },
           {
             "name": "Cam Ward",
@@ -1250,9 +1250,9 @@
             "name": "Tetairoa McMillan",
             "pos": "WR",
             "team": "CAR",
-            "proj": 15.2,
+            "proj": 15.1,
             "actual": 34.1,
-            "error": 18.9
+            "error": 19.0
           },
           {
             "name": "Mason Rudolph",
@@ -1328,5 +1328,5 @@
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-24T14:36:22.647057Z"
+  "updated_at": "2026-12-24T19:47:25.304434Z"
 }
