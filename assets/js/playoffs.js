@@ -83,6 +83,17 @@ function load() {
 
 const key = (n, pos) => `${String(n || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z\s]/g, '').replace(/\s+/g, ' ').trim().replace(/ (jr|sr|ii|iii|iv|v)$/, '')}|${pos}`;
 
+/* Site projection, same as Start/Sit: Sleeper + Footballers + nflverse already blended (p);
+   otherwise Sleeper 45 / nflverse 20, dropping nflverse when the player's role has changed. */
+function blended(r) {
+  if (!r) return null;
+  if (r.p != null) return r.p;
+  const s = r.s, n = r.n;
+  if (s == null) return n ?? null;
+  if (n == null || (Math.abs(s - n) >= 5 && Math.abs(s - n) >= 0.4 * s)) return s;
+  return (s * 0.45 + n * 0.2) / 0.65;
+}
+
 /* One team's week: score now, where it's heading, who's left, empty spots */
 function outlook(d, rosterId, week) {
   const raw = d.weeks[week]?.find(m => m.roster_id === rosterId);
@@ -102,7 +113,7 @@ function outlook(d, rosterId, week) {
     if (started) heading += pts;
     else {
       left++;
-      heading += d.proj?.weeks?.[week]?.players?.[key(p.full_name || p.name, pos)]?.s ?? (pos === 'DEF' || pos === 'K' ? 7 : 0);
+      heading += blended(d.proj?.weeks?.[week]?.players?.[key(p.full_name || p.name, pos)]) ?? (pos === 'DEF' || pos === 'K' ? 7 : 0);
     }
   });
   stars.sort((a, b) => b.pts - a.pts);
