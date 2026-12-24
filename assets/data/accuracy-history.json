@@ -1108,18 +1108,13 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-24T04:03:52.464224Z",
+      "evaluated_at": "2026-12-24T04:58:34.205794Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
             "mae": 7.51,
             "rmse": 9.12
-          },
-          "RB": {
-            "count": 60,
-            "mae": 4.28,
-            "rmse": 5.28
           },
           "WR": {
             "count": 113,
@@ -1131,6 +1126,11 @@
             "mae": 3.95,
             "rmse": 4.9
           },
+          "RB": {
+            "count": 59,
+            "mae": 4.42,
+            "rmse": 5.29
+          },
           "K": {
             "count": 29,
             "mae": 8.17,
@@ -1139,9 +1139,9 @@
         },
         "by_source": {
           "fp": {
-            "count": 252,
-            "mae": 4.87,
-            "rmse": 6.22
+            "count": 193,
+            "mae": 5.04,
+            "rmse": 6.46
           },
           "espn": null,
           "sleeper": {
@@ -1150,28 +1150,12 @@
             "rmse": 6.45
           },
           "consensus": {
-            "count": 284,
-            "mae": 5.31,
-            "rmse": 6.59
+            "count": 283,
+            "mae": 5.34,
+            "rmse": 6.6
           }
         },
         "top_hits": [
-          {
-            "name": "Jonathon Brooks",
-            "pos": "RB",
-            "team": "CAR",
-            "proj": 4.4,
-            "actual": 4.5,
-            "error": 0.1
-          },
-          {
-            "name": "Zach Charbonnet",
-            "pos": "RB",
-            "team": "SEA",
-            "proj": 7.8,
-            "actual": 7.7,
-            "error": -0.1
-          },
           {
             "name": "Ryan Flournoy",
             "pos": "WR",
@@ -1197,14 +1181,6 @@
             "error": -0.2
           },
           {
-            "name": "Mike Washington Jr.",
-            "pos": "RB",
-            "team": "LV",
-            "proj": 6.6,
-            "actual": 6.4,
-            "error": -0.2
-          },
-          {
             "name": "Deebo Samuel Sr.",
             "pos": "WR",
             "team": "SF",
@@ -1213,12 +1189,28 @@
             "error": 0.2
           },
           {
-            "name": "Dylan Sampson",
-            "pos": "RB",
-            "team": "CLE",
-            "proj": 7.9,
-            "actual": 8.2,
+            "name": "Jaylen Waddle",
+            "pos": "WR",
+            "team": "DEN",
+            "proj": 10.1,
+            "actual": 10.4,
             "error": 0.3
+          },
+          {
+            "name": "Mack Hollins",
+            "pos": "WR",
+            "team": "NE",
+            "proj": 8.5,
+            "actual": 8.2,
+            "error": -0.3
+          },
+          {
+            "name": "Xavier Hutchinson",
+            "pos": "WR",
+            "team": "HOU",
+            "proj": 6.7,
+            "actual": 6.4,
+            "error": -0.3
           },
           {
             "name": "Ty Johnson",
@@ -1229,12 +1221,20 @@
             "error": -0.3
           },
           {
-            "name": "Jaylen Waddle",
+            "name": "Jameson Williams",
             "pos": "WR",
-            "team": "DEN",
-            "proj": 10.1,
-            "actual": 10.4,
-            "error": 0.3
+            "team": "DET",
+            "proj": 14.2,
+            "actual": 13.8,
+            "error": -0.4
+          },
+          {
+            "name": "Tony Pollard",
+            "pos": "RB",
+            "team": "TEN",
+            "proj": 18.2,
+            "actual": 17.8,
+            "error": -0.4
           }
         ],
         "top_misses": [
@@ -1295,20 +1295,20 @@
             "error": 14.2
           },
           {
-            "name": "Audric Estime",
-            "pos": "RB",
-            "team": "NO",
-            "proj": 7.4,
-            "actual": 21.3,
-            "error": 13.9
-          },
-          {
             "name": "Bryce Young",
             "pos": "QB",
             "team": "CAR",
             "proj": 16.7,
             "actual": 30.5,
             "error": 13.8
+          },
+          {
+            "name": "Audric Estime",
+            "pos": "RB",
+            "team": "NO",
+            "proj": 7.8,
+            "actual": 21.3,
+            "error": 13.5
           },
           {
             "name": "Khalil Shakir",
@@ -1320,13 +1320,13 @@
           }
         ],
         "overall": {
-          "count": 284,
-          "mae": 5.31,
-          "rmse": 6.59
+          "count": 283,
+          "mae": 5.34,
+          "rmse": 6.6
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-24T04:03:52.464243Z"
+  "updated_at": "2026-12-24T04:58:34.205813Z"
 }
