@@ -1108,17 +1108,17 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-24T13:17:37.222025Z",
+      "evaluated_at": "2026-12-24T14:36:22.647043Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
-            "mae": 7.43,
-            "rmse": 9.03
+            "mae": 7.42,
+            "rmse": 9.02
           },
           "RB": {
             "count": 60,
-            "mae": 4.32,
+            "mae": 4.33,
             "rmse": 5.31
           },
           "WR": {
@@ -1128,7 +1128,7 @@
           },
           "TE": {
             "count": 51,
-            "mae": 3.97,
+            "mae": 3.96,
             "rmse": 4.9
           },
           "K": {
@@ -1181,14 +1181,6 @@
             "error": 0.1
           },
           {
-            "name": "Zach Charbonnet",
-            "pos": "RB",
-            "team": "SEA",
-            "proj": 7.8,
-            "actual": 7.7,
-            "error": -0.1
-          },
-          {
             "name": "Ryan Flournoy",
             "pos": "WR",
             "team": "DAL",
@@ -1221,20 +1213,28 @@
             "error": 0.2
           },
           {
-            "name": "Mack Hollins",
-            "pos": "WR",
-            "team": "NE",
-            "proj": 8.4,
-            "actual": 8.2,
-            "error": -0.2
-          },
-          {
             "name": "Dylan Sampson",
             "pos": "RB",
             "team": "CLE",
             "proj": 7.9,
             "actual": 8.2,
             "error": 0.3
+          },
+          {
+            "name": "Mack Hollins",
+            "pos": "WR",
+            "team": "NE",
+            "proj": 8.5,
+            "actual": 8.2,
+            "error": -0.3
+          },
+          {
+            "name": "Zach Charbonnet",
+            "pos": "RB",
+            "team": "SEA",
+            "proj": 8.1,
+            "actual": 7.7,
+            "error": -0.4
           }
         ],
         "top_misses": [
@@ -1328,5 +1328,5 @@
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-24T13:17:37.222044Z"
+  "updated_at": "2026-12-24T14:36:22.647057Z"
 }
