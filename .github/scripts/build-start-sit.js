@@ -185,13 +185,28 @@ function buildNflverse(games, season, currentWeek) {
 }
 
 /* ---------- Sleeper weekly projections ---------- */
-async function fetchSleeper(season, week) {
+const LEAGUE_ID = '1389753693590532096';
+const LEAGUE_SCORED = new Set(['QB', 'RB', 'WR', 'TE', 'K']);   // DEF keeps Sleeper's own points (points-allowed brackets)
+
+/* Score projected stats with the league's own settings, the same way the Sleeper app does. */
+function leaguePoints(stats, scoring) {
+  let pts = 0, used = 0;
+  for (const [k, w] of Object.entries(scoring)) {
+    const v = num(stats[k]);
+    if (v == null || !w) continue;
+    pts += v * w; used++;
+  }
+  return used ? pts : null;
+}
+
+async function fetchSleeper(season, week, scoring) {
   const q = POSITIONS.map(p => `position%5B%5D=${p}`).join('&');
   const data = await get(`https://api.sleeper.com/projections/nfl/${season}/${week}?season_type=regular&${q}`);
   const out = {};
   for (const e of Array.isArray(data) ? data : []) {
     const p = e.player || {};
-    const pts = num(e.stats?.pts_ppr) ?? num(e.stats?.pts_std);
+    const ppr = num(e.stats?.pts_ppr) ?? num(e.stats?.pts_std);
+    const pts = scoring && LEAGUE_SCORED.has(p.position) ? (leaguePoints(e.stats || {}, scoring) ?? ppr) : ppr;
     const name = p.full_name || `${p.first_name || ''} ${p.last_name || ''}`.trim();
     if (!name || !POSITIONS.includes(p.position) || pts == null || pts <= 0) continue;
     const key = playerKey(name, p.position);
@@ -224,13 +239,20 @@ async function main() {
   week = week || prev?.week || consensus?.week;
   if (!week) throw new Error('Could not work out the current week — nothing written.');
 
+  let scoring = null;
+  try {
+    const lg = await get(`https://api.sleeper.app/v1/league/${LEAGUE_ID}`);
+    if (lg?.scoring_settings && Object.keys(lg.scoring_settings).length > 10) scoring = lg.scoring_settings;
+    console.log(`[scoring] ${scoring ? 'league settings: pass_int ' + scoring.pass_int + ', rec ' + scoring.rec + ', pass_td ' + scoring.pass_td : 'not found, using Sleeper PPR'}`);
+  } catch (e) { console.log(`[scoring] league settings unavailable, using Sleeper PPR: ${e.message}`); }
+
   const nfl = buildNflverse(games, season, week);
   const ffb = await loadFootballers();
   const weeks = {};
   for (let w = week; w <= Math.max(LAST_FANTASY_WEEK, week); w++) {
     let sleeper = null;
     let sleeperAt = new Date().toISOString();
-    try { sleeper = await fetchSleeper(season, w); }
+    try { sleeper = await fetchSleeper(season, w, scoring); }
     catch (e) {
       console.log(`[Sleeper W${w}] ${e.message} — keeping last good numbers`);
       const old = prev?.season === season ? prev.weeks?.[w] : null;
