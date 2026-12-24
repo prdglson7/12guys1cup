@@ -212,6 +212,10 @@ async function fetchSleeper(season, week, scoring) {
     const key = playerKey(name, p.position);
     if (!out[key] || pts > out[key]) out[key] = Math.round(pts * 100) / 100;
   }
+  if (scoring) {
+    const show = ['anthony richardson|QB', 'spencer rattler|QB', 'cj stroud|QB', 'malik willis|QB'].filter(k => out[k] != null);
+    if (show.length) console.log(`[scoring W${week}] ${show.map(k => `${k.split('|')[0]} ${out[k]}`).join(', ')}`);
+  }
   const n = Object.keys(out).length;
   if (n < MIN_SLEEPER_PLAYERS) throw new Error(`only ${n} players returned`);
   return out;
