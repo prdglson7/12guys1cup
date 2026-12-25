@@ -1108,28 +1108,28 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-24T23:55:23.143260Z",
+      "evaluated_at": "2026-12-25T04:45:22.203720Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
-            "mae": 7.44,
+            "mae": 7.46,
             "rmse": 9.04
           },
           "RB": {
             "count": 60,
-            "mae": 4.46,
-            "rmse": 5.41
+            "mae": 4.48,
+            "rmse": 5.43
           },
           "WR": {
-            "count": 115,
-            "mae": 5.1,
-            "rmse": 6.56
+            "count": 116,
+            "mae": 5.12,
+            "rmse": 6.58
           },
           "TE": {
             "count": 51,
-            "mae": 3.95,
-            "rmse": 4.88
+            "mae": 3.94,
+            "rmse": 4.87
           },
           "K": {
             "count": 29,
@@ -1139,20 +1139,20 @@
         },
         "by_source": {
           "fp": {
-            "count": 253,
-            "mae": 4.88,
-            "rmse": 6.22
+            "count": 254,
+            "mae": 4.87,
+            "rmse": 6.2
           },
           "espn": null,
           "sleeper": {
             "count": 277,
-            "mae": 5.26,
-            "rmse": 6.43
+            "mae": 5.24,
+            "rmse": 6.42
           },
           "consensus": {
-            "count": 286,
-            "mae": 5.32,
-            "rmse": 6.59
+            "count": 287,
+            "mae": 5.34,
+            "rmse": 6.61
           }
         },
         "top_hits": [
@@ -1173,22 +1173,6 @@
             "error": 0.1
           },
           {
-            "name": "Ryan Flournoy",
-            "pos": "WR",
-            "team": "DAL",
-            "proj": 8.3,
-            "actual": 8.2,
-            "error": -0.1
-          },
-          {
-            "name": "Xavier Hutchinson",
-            "pos": "WR",
-            "team": "HOU",
-            "proj": 6.5,
-            "actual": 6.4,
-            "error": -0.1
-          },
-          {
             "name": "Cam Ward",
             "pos": "QB",
             "team": "TEN",
@@ -1197,12 +1181,28 @@
             "error": -0.2
           },
           {
-            "name": "Mike Washington Jr.",
-            "pos": "RB",
-            "team": "LV",
+            "name": "Ryan Flournoy",
+            "pos": "WR",
+            "team": "DAL",
+            "proj": 8.4,
+            "actual": 8.2,
+            "error": -0.2
+          },
+          {
+            "name": "Xavier Hutchinson",
+            "pos": "WR",
+            "team": "HOU",
             "proj": 6.6,
             "actual": 6.4,
             "error": -0.2
+          },
+          {
+            "name": "Mike Washington Jr.",
+            "pos": "RB",
+            "team": "LV",
+            "proj": 6.7,
+            "actual": 6.4,
+            "error": -0.3
           },
           {
             "name": "Dylan Sampson",
@@ -1282,9 +1282,9 @@
             "name": "John Metchie III",
             "pos": "WR",
             "team": "CAR",
-            "proj": 2.7,
+            "proj": 2.8,
             "actual": 17.3,
-            "error": 14.6
+            "error": 14.5
           },
           {
             "name": "Audric Estime",
@@ -1320,13 +1320,13 @@
           }
         ],
         "overall": {
-          "count": 286,
-          "mae": 5.32,
-          "rmse": 6.59
+          "count": 287,
+          "mae": 5.34,
+          "rmse": 6.61
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-24T23:55:23.143278Z"
+  "updated_at": "2026-12-25T04:45:22.203741Z"
 }
