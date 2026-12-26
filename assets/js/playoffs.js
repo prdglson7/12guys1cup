@@ -94,12 +94,14 @@ function blended(r) {
   return (s * 0.45 + n * 0.2) / 0.65;
 }
 
+const GAME_MS = 190 * 60 * 1000;
+
 /* One team's week: score now, where it's heading, who's left, empty spots */
 function outlook(d, rosterId, week) {
   const raw = d.weeks[week]?.find(m => m.roster_id === rosterId);
   const team = d.teams.get(rosterId);
   if (!raw?.starters?.length) return { points: raw?.points || 0, heading: team.ppg, left: 9, empty: 0, stars: [] };
-  let heading = 0, left = 0, empty = 0;
+  let heading = 0, left = 0, empty = 0, playing = 0, live = 0;
   const stars = [];
   raw.starters.forEach((id, i) => {
     const pts = raw.starters_points?.[i] || 0;
@@ -107,17 +109,18 @@ function outlook(d, rosterId, week) {
     const p = d.players[id] || {};
     const nfl = p.team || id;
     const game = d.live?.week === week ? d.live.teams?.[{ LA: 'LAR', JAC: 'JAX' }[nfl] || nfl]?.[week] : null;
-    const started = pts !== 0 || (game?.kickoff && Date.parse(game.kickoff) < Date.now());
     const pos = p.pos || p.position;
+    const proj = blended(d.proj?.weeks?.[week]?.players?.[key(p.full_name || p.name, pos)]) ?? (pos === 'DEF' || pos === 'K' ? 7 : 0);
+    // Share of his game still to play, from the kickoff time (a game runs about 3h10m).
+    // No kickoff found but points on the board = treat as finished.
+    const kick = game?.kickoff ? Date.parse(game.kickoff) : null;
+    const rest = kick != null ? Math.min(1, Math.max(0, 1 - (Date.now() - kick) / GAME_MS)) : (pts !== 0 ? 0 : 1);
     if (pts > 0) stars.push({ name: p.full_name || p.name || id, pts });
-    if (started) heading += pts;
-    else {
-      left++;
-      heading += blended(d.proj?.weeks?.[week]?.players?.[key(p.full_name || p.name, pos)]) ?? (pos === 'DEF' || pos === 'K' ? 7 : 0);
-    }
+    if (rest >= 1) { left++; heading += proj; }
+    else { heading += pts + proj * rest; playing += rest; if (rest > 0) live++; }
   });
   stars.sort((a, b) => b.pts - a.pts);
-  return { points: raw.points || 0, heading, left, empty, stars };
+  return { points: raw.points || 0, heading, left, empty, playing, live, stars };
 }
 
 const weekOf = (d, g) => d.first + g.r - 1;
@@ -125,7 +128,7 @@ const cdf = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)); const q = 0.39
 
 function chance(d, a, b, week) {
   const A = outlook(d, a, week), B = outlook(d, b, week);
-  const share = (A.left + A.empty + B.left + B.empty) / 18;
+  const share = (A.left + A.empty + (A.playing || 0) + B.left + B.empty + (B.playing || 0)) / 18;
   const sd = Math.max(1, SD * Math.SQRT2 * Math.sqrt(share));
   return { A, B, p: cdf((A.heading - B.heading) / sd) };
 }
@@ -214,7 +217,7 @@ function scoreboard(d) {
     const a = d.teams.get(g.t1), b = d.teams.get(g.t2), pa = Math.round(Math.max(.01, Math.min(.99, g.w ? (g.w === g.t1 ? 1 : 0) : p)) * 100);
     const col = (t, o) => `<div class="po-col">${crest(t, 'big')}<h3>${esc(t.team_name)}</h3>
       <div class="po-big">${fmt1(o.points)}</div>
-      <p>On pace for <b>${o.heading.toFixed(0)}</b>${o.empty ? ' with a full lineup' : ''}<br>${o.left + o.empty} of 9 still to play</p>
+      <p>On pace for <b>${o.heading.toFixed(0)}</b>${o.empty ? ' with a full lineup' : ''}<br>${o.left + o.empty} of 9 still to play${o.live ? ` · ${o.live} playing now` : ''}</p>
       ${o.stars[0] ? `<p class="po-star">${esc(o.stars[0].name)} ${fmt1(o.stars[0].pts)}</p>` : ''}
       ${o.empty ? `<p class="po-warn">${o.empty} empty lineup spot${o.empty > 1 ? 's' : ''}!</p>` : ''}</div>`;
     return `<article class="po-card">
