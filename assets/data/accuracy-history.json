@@ -1108,62 +1108,59 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-25T23:42:31.691042Z",
+      "evaluated_at": "2026-12-26T04:42:27.906825Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
             "mae": 7.44,
-            "rmse": 9.04
+            "rmse": 9.03
           },
           "RB": {
             "count": 59,
             "mae": 4.65,
             "rmse": 5.76
           },
-          "WR": {
-            "count": 114,
-            "mae": 5.15,
-            "rmse": 6.62
-          },
           "TE": {
             "count": 52,
             "mae": 3.94,
             "rmse": 4.85
           },
+          "WR": {
+            "count": 109,
+            "mae": 5.5,
+            "rmse": 6.93
+          },
           "K": {
             "count": 29,
             "mae": 8.16,
             "rmse": 8.26
+          },
+          "DB": {
+            "count": 1,
+            "mae": 1.98,
+            "rmse": 1.98
           }
         },
         "by_source": {
           "fp": {
-            "count": 250,
-            "mae": 4.81,
-            "rmse": 6.14
+            "count": 137,
+            "mae": 4.72,
+            "rmse": 6.0
           },
           "espn": null,
           "sleeper": {
-            "count": 272,
-            "mae": 5.18,
-            "rmse": 6.34
+            "count": 267,
+            "mae": 5.28,
+            "rmse": 6.42
           },
           "consensus": {
-            "count": 285,
-            "mae": 5.38,
-            "rmse": 6.67
+            "count": 281,
+            "mae": 5.51,
+            "rmse": 6.78
           }
         },
         "top_hits": [
-          {
-            "name": "George Kittle",
-            "pos": "TE",
-            "team": "SF",
-            "proj": 13.8,
-            "actual": 13.8,
-            "error": 0.0
-          },
           {
             "name": "Evan Engram",
             "pos": "TE",
@@ -1181,28 +1178,36 @@
             "error": 0.1
           },
           {
+            "name": "George Kittle",
+            "pos": "TE",
+            "team": "SF",
+            "proj": 13.7,
+            "actual": 13.8,
+            "error": 0.1
+          },
+          {
             "name": "Mack Hollins",
             "pos": "WR",
             "team": "NE",
-            "proj": 8.4,
+            "proj": 8.1,
             "actual": 8.2,
-            "error": -0.2
+            "error": 0.1
           },
           {
             "name": "Ryan Flournoy",
             "pos": "WR",
             "team": "DAL",
-            "proj": 8.4,
+            "proj": 8.3,
             "actual": 8.2,
-            "error": -0.2
+            "error": -0.1
           },
           {
-            "name": "Xavier Hutchinson",
+            "name": "Kyle Williams",
             "pos": "WR",
-            "team": "HOU",
-            "proj": 6.6,
-            "actual": 6.4,
-            "error": -0.2
+            "team": "NE",
+            "proj": 3.1,
+            "actual": 3.3,
+            "error": 0.2
           },
           {
             "name": "Cam Ward",
@@ -1229,12 +1234,12 @@
             "error": 0.3
           },
           {
-            "name": "Jaylen Waddle",
-            "pos": "WR",
-            "team": "DEN",
-            "proj": 10.1,
-            "actual": 10.4,
-            "error": 0.3
+            "name": "J.K. Dobbins",
+            "pos": "RB",
+            "team": "JAC",
+            "proj": 6.2,
+            "actual": 6.6,
+            "error": 0.4
           }
         ],
         "top_misses": [
@@ -1242,25 +1247,17 @@
             "name": "Andy Dalton",
             "pos": "QB",
             "team": "ATL",
-            "proj": 0.5,
+            "proj": 0.7,
             "actual": 24.3,
-            "error": 23.7
+            "error": 23.6
           },
           {
             "name": "Tetairoa McMillan",
             "pos": "WR",
             "team": "CAR",
-            "proj": 15.2,
+            "proj": 15.1,
             "actual": 34.1,
-            "error": 18.9
-          },
-          {
-            "name": "CeeDee Lamb",
-            "pos": "WR",
-            "team": "DAL",
-            "proj": 20.4,
-            "actual": 4.1,
-            "error": -16.3
+            "error": 19.0
           },
           {
             "name": "Mason Rudolph",
@@ -1271,12 +1268,12 @@
             "error": 16.3
           },
           {
-            "name": "DJ Moore",
+            "name": "CeeDee Lamb",
             "pos": "WR",
-            "team": "BUF",
-            "proj": 13.6,
-            "actual": 29.3,
-            "error": 15.7
+            "team": "DAL",
+            "proj": 20.2,
+            "actual": 4.1,
+            "error": -16.1
           },
           {
             "name": "Mike Evans",
@@ -1290,9 +1287,17 @@
             "name": "John Metchie III",
             "pos": "WR",
             "team": "CAR",
-            "proj": 3.2,
+            "proj": 2.0,
             "actual": 17.3,
-            "error": 14.1
+            "error": 15.2
+          },
+          {
+            "name": "DJ Moore",
+            "pos": "WR",
+            "team": "BUF",
+            "proj": 14.1,
+            "actual": 29.3,
+            "error": 15.2
           },
           {
             "name": "Audric Estime",
@@ -1311,22 +1316,22 @@
             "error": 13.8
           },
           {
-            "name": "Caleb Williams",
-            "pos": "QB",
-            "team": "CHI",
-            "proj": 18.9,
-            "actual": 32.5,
-            "error": 13.6
+            "name": "Khalil Shakir",
+            "pos": "WR",
+            "team": "BUF",
+            "proj": 11.2,
+            "actual": 25.0,
+            "error": 13.8
           }
         ],
         "overall": {
-          "count": 285,
-          "mae": 5.38,
-          "rmse": 6.67
+          "count": 281,
+          "mae": 5.51,
+          "rmse": 6.78
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-25T23:42:31.691063Z"
+  "updated_at": "2026-12-26T04:42:27.906838Z"
 }
