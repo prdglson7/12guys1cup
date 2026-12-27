@@ -1,59 +1,241 @@
 {
-  "fetched_at": "2026-12-27T05:06:11.090Z",
+  "fetched_at": "2026-12-27T12:54:43.853Z",
   "season": 2026,
   "week": 16,
   "game_count": 16,
   "teams": {
-    "IND": {
+    "ATL": {
       "16": {
-        "opp": "CIN",
+        "opp": "TB",
         "home": true,
-        "spread": null,
-        "total": null,
+        "spread": -3.5,
+        "total": 40.5,
         "roof": "closed",
         "temp": null,
         "wind": null,
         "precip": null,
-        "kickoff": "2026-12-26T21:30Z"
+        "kickoff": "2026-12-27T18:00Z"
       }
     },
-    "CIN": {
+    "TB": {
       "16": {
-        "opp": "IND",
+        "opp": "ATL",
         "home": false,
-        "spread": null,
-        "total": null,
+        "spread": 3.5,
+        "total": 40.5,
         "roof": "closed",
         "temp": null,
         "wind": null,
         "precip": null,
-        "kickoff": "2026-12-26T21:30Z"
+        "kickoff": "2026-12-27T18:00Z"
       }
     },
-    "MIN": {
+    "MIA": {
       "16": {
-        "opp": "WAS",
+        "opp": "LAC",
         "home": true,
-        "spread": null,
-        "total": null,
-        "roof": "dome",
-        "temp": null,
-        "wind": null,
+        "spread": -4.5,
+        "total": 42.5,
+        "roof": "outdoors",
+        "temp": 77,
+        "wind": 3,
         "precip": null,
-        "kickoff": "2026-12-27T01:00Z"
+        "kickoff": "2026-12-27T18:00Z"
       }
     },
-    "WAS": {
+    "LAC": {
       "16": {
-        "opp": "MIN",
+        "opp": "MIA",
         "home": false,
-        "spread": null,
-        "total": null,
+        "spread": 4.5,
+        "total": 42.5,
+        "roof": "outdoors",
+        "temp": 77,
+        "wind": 3,
+        "precip": null,
+        "kickoff": "2026-12-27T18:00Z"
+      }
+    },
+    "NO": {
+      "16": {
+        "opp": "ARI",
+        "home": true,
+        "spread": 7,
+        "total": 44.5,
         "roof": "dome",
         "temp": null,
         "wind": null,
         "precip": null,
-        "kickoff": "2026-12-27T01:00Z"
+        "kickoff": "2026-12-27T18:00Z"
+      }
+    },
+    "ARI": {
+      "16": {
+        "opp": "NO",
+        "home": false,
+        "spread": -7,
+        "total": 44.5,
+        "roof": "dome",
+        "temp": null,
+        "wind": null,
+        "precip": null,
+        "kickoff": "2026-12-27T18:00Z"
+      }
+    },
+    "NYJ": {
+      "16": {
+        "opp": "NE",
+        "home": true,
+        "spread": 2.5,
+        "total": 40.5,
+        "roof": "outdoors",
+        "temp": 42,
+        "wind": 4,
+        "precip": null,
+        "kickoff": "2026-12-27T18:00Z"
+      }
+    },
+    "NE": {
+      "16": {
+        "opp": "NYJ",
+        "home": false,
+        "spread": -2.5,
+        "total": 40.5,
+        "roof": "outdoors",
+        "temp": 42,
+        "wind": 4,
+        "precip": null,
+        "kickoff": "2026-12-27T18:00Z"
+      }
+    },
+    "PIT": {
+      "16": {
+        "opp": "CAR",
+        "home": true,
+        "spread": -2.5,
+        "total": 42.5,
+        "roof": "outdoors",
+        "temp": 41,
+        "wind": 2,
+        "precip": null,
+        "kickoff": "2026-12-27T18:00Z"
+      }
+    },
+    "CAR": {
+      "16": {
+        "opp": "PIT",
+        "home": false,
+        "spread": 2.5,
+        "total": 42.5,
+        "roof": "outdoors",
+        "temp": 41,
+        "wind": 2,
+        "precip": null,
+        "kickoff": "2026-12-27T18:00Z"
+      }
+    },
+    "BAL": {
+      "16": {
+        "opp": "CLE",
+        "home": true,
+        "spread": 3,
+        "total": 41.5,
+        "roof": "outdoors",
+        "temp": 42,
+        "wind": 3,
+        "precip": null,
+        "kickoff": "2026-12-27T18:00Z"
+      }
+    },
+    "CLE": {
+      "16": {
+        "opp": "BAL",
+        "home": false,
+        "spread": -3,
+        "total": 41.5,
+        "roof": "outdoors",
+        "temp": 42,
+        "wind": 3,
+        "precip": null,
+        "kickoff": "2026-12-27T18:00Z"
+      }
+    },
+    "LV": {
+      "16": {
+        "opp": "TEN",
+        "home": true,
+        "spread": 3,
+        "total": 51.5,
+        "roof": "dome",
+        "temp": null,
+        "wind": null,
+        "precip": null,
+        "kickoff": "2026-12-27T21:05Z"
+      }
+    },
+    "TEN": {
+      "16": {
+        "opp": "LV",
+        "home": false,
+        "spread": -3,
+        "total": 51.5,
+        "roof": "dome",
+        "temp": null,
+        "wind": null,
+        "precip": null,
+        "kickoff": "2026-12-27T21:05Z"
+      }
+    },
+    "KC": {
+      "16": {
+        "opp": "SF",
+        "home": true,
+        "spread": -3,
+        "total": 46.5,
+        "roof": "outdoors",
+        "temp": 36,
+        "wind": 6,
+        "precip": null,
+        "kickoff": "2026-12-27T21:25Z"
+      }
+    },
+    "SF": {
+      "16": {
+        "opp": "KC",
+        "home": false,
+        "spread": 3,
+        "total": 46.5,
+        "roof": "outdoors",
+        "temp": 36,
+        "wind": 6,
+        "precip": null,
+        "kickoff": "2026-12-27T21:25Z"
+      }
+    },
+    "DAL": {
+      "16": {
+        "opp": "JAX",
+        "home": true,
+        "spread": -3,
+        "total": 54.5,
+        "roof": "closed",
+        "temp": null,
+        "wind": null,
+        "precip": null,
+        "kickoff": "2026-12-28T01:20Z"
+      }
+    },
+    "JAX": {
+      "16": {
+        "opp": "DAL",
+        "home": false,
+        "spread": 3,
+        "total": 54.5,
+        "roof": "closed",
+        "temp": null,
+        "wind": null,
+        "precip": null,
+        "kickoff": "2026-12-28T01:20Z"
       }
     },
     "PHI": {
@@ -160,238 +342,56 @@
         "kickoff": "2026-12-26T01:15Z"
       }
     },
-    "ATL": {
+    "IND": {
       "16": {
-        "opp": "TB",
+        "opp": "CIN",
         "home": true,
-        "spread": -3.5,
-        "total": 40.5,
+        "spread": null,
+        "total": null,
         "roof": "closed",
         "temp": null,
         "wind": null,
         "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
+        "kickoff": "2026-12-26T21:30Z"
       }
     },
-    "TB": {
+    "CIN": {
       "16": {
-        "opp": "ATL",
+        "opp": "IND",
         "home": false,
-        "spread": 3.5,
-        "total": 40.5,
+        "spread": null,
+        "total": null,
         "roof": "closed",
         "temp": null,
         "wind": null,
         "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
+        "kickoff": "2026-12-26T21:30Z"
       }
     },
-    "MIA": {
+    "MIN": {
       "16": {
-        "opp": "LAC",
+        "opp": "WAS",
         "home": true,
-        "spread": -4.5,
-        "total": 42.5,
-        "roof": "outdoors",
-        "temp": 77,
-        "wind": 6,
-        "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
-      }
-    },
-    "LAC": {
-      "16": {
-        "opp": "MIA",
-        "home": false,
-        "spread": 4.5,
-        "total": 42.5,
-        "roof": "outdoors",
-        "temp": 77,
-        "wind": 6,
-        "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
-      }
-    },
-    "NO": {
-      "16": {
-        "opp": "ARI",
-        "home": true,
-        "spread": 7,
-        "total": 44.5,
+        "spread": null,
+        "total": null,
         "roof": "dome",
         "temp": null,
         "wind": null,
         "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
+        "kickoff": "2026-12-27T01:00Z"
       }
     },
-    "ARI": {
+    "WAS": {
       "16": {
-        "opp": "NO",
+        "opp": "MIN",
         "home": false,
-        "spread": -7,
-        "total": 44.5,
+        "spread": null,
+        "total": null,
         "roof": "dome",
         "temp": null,
         "wind": null,
         "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
-      }
-    },
-    "NYJ": {
-      "16": {
-        "opp": "NE",
-        "home": true,
-        "spread": 2.5,
-        "total": 40.5,
-        "roof": "outdoors",
-        "temp": 43,
-        "wind": 3,
-        "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
-      }
-    },
-    "NE": {
-      "16": {
-        "opp": "NYJ",
-        "home": false,
-        "spread": -2.5,
-        "total": 40.5,
-        "roof": "outdoors",
-        "temp": 43,
-        "wind": 3,
-        "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
-      }
-    },
-    "PIT": {
-      "16": {
-        "opp": "CAR",
-        "home": true,
-        "spread": -3,
-        "total": 42.5,
-        "roof": "outdoors",
-        "temp": 41,
-        "wind": 4,
-        "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
-      }
-    },
-    "CAR": {
-      "16": {
-        "opp": "PIT",
-        "home": false,
-        "spread": 3,
-        "total": 42.5,
-        "roof": "outdoors",
-        "temp": 41,
-        "wind": 4,
-        "precip": null,
-        "kickoff": "2026-12-27T18:00Z"
-      }
-    },
-    "BAL": {
-      "16": {
-        "opp": "CLE",
-        "home": true,
-        "spread": 3,
-        "total": 41.5,
-        "roof": "outdoors",
-        "temp": 42,
-        "wind": 5,
-        "precip": 0.055,
-        "kickoff": "2026-12-27T18:00Z"
-      }
-    },
-    "CLE": {
-      "16": {
-        "opp": "BAL",
-        "home": false,
-        "spread": -3,
-        "total": 41.5,
-        "roof": "outdoors",
-        "temp": 42,
-        "wind": 5,
-        "precip": 0.055,
-        "kickoff": "2026-12-27T18:00Z"
-      }
-    },
-    "LV": {
-      "16": {
-        "opp": "TEN",
-        "home": true,
-        "spread": 3,
-        "total": 51.5,
-        "roof": "dome",
-        "temp": null,
-        "wind": null,
-        "precip": null,
-        "kickoff": "2026-12-27T21:05Z"
-      }
-    },
-    "TEN": {
-      "16": {
-        "opp": "LV",
-        "home": false,
-        "spread": -3,
-        "total": 51.5,
-        "roof": "dome",
-        "temp": null,
-        "wind": null,
-        "precip": null,
-        "kickoff": "2026-12-27T21:05Z"
-      }
-    },
-    "KC": {
-      "16": {
-        "opp": "SF",
-        "home": true,
-        "spread": -2.5,
-        "total": 46.5,
-        "roof": "outdoors",
-        "temp": 38,
-        "wind": 5,
-        "precip": null,
-        "kickoff": "2026-12-27T21:25Z"
-      }
-    },
-    "SF": {
-      "16": {
-        "opp": "KC",
-        "home": false,
-        "spread": 2.5,
-        "total": 46.5,
-        "roof": "outdoors",
-        "temp": 38,
-        "wind": 5,
-        "precip": null,
-        "kickoff": "2026-12-27T21:25Z"
-      }
-    },
-    "DAL": {
-      "16": {
-        "opp": "JAX",
-        "home": true,
-        "spread": -3.5,
-        "total": 54.5,
-        "roof": "closed",
-        "temp": null,
-        "wind": null,
-        "precip": null,
-        "kickoff": "2026-12-28T01:20Z"
-      }
-    },
-    "JAX": {
-      "16": {
-        "opp": "DAL",
-        "home": false,
-        "spread": 3.5,
-        "total": 54.5,
-        "roof": "closed",
-        "temp": null,
-        "wind": null,
-        "precip": null,
-        "kickoff": "2026-12-28T01:20Z"
+        "kickoff": "2026-12-27T01:00Z"
       }
     },
     "DET": {
