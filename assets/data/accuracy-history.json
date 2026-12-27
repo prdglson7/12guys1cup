@@ -1108,7 +1108,7 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-27T04:28:52.194025Z",
+      "evaluated_at": "2026-12-27T12:43:07.964606Z",
       "accuracy": {
         "by_position": {
           "QB": {
@@ -1116,43 +1116,43 @@
             "mae": 7.44,
             "rmse": 9.03
           },
-          "RB": {
-            "count": 60,
-            "mae": 4.86,
-            "rmse": 6.02
-          },
           "WR": {
             "count": 115,
-            "mae": 5.16,
-            "rmse": 6.59
+            "mae": 5.17,
+            "rmse": 6.6
           },
           "TE": {
             "count": 53,
-            "mae": 4.07,
-            "rmse": 4.99
+            "mae": 4.06,
+            "rmse": 4.97
+          },
+          "RB": {
+            "count": 60,
+            "mae": 4.9,
+            "rmse": 6.02
           },
           "K": {
             "count": 29,
             "mae": 8.15,
-            "rmse": 8.25
+            "rmse": 8.26
           }
         },
         "by_source": {
           "fp": {
-            "count": 245,
-            "mae": 4.82,
-            "rmse": 6.13
+            "count": 189,
+            "mae": 4.95,
+            "rmse": 6.32
           },
           "espn": null,
           "sleeper": {
-            "count": 271,
+            "count": 272,
             "mae": 5.23,
             "rmse": 6.38
           },
           "consensus": {
             "count": 288,
-            "mae": 5.44,
-            "rmse": 6.71
+            "mae": 5.45,
+            "rmse": 6.72
           }
         },
         "top_hits": [
@@ -1173,14 +1173,6 @@
             "error": 0.0
           },
           {
-            "name": "Jonathon Brooks",
-            "pos": "RB",
-            "team": "CAR",
-            "proj": 4.4,
-            "actual": 4.5,
-            "error": 0.1
-          },
-          {
             "name": "Ryan Flournoy",
             "pos": "WR",
             "team": "DAL",
@@ -1197,28 +1189,12 @@
             "error": -0.2
           },
           {
-            "name": "Mike Washington Jr.",
-            "pos": "RB",
-            "team": "LV",
-            "proj": 6.6,
-            "actual": 6.4,
-            "error": -0.2
-          },
-          {
             "name": "Xavier Hutchinson",
             "pos": "WR",
             "team": "HOU",
             "proj": 6.6,
             "actual": 6.4,
             "error": -0.2
-          },
-          {
-            "name": "Dylan Sampson",
-            "pos": "RB",
-            "team": "CLE",
-            "proj": 7.9,
-            "actual": 8.2,
-            "error": 0.3
           },
           {
             "name": "Jameson Williams",
@@ -1235,6 +1211,30 @@
             "proj": 10.1,
             "actual": 10.4,
             "error": 0.3
+          },
+          {
+            "name": "Mack Hollins",
+            "pos": "WR",
+            "team": "NE",
+            "proj": 8.5,
+            "actual": 8.2,
+            "error": -0.3
+          },
+          {
+            "name": "Chris Blair",
+            "pos": "WR",
+            "team": "ATL",
+            "proj": 5.6,
+            "actual": 5.3,
+            "error": -0.3
+          },
+          {
+            "name": "Ty Johnson",
+            "pos": "RB",
+            "team": "BUF",
+            "proj": 4.7,
+            "actual": 4.4,
+            "error": -0.3
           }
         ],
         "top_misses": [
@@ -1295,14 +1295,6 @@
             "error": 14.2
           },
           {
-            "name": "Audric Estime",
-            "pos": "RB",
-            "team": "NO",
-            "proj": 7.4,
-            "actual": 21.3,
-            "error": 13.9
-          },
-          {
             "name": "Bryce Young",
             "pos": "QB",
             "team": "CAR",
@@ -1317,16 +1309,24 @@
             "proj": 18.9,
             "actual": 32.5,
             "error": 13.6
+          },
+          {
+            "name": "Audric Estime",
+            "pos": "RB",
+            "team": "NO",
+            "proj": 7.8,
+            "actual": 21.3,
+            "error": 13.5
           }
         ],
         "overall": {
           "count": 288,
-          "mae": 5.44,
-          "rmse": 6.71
+          "mae": 5.45,
+          "rmse": 6.72
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-27T04:28:52.194038Z"
+  "updated_at": "2026-12-27T12:43:07.964622Z"
 }
