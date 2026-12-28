@@ -1108,7 +1108,7 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-27T23:31:01.466654Z",
+      "evaluated_at": "2026-12-28T04:54:10.313732Z",
       "accuracy": {
         "by_position": {
           "QB": {
@@ -1116,20 +1116,20 @@
             "mae": 7.73,
             "rmse": 9.28
           },
+          "RB": {
+            "count": 60,
+            "mae": 4.95,
+            "rmse": 6.06
+          },
           "WR": {
-            "count": 115,
-            "mae": 5.2,
-            "rmse": 6.62
+            "count": 114,
+            "mae": 5.24,
+            "rmse": 6.66
           },
           "TE": {
             "count": 52,
             "mae": 4.08,
             "rmse": 4.99
-          },
-          "RB": {
-            "count": 60,
-            "mae": 4.88,
-            "rmse": 6.0
           },
           "K": {
             "count": 29,
@@ -1139,23 +1139,31 @@
         },
         "by_source": {
           "fp": {
-            "count": 188,
-            "mae": 4.99,
-            "rmse": 6.36
+            "count": 243,
+            "mae": 4.86,
+            "rmse": 6.18
           },
           "espn": null,
           "sleeper": {
-            "count": 271,
-            "mae": 5.23,
-            "rmse": 6.38
+            "count": 269,
+            "mae": 5.25,
+            "rmse": 6.41
           },
           "consensus": {
-            "count": 287,
-            "mae": 5.5,
-            "rmse": 6.77
+            "count": 286,
+            "mae": 5.54,
+            "rmse": 6.8
           }
         },
         "top_hits": [
+          {
+            "name": "Jonathon Brooks",
+            "pos": "RB",
+            "team": "CAR",
+            "proj": 4.5,
+            "actual": 4.5,
+            "error": 0.0
+          },
           {
             "name": "Evan Engram",
             "pos": "TE",
@@ -1205,20 +1213,12 @@
             "error": -0.3
           },
           {
-            "name": "Jonathon Brooks",
+            "name": "J.K. Dobbins",
             "pos": "RB",
-            "team": "CAR",
-            "proj": 4.2,
-            "actual": 4.5,
-            "error": 0.3
-          },
-          {
-            "name": "Ty Johnson",
-            "pos": "RB",
-            "team": "BUF",
-            "proj": 4.7,
-            "actual": 4.4,
-            "error": -0.3
+            "team": "JAC",
+            "proj": 6.2,
+            "actual": 6.6,
+            "error": 0.4
           },
           {
             "name": "Jameson Williams",
@@ -1295,6 +1295,14 @@
             "error": 14.3
           },
           {
+            "name": "Audric Estime",
+            "pos": "RB",
+            "team": "NO",
+            "proj": 7.3,
+            "actual": 21.3,
+            "error": 14.0
+          },
+          {
             "name": "Caleb Williams",
             "pos": "QB",
             "team": "CHI",
@@ -1309,24 +1317,16 @@
             "proj": 16.9,
             "actual": 30.5,
             "error": 13.6
-          },
-          {
-            "name": "Audric Estime",
-            "pos": "RB",
-            "team": "NO",
-            "proj": 7.8,
-            "actual": 21.3,
-            "error": 13.5
           }
         ],
         "overall": {
-          "count": 287,
-          "mae": 5.5,
-          "rmse": 6.77
+          "count": 286,
+          "mae": 5.54,
+          "rmse": 6.8
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-27T23:31:01.466673Z"
+  "updated_at": "2026-12-28T04:54:10.313753Z"
 }
