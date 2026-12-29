@@ -1329,23 +1329,23 @@
     "2026_W16": {
       "season": 2026,
       "week": 16,
-      "evaluated_at": "2026-12-29T21:45:12.075505Z",
+      "evaluated_at": "2026-12-29T22:01:12.202060Z",
       "accuracy": {
         "by_position": {
           "QB": {
-            "count": 33,
-            "mae": 6.03,
-            "rmse": 7.4
+            "count": 32,
+            "mae": 6.24,
+            "rmse": 7.72
           },
           "RB": {
             "count": 60,
-            "mae": 4.93,
-            "rmse": 6.5
+            "mae": 4.9,
+            "rmse": 6.48
           },
           "WR": {
             "count": 100,
-            "mae": 5.1,
-            "rmse": 6.43
+            "mae": 5.12,
+            "rmse": 6.42
           },
           "TE": {
             "count": 45,
@@ -1355,25 +1355,25 @@
           "K": {
             "count": 31,
             "mae": 7.76,
-            "rmse": 7.82
+            "rmse": 7.83
           }
         },
         "by_source": {
           "fp": {
-            "count": 237,
-            "mae": 4.91,
-            "rmse": 6.34
+            "count": 235,
+            "mae": 4.92,
+            "rmse": 6.4
           },
           "espn": null,
           "sleeper": {
             "count": 263,
             "mae": 5.34,
-            "rmse": 6.7
+            "rmse": 6.69
           },
           "consensus": {
-            "count": 269,
-            "mae": 5.28,
-            "rmse": 6.59
+            "count": 268,
+            "mae": 5.3,
+            "rmse": 6.62
           }
         },
         "top_hits": [
@@ -1389,17 +1389,9 @@
             "name": "Kyren Williams",
             "pos": "RB",
             "team": "LAR",
-            "proj": 10.6,
+            "proj": 10.7,
             "actual": 10.6,
-            "error": 0.0
-          },
-          {
-            "name": "Mike Gesicki",
-            "pos": "TE",
-            "team": "CIN",
-            "proj": 8.1,
-            "actual": 8.1,
-            "error": 0.0
+            "error": -0.1
           },
           {
             "name": "Ty Johnson",
@@ -1426,12 +1418,28 @@
             "error": 0.1
           },
           {
+            "name": "Mike Gesicki",
+            "pos": "TE",
+            "team": "CIN",
+            "proj": 8.2,
+            "actual": 8.1,
+            "error": -0.1
+          },
+          {
             "name": "Sam Roush",
             "pos": "TE",
             "team": "CHI",
             "proj": 3.4,
             "actual": 3.5,
             "error": 0.1
+          },
+          {
+            "name": "Jahmyr Gibbs",
+            "pos": "RB",
+            "team": "DET",
+            "proj": 24.6,
+            "actual": 24.4,
+            "error": -0.2
           },
           {
             "name": "Marvin Mims Jr.",
@@ -1448,14 +1456,6 @@
             "proj": 7.1,
             "actual": 6.9,
             "error": -0.2
-          },
-          {
-            "name": "Drew Sample",
-            "pos": "TE",
-            "team": "CIN",
-            "proj": 4.2,
-            "actual": 4.0,
-            "error": -0.2
           }
         ],
         "top_misses": [
@@ -1463,9 +1463,9 @@
             "name": "Samaje Perine",
             "pos": "RB",
             "team": "CIN",
-            "proj": 8.7,
+            "proj": 8.9,
             "actual": 31.6,
-            "error": 22.9
+            "error": 22.7
           },
           {
             "name": "Brock Purdy",
@@ -1476,36 +1476,44 @@
             "error": -18.8
           },
           {
+            "name": "Jameis Winston",
+            "pos": "QB",
+            "team": "NYG",
+            "proj": 17.5,
+            "actual": 1.0,
+            "error": -16.5
+          },
+          {
             "name": "Savion Williams",
             "pos": "WR",
             "team": "GB",
-            "proj": 6.7,
+            "proj": 6.8,
             "actual": 22.5,
-            "error": 15.8
+            "error": 15.7
           },
           {
             "name": "Caleb Douglas",
             "pos": "WR",
             "team": "MIA",
-            "proj": 10.5,
+            "proj": 10.6,
             "actual": 26.0,
-            "error": 15.5
+            "error": 15.4
           },
           {
             "name": "Brevyn Spann-Ford",
             "pos": "TE",
             "team": "DAL",
-            "proj": 6.4,
+            "proj": 6.5,
             "actual": 21.3,
-            "error": 14.9
+            "error": 14.8
           },
           {
             "name": "Carson Beck",
             "pos": "QB",
             "team": "ARI",
-            "proj": 14.8,
+            "proj": 14.7,
             "actual": 0.0,
-            "error": -14.8
+            "error": -14.7
           },
           {
             "name": "George Pickens",
@@ -1530,24 +1538,16 @@
             "proj": 0.0,
             "actual": 14.5,
             "error": 14.5
-          },
-          {
-            "name": "Derrick Henry",
-            "pos": "RB",
-            "team": "BAL",
-            "proj": 14.3,
-            "actual": 0.4,
-            "error": -13.9
           }
         ],
         "overall": {
-          "count": 269,
-          "mae": 5.28,
-          "rmse": 6.59
+          "count": 268,
+          "mae": 5.3,
+          "rmse": 6.62
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-29T21:45:12.075520Z"
+  "updated_at": "2026-12-29T22:01:12.202080Z"
 }
