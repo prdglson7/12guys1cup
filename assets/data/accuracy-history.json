@@ -1108,27 +1108,27 @@
     "2026_W15": {
       "season": 2026,
       "week": 15,
-      "evaluated_at": "2026-12-28T15:39:31.315832Z",
+      "evaluated_at": "2026-12-29T00:27:45.260599Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 31,
             "mae": 7.73,
-            "rmse": 9.28
+            "rmse": 9.29
           },
           "RB": {
             "count": 60,
-            "mae": 4.95,
+            "mae": 4.94,
             "rmse": 6.06
           },
           "WR": {
-            "count": 114,
-            "mae": 5.24,
-            "rmse": 6.66
+            "count": 113,
+            "mae": 5.26,
+            "rmse": 6.68
           },
           "TE": {
             "count": 52,
-            "mae": 4.08,
+            "mae": 4.09,
             "rmse": 4.99
           },
           "K": {
@@ -1139,20 +1139,20 @@
         },
         "by_source": {
           "fp": {
-            "count": 243,
-            "mae": 4.86,
-            "rmse": 6.18
+            "count": 242,
+            "mae": 4.87,
+            "rmse": 6.19
           },
           "espn": null,
           "sleeper": {
-            "count": 269,
-            "mae": 5.25,
-            "rmse": 6.41
+            "count": 268,
+            "mae": 5.27,
+            "rmse": 6.42
           },
           "consensus": {
-            "count": 286,
+            "count": 285,
             "mae": 5.54,
-            "rmse": 6.8
+            "rmse": 6.81
           }
         },
         "top_hits": [
@@ -1221,20 +1221,20 @@
             "error": 0.4
           },
           {
-            "name": "Jameson Williams",
-            "pos": "WR",
-            "team": "DET",
-            "proj": 14.2,
-            "actual": 13.8,
-            "error": -0.4
-          },
-          {
             "name": "Mack Hollins",
             "pos": "WR",
             "team": "NE",
             "proj": 8.6,
             "actual": 8.2,
             "error": -0.4
+          },
+          {
+            "name": "Dylan Sampson",
+            "pos": "RB",
+            "team": "CLE",
+            "proj": 7.7,
+            "actual": 8.2,
+            "error": 0.5
           }
         ],
         "top_misses": [
@@ -1320,13 +1320,13 @@
           }
         ],
         "overall": {
-          "count": 286,
+          "count": 285,
           "mae": 5.54,
-          "rmse": 6.8
+          "rmse": 6.81
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-28T15:39:31.315850Z"
+  "updated_at": "2026-12-29T00:27:45.260618Z"
 }
