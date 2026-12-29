@@ -1325,8 +1325,229 @@
           "rmse": 6.81
         }
       }
+    },
+    "2026_W16": {
+      "season": 2026,
+      "week": 16,
+      "evaluated_at": "2026-12-29T09:08:02.343069Z",
+      "accuracy": {
+        "by_position": {
+          "QB": {
+            "count": 33,
+            "mae": 6.17,
+            "rmse": 7.46
+          },
+          "RB": {
+            "count": 60,
+            "mae": 5.05,
+            "rmse": 6.61
+          },
+          "WR": {
+            "count": 99,
+            "mae": 5.2,
+            "rmse": 6.55
+          },
+          "TE": {
+            "count": 45,
+            "mae": 4.02,
+            "rmse": 5.49
+          },
+          "K": {
+            "count": 31,
+            "mae": 7.69,
+            "rmse": 7.77
+          }
+        },
+        "by_source": {
+          "fp": {
+            "count": 236,
+            "mae": 4.97,
+            "rmse": 6.4
+          },
+          "espn": null,
+          "sleeper": {
+            "count": 262,
+            "mae": 5.46,
+            "rmse": 6.79
+          },
+          "consensus": {
+            "count": 268,
+            "mae": 5.38,
+            "rmse": 6.67
+          }
+        },
+        "top_hits": [
+          {
+            "name": "Ty Johnson",
+            "pos": "RB",
+            "team": "BUF",
+            "proj": 5.3,
+            "actual": 5.3,
+            "error": 0.0
+          },
+          {
+            "name": "Jaylen Waddle",
+            "pos": "WR",
+            "team": "DEN",
+            "proj": 9.9,
+            "actual": 9.9,
+            "error": 0.0
+          },
+          {
+            "name": "Roman Wilson",
+            "pos": "WR",
+            "team": "PIT",
+            "proj": 3.7,
+            "actual": 3.8,
+            "error": 0.1
+          },
+          {
+            "name": "Myles Price",
+            "pos": "WR",
+            "team": "MIN",
+            "proj": 3.6,
+            "actual": 3.5,
+            "error": -0.1
+          },
+          {
+            "name": "Drew Sample",
+            "pos": "TE",
+            "team": "CIN",
+            "proj": 4.1,
+            "actual": 4.0,
+            "error": -0.1
+          },
+          {
+            "name": "Sam Roush",
+            "pos": "TE",
+            "team": "CHI",
+            "proj": 3.6,
+            "actual": 3.5,
+            "error": -0.1
+          },
+          {
+            "name": "Blake Corum",
+            "pos": "RB",
+            "team": "LAR",
+            "proj": 15.7,
+            "actual": 15.5,
+            "error": -0.2
+          },
+          {
+            "name": "Kyren Williams",
+            "pos": "RB",
+            "team": "LAR",
+            "proj": 10.4,
+            "actual": 10.6,
+            "error": 0.2
+          },
+          {
+            "name": "Matthew Golden",
+            "pos": "WR",
+            "team": "GB",
+            "proj": 16.3,
+            "actual": 16.5,
+            "error": 0.2
+          },
+          {
+            "name": "Marvin Mims Jr.",
+            "pos": "WR",
+            "team": "DEN",
+            "proj": 3.3,
+            "actual": 3.5,
+            "error": 0.2
+          }
+        ],
+        "top_misses": [
+          {
+            "name": "Samaje Perine",
+            "pos": "RB",
+            "team": "CIN",
+            "proj": 8.5,
+            "actual": 31.6,
+            "error": 23.1
+          },
+          {
+            "name": "Brock Purdy",
+            "pos": "QB",
+            "team": "SF",
+            "proj": 21.7,
+            "actual": 2.6,
+            "error": -19.1
+          },
+          {
+            "name": "Caleb Douglas",
+            "pos": "WR",
+            "team": "MIA",
+            "proj": 10.3,
+            "actual": 26.0,
+            "error": 15.7
+          },
+          {
+            "name": "Savion Williams",
+            "pos": "WR",
+            "team": "GB",
+            "proj": 6.9,
+            "actual": 22.5,
+            "error": 15.6
+          },
+          {
+            "name": "George Pickens",
+            "pos": "WR",
+            "team": "DAL",
+            "proj": 15.8,
+            "actual": 31.3,
+            "error": 15.5
+          },
+          {
+            "name": "Carson Beck",
+            "pos": "QB",
+            "team": "ARI",
+            "proj": 15.2,
+            "actual": 0.0,
+            "error": -15.2
+          },
+          {
+            "name": "Brevyn Spann-Ford",
+            "pos": "TE",
+            "team": "DAL",
+            "proj": 6.1,
+            "actual": 21.3,
+            "error": 15.2
+          },
+          {
+            "name": "Ian Thomas",
+            "pos": "TE",
+            "team": "LV",
+            "proj": 0.0,
+            "actual": 14.5,
+            "error": 14.5
+          },
+          {
+            "name": "Derrick Henry",
+            "pos": "RB",
+            "team": "BAL",
+            "proj": 14.6,
+            "actual": 0.4,
+            "error": -14.2
+          },
+          {
+            "name": "Audric Estime",
+            "pos": "RB",
+            "team": "NO",
+            "proj": 9.5,
+            "actual": 23.7,
+            "error": 14.2
+          }
+        ],
+        "overall": {
+          "count": 268,
+          "mae": 5.38,
+          "rmse": 6.67
+        }
+      }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-29T00:27:45.260618Z"
+  "updated_at": "2026-12-29T09:08:02.343076Z"
 }
