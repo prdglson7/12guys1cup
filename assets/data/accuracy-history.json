@@ -1329,28 +1329,28 @@
     "2026_W16": {
       "season": 2026,
       "week": 16,
-      "evaluated_at": "2026-12-30T05:02:24.819265Z",
+      "evaluated_at": "2026-12-30T13:42:43.726833Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 33,
-            "mae": 6.41,
-            "rmse": 7.89
+            "mae": 6.32,
+            "rmse": 7.83
           },
           "RB": {
             "count": 60,
-            "mae": 4.76,
-            "rmse": 6.31
+            "mae": 4.72,
+            "rmse": 6.29
           },
           "WR": {
             "count": 100,
-            "mae": 5.11,
+            "mae": 5.12,
             "rmse": 6.42
           },
           "TE": {
             "count": 45,
-            "mae": 3.91,
-            "rmse": 5.38
+            "mae": 3.87,
+            "rmse": 5.29
           },
           "K": {
             "count": 31,
@@ -1362,7 +1362,7 @@
           "fp": {
             "count": 235,
             "mae": 4.89,
-            "rmse": 6.36
+            "rmse": 6.35
           },
           "espn": null,
           "sleeper": {
@@ -1372,11 +1372,19 @@
           },
           "consensus": {
             "count": 269,
-            "mae": 5.3,
-            "rmse": 6.61
+            "mae": 5.27,
+            "rmse": 6.59
           }
         },
         "top_hits": [
+          {
+            "name": "Jahmyr Gibbs",
+            "pos": "RB",
+            "team": "DET",
+            "proj": 24.4,
+            "actual": 24.4,
+            "error": 0.0
+          },
           {
             "name": "Ty Johnson",
             "pos": "RB",
@@ -1418,19 +1426,19 @@
             "error": 0.1
           },
           {
-            "name": "Jahmyr Gibbs",
-            "pos": "RB",
-            "team": "DET",
-            "proj": 24.6,
-            "actual": 24.4,
-            "error": -0.2
-          },
-          {
             "name": "Marvin Mims Jr.",
             "pos": "WR",
             "team": "DEN",
             "proj": 3.3,
             "actual": 3.5,
+            "error": 0.2
+          },
+          {
+            "name": "Brock Bowers",
+            "pos": "TE",
+            "team": "LV",
+            "proj": 18.8,
+            "actual": 19.0,
             "error": 0.2
           },
           {
@@ -1442,20 +1450,12 @@
             "error": 0.2
           },
           {
-            "name": "Xavier Restrepo",
-            "pos": "WR",
-            "team": "TEN",
-            "proj": 6.7,
-            "actual": 7.0,
-            "error": 0.3
-          },
-          {
-            "name": "Makai Lemon",
-            "pos": "WR",
+            "name": "Dallas Goedert",
+            "pos": "TE",
             "team": "PHI",
             "proj": 7.1,
-            "actual": 7.4,
-            "error": 0.3
+            "actual": 6.9,
+            "error": -0.2
           }
         ],
         "top_misses": [
@@ -1471,9 +1471,9 @@
             "name": "Brock Purdy",
             "pos": "QB",
             "team": "SF",
-            "proj": 21.5,
+            "proj": 21.3,
             "actual": 2.6,
-            "error": -18.9
+            "error": -18.7
           },
           {
             "name": "Jameis Winston",
@@ -1508,14 +1508,6 @@
             "error": -14.8
           },
           {
-            "name": "Pat Bryant",
-            "pos": "WR",
-            "team": "DEN",
-            "proj": 12.4,
-            "actual": 27.1,
-            "error": 14.7
-          },
-          {
             "name": "George Pickens",
             "pos": "WR",
             "team": "DAL",
@@ -1524,12 +1516,12 @@
             "error": 14.6
           },
           {
-            "name": "Ian Thomas",
-            "pos": "TE",
-            "team": "LV",
-            "proj": 0.0,
-            "actual": 14.5,
-            "error": 14.5
+            "name": "Pat Bryant",
+            "pos": "WR",
+            "team": "DEN",
+            "proj": 12.5,
+            "actual": 27.1,
+            "error": 14.6
           },
           {
             "name": "Brevyn Spann-Ford",
@@ -1538,16 +1530,24 @@
             "proj": 6.9,
             "actual": 21.3,
             "error": 14.4
+          },
+          {
+            "name": "Audric Estime",
+            "pos": "RB",
+            "team": "NO",
+            "proj": 10.4,
+            "actual": 23.7,
+            "error": 13.3
           }
         ],
         "overall": {
           "count": 269,
-          "mae": 5.3,
-          "rmse": 6.61
+          "mae": 5.27,
+          "rmse": 6.59
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-30T05:02:24.819281Z"
+  "updated_at": "2026-12-30T13:42:43.726849Z"
 }
