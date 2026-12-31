@@ -1329,54 +1329,70 @@
     "2026_W16": {
       "season": 2026,
       "week": 16,
-      "evaluated_at": "2026-12-30T20:33:43.637209Z",
+      "evaluated_at": "2026-12-31T02:10:26.753101Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 33,
-            "mae": 6.2,
-            "rmse": 7.75
+            "mae": 6.47,
+            "rmse": 7.92
           },
           "RB": {
             "count": 60,
-            "mae": 4.65,
-            "rmse": 6.22
+            "mae": 4.64,
+            "rmse": 6.21
           },
           "WR": {
             "count": 99,
-            "mae": 4.92,
-            "rmse": 6.22
+            "mae": 4.93,
+            "rmse": 6.23
           },
           "TE": {
             "count": 45,
             "mae": 3.86,
-            "rmse": 5.16
+            "rmse": 5.17
           },
           "K": {
             "count": 31,
-            "mae": 7.76,
+            "mae": 7.77,
             "rmse": 7.83
           }
         },
         "by_source": {
           "fp": {
             "count": 234,
-            "mae": 4.75,
-            "rmse": 6.22
+            "mae": 4.77,
+            "rmse": 6.23
           },
           "espn": null,
           "sleeper": {
             "count": 262,
-            "mae": 5.23,
-            "rmse": 6.52
+            "mae": 5.24,
+            "rmse": 6.54
           },
           "consensus": {
             "count": 268,
-            "mae": 5.17,
-            "rmse": 6.47
+            "mae": 5.2,
+            "rmse": 6.5
           }
         },
         "top_hits": [
+          {
+            "name": "Jonathan Taylor",
+            "pos": "RB",
+            "team": "IND",
+            "proj": 13.5,
+            "actual": 13.5,
+            "error": 0.0
+          },
+          {
+            "name": "Elic Ayomanor",
+            "pos": "WR",
+            "team": "TEN",
+            "proj": 7.2,
+            "actual": 7.2,
+            "error": 0.0
+          },
           {
             "name": "Marvin Mims Jr.",
             "pos": "WR",
@@ -1402,36 +1418,12 @@
             "error": 0.0
           },
           {
-            "name": "Jahmyr Gibbs",
-            "pos": "RB",
-            "team": "DET",
-            "proj": 24.5,
-            "actual": 24.4,
-            "error": -0.1
-          },
-          {
-            "name": "Jonathan Taylor",
-            "pos": "RB",
-            "team": "IND",
-            "proj": 13.6,
-            "actual": 13.5,
-            "error": -0.1
-          },
-          {
             "name": "DJ Moore",
             "pos": "WR",
             "team": "BUF",
             "proj": 14.1,
             "actual": 14.0,
             "error": -0.1
-          },
-          {
-            "name": "Elic Ayomanor",
-            "pos": "WR",
-            "team": "TEN",
-            "proj": 7.1,
-            "actual": 7.2,
-            "error": 0.1
           },
           {
             "name": "Myles Price",
@@ -1442,19 +1434,27 @@
             "error": 0.1
           },
           {
-            "name": "Geno Smith",
-            "pos": "QB",
-            "team": "NYJ",
-            "proj": 5.6,
-            "actual": 5.4,
-            "error": -0.2
-          },
-          {
             "name": "Chuba Hubbard",
             "pos": "RB",
             "team": "CAR",
             "proj": 17.5,
             "actual": 17.7,
+            "error": 0.2
+          },
+          {
+            "name": "Woody Marks",
+            "pos": "RB",
+            "team": "HOU",
+            "proj": 10.1,
+            "actual": 9.9,
+            "error": -0.2
+          },
+          {
+            "name": "Kyren Williams",
+            "pos": "RB",
+            "team": "LAR",
+            "proj": 10.4,
+            "actual": 10.6,
             "error": 0.2
           }
         ],
@@ -1463,9 +1463,9 @@
             "name": "Samaje Perine",
             "pos": "RB",
             "team": "CIN",
-            "proj": 9.8,
+            "proj": 9.9,
             "actual": 31.6,
-            "error": 21.8
+            "error": 21.7
           },
           {
             "name": "Brock Purdy",
@@ -1503,9 +1503,9 @@
             "name": "George Pickens",
             "pos": "WR",
             "team": "DAL",
-            "proj": 16.6,
+            "proj": 16.5,
             "actual": 31.3,
-            "error": 14.7
+            "error": 14.8
           },
           {
             "name": "Carson Beck",
@@ -1519,9 +1519,9 @@
             "name": "Brevyn Spann-Ford",
             "pos": "TE",
             "team": "DAL",
-            "proj": 6.9,
+            "proj": 6.8,
             "actual": 21.3,
-            "error": 14.4
+            "error": 14.5
           },
           {
             "name": "Pat Bryant",
@@ -1542,12 +1542,12 @@
         ],
         "overall": {
           "count": 268,
-          "mae": 5.17,
-          "rmse": 6.47
+          "mae": 5.2,
+          "rmse": 6.5
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-30T20:33:43.637227Z"
+  "updated_at": "2026-12-31T02:10:26.753117Z"
 }
