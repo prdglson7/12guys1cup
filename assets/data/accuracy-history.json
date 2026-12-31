@@ -1329,12 +1329,12 @@
     "2026_W16": {
       "season": 2026,
       "week": 16,
-      "evaluated_at": "2026-12-31T02:10:26.753101Z",
+      "evaluated_at": "2026-12-31T11:57:00.103518Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 33,
-            "mae": 6.47,
+            "mae": 6.46,
             "rmse": 7.92
           },
           "RB": {
@@ -1344,13 +1344,13 @@
           },
           "WR": {
             "count": 99,
-            "mae": 4.93,
-            "rmse": 6.23
+            "mae": 4.94,
+            "rmse": 6.24
           },
           "TE": {
             "count": 45,
-            "mae": 3.86,
-            "rmse": 5.17
+            "mae": 3.87,
+            "rmse": 5.18
           },
           "K": {
             "count": 31,
@@ -1410,28 +1410,20 @@
             "error": 0.0
           },
           {
-            "name": "Sam Roush",
-            "pos": "TE",
-            "team": "CHI",
-            "proj": 3.5,
-            "actual": 3.5,
-            "error": 0.0
-          },
-          {
-            "name": "DJ Moore",
-            "pos": "WR",
-            "team": "BUF",
-            "proj": 14.1,
-            "actual": 14.0,
-            "error": -0.1
-          },
-          {
             "name": "Myles Price",
             "pos": "WR",
             "team": "MIN",
             "proj": 3.4,
             "actual": 3.5,
             "error": 0.1
+          },
+          {
+            "name": "Sam Roush",
+            "pos": "TE",
+            "team": "CHI",
+            "proj": 3.6,
+            "actual": 3.5,
+            "error": -0.1
           },
           {
             "name": "Chuba Hubbard",
@@ -1456,6 +1448,14 @@
             "proj": 10.4,
             "actual": 10.6,
             "error": 0.2
+          },
+          {
+            "name": "Ty Johnson",
+            "pos": "RB",
+            "team": "BUF",
+            "proj": 5.5,
+            "actual": 5.3,
+            "error": -0.2
           }
         ],
         "top_misses": [
@@ -1479,25 +1479,25 @@
             "name": "Jameis Winston",
             "pos": "QB",
             "team": "NYG",
-            "proj": 17.6,
+            "proj": 17.7,
             "actual": 1.0,
-            "error": -16.6
+            "error": -16.7
           },
           {
             "name": "Savion Williams",
             "pos": "WR",
             "team": "GB",
-            "proj": 7.2,
+            "proj": 7.1,
             "actual": 22.5,
-            "error": 15.3
+            "error": 15.4
           },
           {
             "name": "Caleb Douglas",
             "pos": "WR",
             "team": "MIA",
-            "proj": 10.8,
+            "proj": 10.9,
             "actual": 26.0,
-            "error": 15.2
+            "error": 15.1
           },
           {
             "name": "George Pickens",
@@ -1549,5 +1549,5 @@
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-31T02:10:26.753117Z"
+  "updated_at": "2026-12-31T11:57:00.103536Z"
 }
