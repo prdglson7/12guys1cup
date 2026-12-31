@@ -1329,27 +1329,27 @@
     "2026_W16": {
       "season": 2026,
       "week": 16,
-      "evaluated_at": "2026-12-31T19:38:08.328501Z",
+      "evaluated_at": "2026-12-31T21:15:14.251198Z",
       "accuracy": {
         "by_position": {
           "QB": {
             "count": 33,
-            "mae": 6.45,
-            "rmse": 7.89
+            "mae": 6.46,
+            "rmse": 7.91
           },
           "RB": {
             "count": 60,
-            "mae": 4.66,
+            "mae": 4.67,
             "rmse": 6.23
           },
           "WR": {
             "count": 100,
-            "mae": 4.89,
-            "rmse": 6.19
+            "mae": 4.88,
+            "rmse": 6.18
           },
           "TE": {
             "count": 45,
-            "mae": 3.84,
+            "mae": 3.83,
             "rmse": 5.14
           },
           "K": {
@@ -1361,18 +1361,18 @@
         "by_source": {
           "fp": {
             "count": 235,
-            "mae": 4.76,
-            "rmse": 6.22
+            "mae": 4.74,
+            "rmse": 6.2
           },
           "espn": null,
           "sleeper": {
-            "count": 263,
+            "count": 262,
             "mae": 5.23,
             "rmse": 6.52
           },
           "consensus": {
             "count": 269,
-            "mae": 5.19,
+            "mae": 5.18,
             "rmse": 6.48
           }
         },
@@ -1479,9 +1479,9 @@
             "name": "Jameis Winston",
             "pos": "QB",
             "team": "NYG",
-            "proj": 17.6,
+            "proj": 17.9,
             "actual": 1.0,
-            "error": -16.6
+            "error": -16.9
           },
           {
             "name": "Savion Williams",
@@ -1495,17 +1495,9 @@
             "name": "Caleb Douglas",
             "pos": "WR",
             "team": "MIA",
-            "proj": 10.9,
+            "proj": 10.8,
             "actual": 26.0,
-            "error": 15.1
-          },
-          {
-            "name": "George Pickens",
-            "pos": "WR",
-            "team": "DAL",
-            "proj": 16.6,
-            "actual": 31.3,
-            "error": 14.7
+            "error": 15.2
           },
           {
             "name": "Carson Beck",
@@ -1514,6 +1506,14 @@
             "proj": 14.6,
             "actual": 0.0,
             "error": -14.6
+          },
+          {
+            "name": "George Pickens",
+            "pos": "WR",
+            "team": "DAL",
+            "proj": 16.8,
+            "actual": 31.3,
+            "error": 14.5
           },
           {
             "name": "Brevyn Spann-Ford",
@@ -1542,12 +1542,12 @@
         ],
         "overall": {
           "count": 269,
-          "mae": 5.19,
+          "mae": 5.18,
           "rmse": 6.48
         }
       }
     }
   },
   "created_at": "2026-09-29T19:08:37.957691Z",
-  "updated_at": "2026-12-31T19:38:08.328519Z"
+  "updated_at": "2026-12-31T21:15:14.251213Z"
 }
